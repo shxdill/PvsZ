@@ -1,10 +1,10 @@
 #include "Game.hpp"
 
-void Game::showBackGround()
+Game::Game() : window(VideoMode(LENGTH,WIDTH) , GAME_TITLE)
 {
-    RenderWindow window(VideoMode(800 , 800) , GAME_TITLE);
+    window.setFramerateLimit(FPS);
     Texture backgroundTexture;
-    backgroundTexture.loadFromFile("background.jpg");
+    backgroundTexture.loadFromFile(BACKGROUND_PATH);
     Sprite backgroundImage(backgroundTexture);
     while (window.isOpen()) 
     {
@@ -18,4 +18,19 @@ void Game::showBackGround()
         window.draw(backgroundImage);
         window.display();
     }
-} 
+}
+
+void Game::drawBackGround()
+{
+    double x = getHp();
+}
+
+void Game::update()
+{
+
+}
+
+
+
+
+

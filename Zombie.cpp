@@ -1,6 +1,6 @@
 #include "Zombie.hpp"
 
-Zombie::Zombie(double _speed) {
+Zombie::Zombie(double _speed) : Game() {
     speed = _speed;
 }
 

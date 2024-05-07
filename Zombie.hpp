@@ -1,4 +1,6 @@
-class Zombie {
+#include "Game.hpp"
+
+class Zombie : public Game {
 public:
     Zombie(double _speed);
     double getHp();

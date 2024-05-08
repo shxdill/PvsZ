@@ -1,24 +1,45 @@
 #include "Skinny.hpp"
 
-Skinny::Skinny(double _speed) : Zombie(_speed) 
+int Skinny::randomNumGenerator(int minValue , int maxValue)
+{
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<> dist(minValue, maxValue);
+    return dist(gen);
+}
+
+Skinny::Skinny(float _speed)
 {   
-    Y_Pos = rng()%WIDTH;
-    X_Pos = ZOMBIE_STARTING_LENGTH;
+    speed = _speed;
+    position.x = ZOMBIE_STARTING_LENGTH;
+    int randomNum = randomNumGenerator(1 , 5);
+    position.y = 20 + (100 * randomNum);
     //hp = _hp;
     //damage = _damage;
     Texture skinnyTexture;
-    skinnyTexture.loadFromFile(SKINNY_ZOMBIE_PATH);
-    Sprite skinnySprite(skinnyTexture);
-    skinnySprite.setPosition( ZOMBIE_STARTING_LENGTH , Y_Pos);
+    skinnyTexture.loadFromFile("Regular_adjusted_prev_ui.png");
+    Sprite _skinnySprite(skinnyTexture);
+    _skinnySprite.setOrigin(_skinnySprite.getLocalBounds().width / 2, _skinnySprite.getLocalBounds().height / 2);
+    _skinnySprite.setPosition(position);
+    skinnySprite = _skinnySprite;
 }   
 
-void Skinny::addZombie(vector<Zombie>& allZombies)
+float Skinny::moveZombie()
 {
-    Skinny newSkinny = Skinny(0.25);
-    allZombies.push_back(newSkinny);
+    Time elapsed = movementClock.restart();
+    float moveSpeed = speed;
+    float deltaX = moveSpeed * elapsed.asSeconds();
+    return deltaX;
 }
 
-void Skinny::update(Skinny& self)
+void Skinny::updateAndDraw(RenderWindow& _window )
 {
-    self.X_PosSetter(self.X_PosGetter()- self.getSpeed());
+    Texture skinnyTexture;
+    skinnyTexture.loadFromFile("Regular_adjusted_prev_ui.png");
+    Sprite skinnySprite(skinnyTexture);
+    position.x -= moveZombie();
+    skinnySprite.setScale(0.16f , 0.16f);
+    skinnySprite.setOrigin(skinnySprite.getLocalBounds().width / 2, skinnySprite.getLocalBounds().height / 2);
+    skinnySprite.setPosition(position);
+    _window.draw(skinnySprite);
 }

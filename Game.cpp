@@ -1,23 +1,42 @@
 #include "Game.hpp"
-
-void Game::update(RenderWindow& window)
+class Skinny;
+class BadAss;
+void Game::addSkinnyZombie()
 {
-    window.clear();
-    window.draw(backGroundImage);
-    window.display();
-
+    Skinny newSkinny(100);
+    allSkinnies.push_back(newSkinny);
+}
+// void Game::addBadAssZombie()
+// {
+//     BadAss newBadAss(40);
+//     allBadAss.push_back(newBadAss);
+// }
+void Game::updateAndDraw(RenderWindow& window ,Time& elapsed)
+{
+    if (elapsed.asMilliseconds() >= 5000 )
+    {
+        addSkinnyZombie();
+        elapsed = movmentClock.restart();
+    }
+    for (auto z : allSkinnies)
+    {
+        z.updateAndDraw(window);
+    }
 }
 
 
 void Game::run()
 {
+    Time elapsed;
     RenderWindow window(VideoMode(LENGTH,WIDTH) , GAME_TITLE);
+    window.setFramerateLimit(60);
     Texture backGroundTexure;
     backGroundTexure.loadFromFile(BACKGROUND_PATH);
     Sprite tempBackGroundImage(backGroundTexure);
     backGroundImage = tempBackGroundImage;
     while (window.isOpen())
-    {
+    {   
+        elapsed = movmentClock.getElapsedTime();
         Event event;
         while (window.pollEvent(event))
         {
@@ -25,9 +44,13 @@ void Game::run()
                 window.close();
             }
         }
-    Game::update(window);
+        window.clear();
+        window.draw(backGroundImage);
+        updateAndDraw(window , elapsed);
+        window.display();
     }
-}    
+}
+
 
 
 

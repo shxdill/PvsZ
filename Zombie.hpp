@@ -3,16 +3,18 @@
 #include <SFML/Audio.hpp>
 #include <string>
 #include <vector>
+// #include "Skinny.hpp"
+//#include "BadAss.hpp"
 using namespace sf;
 using namespace std;
 
 class Zombie
 {
 public:
-    Zombie(double _speed);
+    Zombie(float _speed);
     double getHp();
-    double getSpeed();
+    float getSpeed(){return speed;}
     double getDamage();
-private:
-    double speed;
+protected:
+    float speed;
 };

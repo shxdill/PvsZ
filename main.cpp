@@ -2,7 +2,8 @@
 
 int main()
 {
-    Game();
+    Game newGame;
+    newGame.run();
     return 0;
 }
 

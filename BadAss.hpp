@@ -2,5 +2,5 @@
 
 class BadAss : public Zombie {
 public :
-    BadAss(double _hp , double _damage , double _speed);
+    BadAss(double _speed);
 };

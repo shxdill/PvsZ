@@ -1,15 +1,24 @@
 #include "Skinny.hpp"
 
-Skinny::Skinny(double _hp , double _damage , double _speed) : Zombie(_speed) 
-{
-    hp = _hp;
-    damage = _damage;
+Skinny::Skinny(double _speed) : Zombie(_speed) 
+{   
+    Y_Pos = rng()%WIDTH;
+    X_Pos = ZOMBIE_STARTING_LENGTH;
+    //hp = _hp;
+    //damage = _damage;
     Texture skinnyTexture;
     skinnyTexture.loadFromFile(SKINNY_ZOMBIE_PATH);
     Sprite skinnySprite(skinnyTexture);
-    skinnySprite.setPosition(1000,300);
-    // window.clear();
-    window.draw(skinnySprite);
-    // window.display();
+    skinnySprite.setPosition( ZOMBIE_STARTING_LENGTH , Y_Pos);
 }   
 
+void Skinny::addZombie(vector<Zombie>& allZombies)
+{
+    Skinny newSkinny = Skinny(0.25);
+    allZombies.push_back(newSkinny);
+}
+
+void Skinny::update(Skinny& self)
+{
+    self.X_PosSetter(self.X_PosGetter()- self.getSpeed());
+}

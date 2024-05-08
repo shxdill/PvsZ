@@ -1,36 +1,33 @@
 #include "Game.hpp"
 
-Game::Game() : window(VideoMode(LENGTH,WIDTH) , GAME_TITLE)
+void Game::update(RenderWindow& window)
 {
-    window.setFramerateLimit(FPS);
-    Texture backgroundTexture;
-    backgroundTexture.loadFromFile(BACKGROUND_PATH);
-    Sprite backgroundImage(backgroundTexture);
-    while (window.isOpen()) 
+    window.clear();
+    window.draw(backGroundImage);
+    window.display();
+
+}
+
+
+void Game::run()
+{
+    RenderWindow window(VideoMode(LENGTH,WIDTH) , GAME_TITLE);
+    Texture backGroundTexure;
+    backGroundTexure.loadFromFile(BACKGROUND_PATH);
+    Sprite tempBackGroundImage(backGroundTexure);
+    backGroundImage = tempBackGroundImage;
+    while (window.isOpen())
     {
-        sf::Event event;
-        while (window.pollEvent(event)) {
+        Event event;
+        while (window.pollEvent(event))
+        {
             if (event.type == sf::Event::Closed) {
                 window.close();
             }
         }
-        window.clear();
-        window.draw(backgroundImage);
-        window.display();
+    Game::update(window);
     }
-}
-
-void Game::drawBackGround()
-{
-    double x = getHp();
-}
-
-void Game::update()
-{
-
-}
-
-
+}    
 
 
 

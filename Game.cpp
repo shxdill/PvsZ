@@ -1,16 +1,13 @@
 #include "Game.hpp"
-class Skinny;
-class BadAss;
+
+// class Skinny;
+
 void Game::addSkinnyZombie()
 {
     Skinny newSkinny(100);
     allSkinnies.push_back(newSkinny);
 }
-// void Game::addBadAssZombie()
-// {
-//     BadAss newBadAss(40);
-//     allBadAss.push_back(newBadAss);
-// }
+
 void Game::updateAndDraw(RenderWindow& window ,Time& elapsed)
 {
     if (elapsed.asMilliseconds() >= 5000 )

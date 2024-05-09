@@ -2,6 +2,7 @@
 #include <SFML/Window.hpp>
 #include <SFML/System.hpp>
 #include <SFML/Audio.hpp>
+#include <iostream>
 #include <string>
 #include <vector>
 #include "Skinny.hpp"
@@ -19,12 +20,15 @@ class Game {
 public :
     void addSkinnyZombie();
     void makePeas(Vector2f startPosition);
+    void addPeaShooter();
+    bool checkIntersection(Pea _pea , Skinny _skinny);
+    void handleIntersection();
     void updateAndDraw(RenderWindow& window , Time& elapsed);
     void run();
 private :
-    vector <Skinny> allSkinnies;
+    vector<Skinny> allSkinnies;
     vector<PeaShooter> allPeaShooters;
     vector<Pea> allPeas;
     Sprite backGroundImage;
-    Clock movmentClock;
+    Clock movementClock;
 };

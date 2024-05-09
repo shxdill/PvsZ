@@ -1,19 +1,18 @@
 #include <SFML/Graphics.hpp>
 using namespace sf;
 
-const std::string PEA_IMAGE_PATH = "Pea.png";
-const Vector2f PEA_MOVE_AMOUNT = {1.f, 0.f};
+const std::string PEA_IMAGE_PATH = "Final_Pea.png";
+const Vector2f PEA_LENGTH_AND_WIDTH = {2 , 2};
+const float PEA_MOVE_SPEED = 100.f;
 
 class Pea {
 public :
     Pea(Vector2f _position);
-    void updatePea();
-    void drawPea(RenderWindow& _window);
+    float movePea();
+    void drawAndUpdatePea(RenderWindow& _window);
+    Sprite getSprite() { return _peaSprite; }
 private :
+    Sprite _peaSprite;
     Vector2f position;
-    Sprite peaSprite;  
+    Clock movementClock;
 };
-
-//time function 
-//check plants and zombies and peas movment in the background use time function in game class
-//debugging 

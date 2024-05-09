@@ -22,9 +22,10 @@ public :
     Vector2f getPosition(){return position;}
     void setPosition(Vector2f _position){ position = _position;}
     int randomNumGenerator(int minValue, int maxValue);
+    Sprite getSprite() { return __skinnySprite; }
 private:
     Vector2f position;
-    Sprite skinnySprite;
+    Sprite __skinnySprite;
     Clock movementClock;
     float speed;
 };

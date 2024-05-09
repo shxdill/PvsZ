@@ -21,7 +21,7 @@ Skinny::Skinny(float _speed)
     Sprite _skinnySprite(skinnyTexture);
     _skinnySprite.setOrigin(_skinnySprite.getLocalBounds().width / 2, _skinnySprite.getLocalBounds().height / 2);
     _skinnySprite.setPosition(position);
-    skinnySprite = _skinnySprite;
+    __skinnySprite = _skinnySprite;
 }   
 
 float Skinny::moveZombie()
@@ -41,5 +41,6 @@ void Skinny::updateAndDraw(RenderWindow& _window )
     skinnySprite.setScale(0.16f , 0.16f);
     skinnySprite.setOrigin(skinnySprite.getLocalBounds().width / 2, skinnySprite.getLocalBounds().height / 2);
     skinnySprite.setPosition(position);
+    __skinnySprite = skinnySprite;
     _window.draw(skinnySprite);
 }

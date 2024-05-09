@@ -1,26 +1,80 @@
 #include "Game.hpp"
 
-// class Skinny;
-
 void Game::addSkinnyZombie()
 {
     Skinny newSkinny(100);
     allSkinnies.push_back(newSkinny);
 }
 
+void Game::makePeas(Vector2f startPosition)
+{
+    Pea _pea(startPosition);
+    allPeas.push_back(_pea);
+}
+
+void Game::addPeaShooter()
+{
+    PeaShooter _peaShooter({300.f , 100.f});
+    allPeaShooters.push_back(_peaShooter);
+}
+
+bool Game::checkIntersection(Pea _pea , Skinny _skinny)
+{
+    if(_pea.getSprite().getGlobalBounds().intersects(_skinny.getSprite().getGlobalBounds()))
+    {
+        return true;
+    }
+    return false;
+}
+
+void Game::handleIntersection()
+{
+    for(int i = 0 ; i < allPeas.size() ; i++)
+    {
+        for(int j = 0 ; j < allSkinnies.size() ; j++)
+        {
+            if(checkIntersection(allPeas[i] , allSkinnies[j]))
+            {
+                cout << "booooooooooom" << endl;
+                allPeas.erase(allPeas.begin() + i);
+                allSkinnies.erase(allSkinnies.begin() + j);
+            }
+        }
+    }
+}
+
 void Game::updateAndDraw(RenderWindow& window ,Time& elapsed)
 {
+    handleIntersection();
     if (elapsed.asMilliseconds() >= 5000 )
     {
         addSkinnyZombie();
-        elapsed = movmentClock.restart();
+        elapsed = movementClock.restart();
     }
+
+    for(int i = 0 ; i < allPeaShooters.size() ; i++)
+    {
+        if(allPeaShooters[i].shootingAllowed())
+        {
+            makePeas(allPeaShooters[i].getPosition());
+        }
+    }
+
     for (auto z : allSkinnies)
     {
         z.updateAndDraw(window);
     }
-}
 
+    for(auto p : allPeas)
+    {
+        p.drawAndUpdatePea(window);
+    }
+
+    for(auto ps : allPeaShooters)
+    {
+        ps.drawPeaShooter(window);
+    }
+}
 
 void Game::run()
 {
@@ -33,7 +87,7 @@ void Game::run()
     backGroundImage = tempBackGroundImage;
     while (window.isOpen())
     {   
-        elapsed = movmentClock.getElapsedTime();
+        elapsed = movementClock.getElapsedTime();
         Event event;
         while (window.pollEvent(event))
         {

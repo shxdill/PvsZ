@@ -2,25 +2,26 @@
 
 void Game::addSkinnyZombie()
 {
-    Skinny newSkinny(100);
+    Skinny* newSkinny = new Skinny(100);
     allSkinnies.push_back(newSkinny);
 }
 
 void Game::makePeas(Vector2f startPosition)
 {
-    Pea _pea(startPosition);
+
+    Pea* _pea = new Pea(startPosition);
     allPeas.push_back(_pea);
 }
 
 void Game::addPeaShooter()
 {
-    PeaShooter _peaShooter({300.f , 100.f});
+    PeaShooter* _peaShooter = new PeaShooter({300.f , 100.f});
     allPeaShooters.push_back(_peaShooter);
 }
 
-bool Game::checkIntersection(Pea _pea , Skinny _skinny)
+bool Game::checkIntersection(Pea* _pea , Skinny* _skinny)
 {
-    if(_pea.getSprite().getGlobalBounds().intersects(_skinny.getSprite().getGlobalBounds()))
+    if(_pea->getSprite().getGlobalBounds().intersects(_skinny->getSprite().getGlobalBounds()))
     {
         return true;
     }
@@ -35,7 +36,6 @@ void Game::handleIntersection()
         {
             if(checkIntersection(allPeas[i] , allSkinnies[j]))
             {
-                cout << "booooooooooom" << endl;
                 allPeas.erase(allPeas.begin() + i);
                 allSkinnies.erase(allSkinnies.begin() + j);
             }
@@ -54,25 +54,25 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed)
 
     for(int i = 0 ; i < allPeaShooters.size() ; i++)
     {
-        if(allPeaShooters[i].shootingAllowed())
+        if(allPeaShooters[0]->shootingAllowed())
         {
-            makePeas(allPeaShooters[i].getPosition());
+            makePeas(allPeaShooters[0]->getPosition());
         }
     }
 
     for (auto z : allSkinnies)
     {
-        z.updateAndDraw(window);
+        z->updateAndDraw(window);
     }
 
     for(auto p : allPeas)
     {
-        p.drawAndUpdatePea(window);
+        p->drawAndUpdatePea(window);
     }
 
     for(auto ps : allPeaShooters)
     {
-        ps.drawPeaShooter(window);
+        ps->drawPeaShooter(window);
     }
 }
 
@@ -85,8 +85,8 @@ void Game::run()
     backGroundTexure.loadFromFile(BACKGROUND_PATH);
     Sprite tempBackGroundImage(backGroundTexure);
     backGroundImage = tempBackGroundImage;
-    while (window.isOpen())
-    {   
+    while(window.isOpen())
+    {
         elapsed = movementClock.getElapsedTime();
         Event event;
         while (window.pollEvent(event))
@@ -98,7 +98,7 @@ void Game::run()
         window.clear();
         window.draw(backGroundImage);
         updateAndDraw(window , elapsed);
-        window.display();
+        window.display();  
     }
 }
 

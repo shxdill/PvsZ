@@ -11,6 +11,7 @@ public :
     float movePea();
     void drawAndUpdatePea(RenderWindow& _window);
     Sprite getSprite() { return _peaSprite; }
+    Vector2f getPosition(){return position;}
 private :
     Sprite _peaSprite;
     Vector2f position;

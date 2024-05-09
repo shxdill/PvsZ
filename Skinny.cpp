@@ -30,7 +30,7 @@ float Skinny::moveZombie()
     float moveSpeed = speed;
     float deltaX = moveSpeed * elapsed.asSeconds();
     return deltaX;
-}
+} 
 
 void Skinny::updateAndDraw(RenderWindow& _window )
 {

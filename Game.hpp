@@ -21,14 +21,14 @@ public :
     void addSkinnyZombie();
     void makePeas(Vector2f startPosition);
     void addPeaShooter();
-    bool checkIntersection(Pea _pea , Skinny _skinny);
+    bool checkIntersection(Pea* _pea , Skinny* _skinny);
     void handleIntersection();
     void updateAndDraw(RenderWindow& window , Time& elapsed);
     void run();
 private :
-    vector<Skinny> allSkinnies;
-    vector<PeaShooter> allPeaShooters;
-    vector<Pea> allPeas;
+    vector<Skinny*> allSkinnies;
+    vector<PeaShooter*> allPeaShooters;
+    vector<Pea*> allPeas;
     Sprite backGroundImage;
     Clock movementClock;
 };

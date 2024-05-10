@@ -76,40 +76,54 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed)
     }
 }
 
-void Game::handleDragAndDrop(RenderWindow& _window , IconHandler& _iconHandler)
+bool Game::isInGameScreen(Vector2f position)
+{
+    return (position.x >= PLANT_SPAWN_MINIMUM_LENGHT && position.x <= PLANT_SPAWN_MAXIMUM_LENGHT && position.y >= PLANT_SPAWN_MINIMUM_HEIGHT && position.y <= PLANT_SPAWN_MAXIMUM_HEIGHT);
+}
+
+void Game::handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler)
 {
     static bool isDragging = false;
     if (Mouse::isButtonPressed(Mouse::Left)) 
     {
         Vector2i mousePosition = Mouse::getPosition(_window);
         Vector2f worldPosition = _window.mapPixelToCoords(mousePosition);
-        if (_iconHandler.getIcon().getGlobalBounds().contains(worldPosition) && _iconHandler.isSpawnAllowed()) 
+        if (_iconHandler->getIcon().getGlobalBounds().contains(worldPosition) && _iconHandler->isSpawnAllowed()) 
         {
             if (!isDragging)
             {
                 isDragging = true;
-                _iconHandler.isDragging();
+                _iconHandler->isDragging();
             }       
         }
     }
+
     else
     {
-        if (isDragging)
+        if(!isInGameScreen(Vector2f(Mouse::getPosition(_window))))
         {
-            _iconHandler.isNotDragging();
+            _iconHandler->isNotDragging();
             isDragging = false;
-            _iconHandler.resetTime();
-            addPeaShooter(Vector2f(Mouse::getPosition(_window)));
         }
+        else
+        {
+            if (isDragging)      //if (isDragging && isInGameScreen(Vector2f(Mouse::getPosition(_window))))
+            {
+                _iconHandler->isNotDragging();
+                isDragging = false;
+                _iconHandler->resetTime();
+                addPeaShooter(Vector2f(Mouse::getPosition(_window)));
+            }
+        }    
     }
 }
 
 
-void Game::handleCancelDrag(IconHandler& _iconHandler)
+void Game::handleCancelDrag(IconHandler* _iconHandler)
 {
     if (Mouse::isButtonPressed(Mouse::Right)) 
     {
-        _iconHandler.isNotDragging();
+        _iconHandler->isNotDragging();
 
     }
 }
@@ -118,13 +132,13 @@ void Game::handleCancelDrag(IconHandler& _iconHandler)
 void Game::run()
 {
     Time elapsed;
-    RenderWindow window(VideoMode(LENGTH,WIDTH) , GAME_TITLE);
+    RenderWindow window(VideoMode(BACKGROUND_LENGTH,BACKGROUND_WIDTH) , GAME_TITLE);
     window.setFramerateLimit(60);
     Texture backGroundTexure;
     backGroundTexure.loadFromFile(BACKGROUND_PATH);
     Sprite tempBackGroundImage(backGroundTexure);
     backGroundImage = tempBackGroundImage;
-    IconHandler iconHandler;
+    IconHandler* iconHandler = new IconHandler;
     while(window.isOpen())
     {
         elapsed = movementClock.getElapsedTime();
@@ -140,8 +154,8 @@ void Game::run()
         handleCancelDrag(iconHandler);
         window.clear();
         window.draw(backGroundImage);
-        iconHandler.drawIcon(window);
-        iconHandler.drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
+        iconHandler->drawIcon(window);
+        iconHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
         updateAndDraw(window , elapsed);
         window.display();  
     }

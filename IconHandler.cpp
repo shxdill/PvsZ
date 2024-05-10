@@ -31,16 +31,26 @@ void IconHandler::drawIcon(RenderWindow& _window)
     }
 }
 
+bool IconHandler::isInScreen(Vector2f position)
+{
+    return (position.x >= DRAG_MINIMUM_LENGHT && position.x <= DRAG_MAXIMUM_LENGHT && position.y >= DRAG_MINIMUM_HEIGHT && position.y <= DRAG_MAXIMUM_HEIGHT);
+}
+
 void IconHandler::drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window)
 {
+    //cout << currentPosition.x << "  " << currentPosition.y << endl;
     if(isTagged)
-    {
+    {   
+        if (isInScreen(mousePosition))
+        {
+            currentPosition = mousePosition;
+        }
         Texture _texture;
         _texture.loadFromFile(PEA_SHOOTER_DRAGGING_ICON_PATH);
         Sprite icon(_texture);
         icon.setOrigin(icon.getLocalBounds().width / 2.f, icon.getLocalBounds().height / 2.f);
         icon.setScale(DRAGGING_ITEM_SIZE);
-        icon.setPosition(mousePosition);
+        icon.setPosition(currentPosition);
         _window.draw(icon);
     }
 }

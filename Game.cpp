@@ -1,9 +1,21 @@
 #include "Game.hpp"
 
+void Game::drawScore(RenderWindow& window)
+{
+    scoreText.setString(to_string(score));
+    window.draw(scoreText);
+}
+
 void Game::addSkinnyZombie()
 {
     Skinny* newSkinny = new Skinny(50);
     allSkinnies.push_back(newSkinny);
+}
+
+void Game::addSun()
+{
+    Sun* newSun = new Sun();
+    allSuns.push_back(newSun);
 }
 
 void Game::makePeas(Vector2f startPosition)
@@ -43,13 +55,21 @@ void Game::handleIntersection()
     }
 }
 
-void Game::updateAndDraw(RenderWindow& window ,Time& elapsed)
+
+
+void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime)
 {
     handleIntersection();
-    if (elapsed.asMilliseconds() >= 5000 )
+    if (elapsed.asMilliseconds() >= SKINNY_SPAWN_COOLDOWN_IN_MILISECODNS)
     {
         addSkinnyZombie();
         elapsed = movementClock.restart();
+    }
+
+    if (sunSpawnTime.asMilliseconds() >= SUN_SPAWN_COOLDOWN_IN_MILISECODNS)
+    {
+        addSun();
+        sunSpawnTime = sunClock.restart();
     }
 
     for(int i = 0 ; i < allPeaShooters.size() ; i++)
@@ -73,6 +93,12 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed)
     for(auto ps : allPeaShooters)
     {
         ps->drawPeaShooter(window);
+    }
+    for(int i = 0; i < allSuns.size() ; i++)
+    {
+        if(!(allSuns[i]->passedGameField()))
+            allSuns[i]->drawAndUpdateSun(window);
+        else allSuns.erase(allSuns.begin() + i );
     }
 }
 
@@ -130,23 +156,52 @@ void Game::handleCancelDrag(IconHandler* _iconHandler)
 
 
 void Game::run()
-{
-    Time elapsed;
+{   
+    cout << 1 << endl;
+    Font font;
+    font.loadFromFile(FONT_PATH);
+    Text _scoreText;
+    _scoreText.setFont(font);
+    _scoreText.setCharacterSize(24);
+    _scoreText.setFillColor(sf::Color::White);
+    _scoreText.setPosition(SCORE_POSITION);
+    _scoreText.setOrigin(_scoreText.getLocalBounds().width / 2, _scoreText.getLocalBounds().height / 2);
+    _scoreText.setScale(SCORE_SIZE);
+    scoreText = _scoreText;
     RenderWindow window(VideoMode(BACKGROUND_LENGTH,BACKGROUND_WIDTH) , GAME_TITLE);
     window.setFramerateLimit(60);
-    Texture backGroundTexure;
+    Time elapsed , sunSpawnTime;
+    Texture backGroundTexure , backGroundSunTexture;
     backGroundTexure.loadFromFile(BACKGROUND_PATH);
     Sprite tempBackGroundImage(backGroundTexure);
+    backGroundSunTexture.loadFromFile(BACKGROUND_SUN_PATH);
+    Sprite tempBackGroundSunImage(backGroundSunTexture);
+    tempBackGroundSunImage.setScale(BACKGROUND_SUN_IMAGE_SIZE);
+    tempBackGroundSunImage.setPosition(BACKGROUND_SUN_POSITION);
+    backGroundSunImage = tempBackGroundSunImage;
     backGroundImage = tempBackGroundImage;
     IconHandler* iconHandler = new IconHandler;
     while(window.isOpen())
     {
         elapsed = movementClock.getElapsedTime();
+        sunSpawnTime = sunClock.getElapsedTime();
         Event event;
         while (window.pollEvent(event))
         {
             if (event.type == sf::Event::Closed) {
                 window.close();
+            }
+            else if (Event::MouseButtonReleased)
+            {
+                if (event.mouseButton.button == sf::Mouse::Left && allSuns.size() != 0)
+                {
+                    Vector2i mousePosition = Mouse::getPosition(window);
+                    if (allSuns[0]->getSunSprite().getGlobalBounds().contains(static_cast<float>(mousePosition.x), static_cast<float>(mousePosition.y)))
+                    {
+                        allSuns.pop_back();
+                        score += EACH_SUN_SCORE;
+                    }
+                }
             }
         }
 
@@ -154,9 +209,11 @@ void Game::run()
         handleCancelDrag(iconHandler);
         window.clear();
         window.draw(backGroundImage);
+        window.draw(backGroundSunImage);
+        drawScore(window);
         iconHandler->drawIcon(window);
         iconHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
-        updateAndDraw(window , elapsed);
+        updateAndDraw(window , elapsed , sunSpawnTime);
         window.display();  
     }
 }

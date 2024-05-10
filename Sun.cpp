@@ -1,0 +1,45 @@
+#include "Sun.hpp"
+
+bool Sun::passedGameField()
+{
+    return position.y > END_OF_FIELD_HEIGHT;
+}
+
+int Sun::randomNumGenerator(Vector2i range)
+{
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<> dist(range.x, range.y);
+    return dist(gen);
+}
+
+Sun::Sun()
+{
+    position.y = SUN_SPAWN_HEIGHT;
+    position.x = randomNumGenerator(SUN_SPAWN_RANGE);
+    Texture sunTexture;
+    sunTexture.loadFromFile(SUN_IMAGE_PATH);
+    Sprite _sunSprite(sunTexture);
+    _sunSprite.setOrigin(_sunSprite.getLocalBounds().width / 2, _sunSprite.getLocalBounds().height / 2);
+    _sunSprite.setPosition(position);
+    sunSprite = _sunSprite;
+}
+
+float Sun::moveSun()
+{
+    Time elapsed = movementClock.restart();
+    float deltaX = SUN_MOVEMENT_SPEED * elapsed.asSeconds();
+    return deltaX;
+}
+
+void Sun::drawAndUpdateSun(RenderWindow& _window)
+{
+    Texture sunTexture;
+    sunTexture.loadFromFile(SUN_IMAGE_PATH);
+    Sprite _sunSprite(sunTexture);
+    position.y += moveSun();
+    _sunSprite.setPosition(position);
+    _sunSprite.setScale(SUN_LENGTH_AND_WIDTH);
+    sunSprite = _sunSprite;
+    _window.draw(_sunSprite);
+}

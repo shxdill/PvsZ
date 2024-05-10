@@ -13,6 +13,7 @@ void PeaShooter::drawPeaShooter(RenderWindow& _window)
     peaShooterSprite.setScale(PEA_SHOOTER_SIZE);
     peaShooterSprite.setOrigin(peaShooterSprite.getLocalBounds().width / 3 , peaShooterSprite.getLocalBounds().height / 3);
     peaShooterSprite.setPosition(position);
+    _peaShooterSprite = peaShooterSprite;
     _window.draw(peaShooterSprite);
 }
 

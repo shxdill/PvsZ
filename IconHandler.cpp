@@ -38,7 +38,6 @@ bool IconHandler::isInScreen(Vector2f position)
 
 void IconHandler::drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window)
 {
-    //cout << currentPosition.x << "  " << currentPosition.y << endl;
     if(isTagged)
     {   
         if (isInScreen(mousePosition))

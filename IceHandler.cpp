@@ -1,0 +1,60 @@
+#include "IceHandler.hpp"
+
+
+IceHandler::IceHandler() {}
+
+bool IceHandler::isSpawnAllowed()
+{
+    elapsed = respawnCooldown.getElapsedTime();
+    return elapsed.asMilliseconds() >= ICE_SPAWN_COOLDOWN_MILI_SECONDS;
+}
+
+void IceHandler::drawIcon(RenderWindow& _window)
+{
+    if(isSpawnAllowed())
+    {
+        Texture _texture;
+        _texture.loadFromFile(ICE_SHOOTER_ICON_PATH);
+        Sprite icon(_texture);
+        icon.setPosition(ICE_SHOOTER_ICON_POSITION);
+        iceShooterIcon = icon;
+        _window.draw(icon);
+    }
+    else
+    {
+        Texture _texture;
+        _texture.loadFromFile(ICE_SHOOTER_GRAY_ICON_PATH);
+        Sprite icon(_texture);
+        icon.setPosition(ICE_SHOOTER_ICON_POSITION);
+        iceShooterGrayIcon = icon;
+        _window.draw(icon);
+    }
+}
+
+bool IceHandler::isInScreen(Vector2f position)
+{
+    return (position.x >= ICE_DRAG_MINIMUM_LENGHT && position.x <= ICE_DRAG_MAXIMUM_LENGHT && position.y >= ICE_DRAG_MINIMUM_HEIGHT && position.y <= ICE_DRAG_MAXIMUM_HEIGHT);
+}
+
+void IceHandler::drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window)
+{
+    if(isTagged)
+    {   
+        if (isInScreen(mousePosition))
+        {
+            currentPosition = mousePosition;
+        }
+        Texture _texture;
+        _texture.loadFromFile(ICE_SHOOTER_DRAGGING_ICON_PATH);
+        Sprite icon(_texture);
+        icon.setOrigin(icon.getLocalBounds().width / 2.f, icon.getLocalBounds().height / 2.f);
+        icon.setScale(ICE_DRAGGING_ITEM_SIZE);
+        icon.setPosition(currentPosition);
+        _window.draw(icon);
+    }
+}
+
+void IceHandler::resetTime()
+{
+    elapsed = respawnCooldown.restart();
+}

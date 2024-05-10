@@ -14,7 +14,9 @@ public :
     Vector2f getPosition();
     Time getElapsed() { return elapsed; }
     bool shootingAllowed();
+    Sprite getSprite() { return _peaShooterSprite; }
 private :
+    Sprite  _peaShooterSprite;
     Vector2f position;
     Time elapsed;
     Clock shootingCooldown;

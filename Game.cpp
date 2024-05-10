@@ -2,7 +2,7 @@
 
 void Game::addSkinnyZombie()
 {
-    Skinny* newSkinny = new Skinny(100);
+    Skinny* newSkinny = new Skinny(50);
     allSkinnies.push_back(newSkinny);
 }
 
@@ -13,9 +13,9 @@ void Game::makePeas(Vector2f startPosition)
     allPeas.push_back(_pea);
 }
 
-void Game::addPeaShooter()
+void Game::addPeaShooter(Vector2f spawnPosition)
 {
-    PeaShooter* _peaShooter = new PeaShooter({300.f , 100.f});
+    PeaShooter* _peaShooter = new PeaShooter(spawnPosition);
     allPeaShooters.push_back(_peaShooter);
 }
 
@@ -54,9 +54,9 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed)
 
     for(int i = 0 ; i < allPeaShooters.size() ; i++)
     {
-        if(allPeaShooters[0]->shootingAllowed())
+        if(allPeaShooters[i]->shootingAllowed())
         {
-            makePeas(allPeaShooters[0]->getPosition());
+            makePeas(allPeaShooters[i]->getPosition());
         }
     }
 
@@ -76,6 +76,45 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed)
     }
 }
 
+void Game::handleDragAndDrop(RenderWindow& _window , IconHandler& _iconHandler)
+{
+    static bool isDragging = false;
+    if (Mouse::isButtonPressed(Mouse::Left)) 
+    {
+        Vector2i mousePosition = Mouse::getPosition(_window);
+        Vector2f worldPosition = _window.mapPixelToCoords(mousePosition);
+        if (_iconHandler.getIcon().getGlobalBounds().contains(worldPosition) && _iconHandler.isSpawnAllowed()) 
+        {
+            if (!isDragging)
+            {
+                isDragging = true;
+                _iconHandler.isDragging();
+            }       
+        }
+    }
+    else
+    {
+        if (isDragging)
+        {
+            _iconHandler.isNotDragging();
+            isDragging = false;
+            _iconHandler.resetTime();
+            addPeaShooter(Vector2f(Mouse::getPosition(_window)));
+        }
+    }
+}
+
+
+void Game::handleCancelDrag(IconHandler& _iconHandler)
+{
+    if (Mouse::isButtonPressed(Mouse::Right)) 
+    {
+        _iconHandler.isNotDragging();
+
+    }
+}
+
+
 void Game::run()
 {
     Time elapsed;
@@ -85,6 +124,7 @@ void Game::run()
     backGroundTexure.loadFromFile(BACKGROUND_PATH);
     Sprite tempBackGroundImage(backGroundTexure);
     backGroundImage = tempBackGroundImage;
+    IconHandler iconHandler;
     while(window.isOpen())
     {
         elapsed = movementClock.getElapsedTime();
@@ -95,8 +135,13 @@ void Game::run()
                 window.close();
             }
         }
+
+        handleDragAndDrop(window , iconHandler);
+        handleCancelDrag(iconHandler);
         window.clear();
         window.draw(backGroundImage);
+        iconHandler.drawIcon(window);
+        iconHandler.drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
         updateAndDraw(window , elapsed);
         window.display();  
     }

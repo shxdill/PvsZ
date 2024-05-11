@@ -9,6 +9,7 @@ void Game::drawScore(RenderWindow& window)
 void Game::addSkinnyZombie()
 {
     Skinny* newSkinny = new Skinny(50);
+    newSkinny->setElapsed(newSkinny->getClock().getElapsedTime());
     allSkinnies.push_back(newSkinny);
 }
 
@@ -206,7 +207,7 @@ void Game::handleSunFlowerAndSkinnyIntersection()
     }
 }
 
-void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime)
+void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& animationTime )
 {
     handleIntersection();
     handleIceIntersection();
@@ -252,8 +253,10 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
 
     for (auto z : allSkinnies)
     {
+        z->updateCurrentSprite(animationTime);
         z->updateAndDraw(window);
     }
+    if(animationTime.asMilliseconds() >= 60 ) animationTime = animationClock.restart();
 
     for(auto p : allPeas)
     {
@@ -509,7 +512,7 @@ void Game::run()
     scoreText = _scoreText;
     RenderWindow window(VideoMode(BACKGROUND_LENGTH,BACKGROUND_WIDTH) , GAME_TITLE);
     window.setFramerateLimit(60);
-    Time elapsed , sunSpawnTime;
+    Time elapsed , sunSpawnTime , animationTime;
     Texture backGroundTexure , backGroundSunTexture;
     backGroundTexure.loadFromFile(BACKGROUND_PATH);
     Sprite tempBackGroundImage(backGroundTexure);
@@ -527,6 +530,7 @@ void Game::run()
     {
         elapsed = movementClock.getElapsedTime();
         sunSpawnTime = sunClock.getElapsedTime();
+        animationTime = animationClock.getElapsedTime();
         Event event;
         while (window.pollEvent(event))
         {
@@ -582,7 +586,7 @@ void Game::run()
         iceHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
         wallnutHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
         sunFlowerHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
-        updateAndDraw(window , elapsed , sunSpawnTime);
+        updateAndDraw(window , elapsed , sunSpawnTime , animationTime);
         window.display();  
     }
 }

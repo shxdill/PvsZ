@@ -5,6 +5,7 @@
 #include <vector>
 #include <random>
 #include <chrono>
+#include <iostream>
 using namespace sf;
 using namespace std;
 
@@ -23,9 +24,17 @@ public :
     void setPosition(Vector2f _position){ position = _position;}
     int randomNumGenerator(int minValue, int maxValue);
     Sprite getSprite() { return __skinnySprite; }
+    void updateCurrentSprite(Time _elapsed);
+    void setElapsed(Time _elapsed){elapsed = _elapsed;}
+    Time getElapsed(){return elapsed;}
+    Clock getClock(){return animationClock;}
 private:
     Vector2f position;
     Sprite __skinnySprite;
+    vector <Texture> animationTextures;
+    int currentSprite = 0;
     Clock movementClock;
+    Time elapsed;
+    Clock animationClock;
     float speed;
 };

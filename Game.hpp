@@ -60,7 +60,7 @@ public :
     bool checkSunFlowerAndSkinnyIntersection(SunFlower* _sunFlower , Skinny* _skinny);
     
     void handleIntersection();
-    void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime);
+    void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime ,Time& animationTime);
     void handleIceIntersection();
     void handlePeaShooterAndSkinnyIntersection();
     void handleIceShooterAndSkinnyIntersection();
@@ -95,6 +95,7 @@ private :
     Sprite backGroundImage;
     Clock movementClock;
     Clock sunClock;
+    Clock animationClock;
     Sprite backGroundSunImage;
     Text scoreText;
     int score = 0;

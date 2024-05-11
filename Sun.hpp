@@ -18,8 +18,10 @@ class Sun
 {
     public : 
     Sun();
+    Sun(Vector2f position);
     float moveSun();
     void drawAndUpdateSun(RenderWindow& _window);
+    void drawFlowerSun(RenderWindow& _window);
     int randomNumGenerator(Vector2i range);
     bool passedGameField();
     Vector2f getSunPosition(){return position;}

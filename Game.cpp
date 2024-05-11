@@ -32,27 +32,37 @@ void Game::makeIces(Vector2f startPosition)
     allIces.push_back(_ice);
 }
 
+void Game::makeSunFlowerSuns(Vector2f spawnPosition)
+{
+    Sun* _Sun = new Sun(spawnPosition);
+    allFlowerSuns.push_back(_Sun);
+}
+
 void Game::addPeaShooter(Vector2f spawnPosition)
 {
     PeaShooter* _peaShooter = new PeaShooter(spawnPosition);
+    score -= _peaShooter-> getCost();
     allPeaShooters.push_back(_peaShooter);
 }
 
 void Game::addIceShooter(Vector2f spawnPosition)
 {
     IceShooter* _iceShooter = new IceShooter(spawnPosition);
+    score -= _iceShooter-> getCost();
     allIceShooters.push_back(_iceShooter);
 }
 
 void Game::addWallnut(Vector2f spawnPosition)
 {
     Wallnut* _wallnut = new Wallnut(spawnPosition);
+    score -= _wallnut-> getCost();
     allWallnuts.push_back(_wallnut);
 }
 
 void Game::addSunFlower(Vector2f spawnPosition)
 {
     SunFlower* _sunflower = new SunFlower(spawnPosition);
+    score -= _sunflower-> getCost();
     allSunFlowers.push_back(_sunflower);
 }
 
@@ -232,6 +242,14 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
         }
     }
 
+    for(int i = 0 ; i < allSunFlowers.size() ; i++)
+    {
+        if (allSunFlowers[i] ->isSunSpawnAllowed())
+        {
+            makeSunFlowerSuns( allSunFlowers[i] -> getPosition());
+        }
+    }
+
     for (auto z : allSkinnies)
     {
         z->updateAndDraw(window);
@@ -256,6 +274,11 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
         if(!(allSuns[i]->passedGameField()))
             allSuns[i]->drawAndUpdateSun(window);
         else allSuns.erase(allSuns.begin() + i );
+    }
+
+    for (auto sun : allFlowerSuns)
+    {
+        sun -> drawFlowerSun(window);
     }
 
     for(auto is : allIceShooters)
@@ -520,6 +543,14 @@ void Game::run()
                         allSuns.pop_back();
                         score += EACH_SUN_SCORE;
                     }
+                    for (int i = 0 ; i < allFlowerSuns.size() ; i++)
+                    {
+                        if (allFlowerSuns[i]->getSunSprite().getGlobalBounds().contains(static_cast<float>(mousePosition.x), static_cast<float>(mousePosition.y)))
+                        {
+                            allFlowerSuns.erase(allFlowerSuns.begin() + i);
+                            score += EACH_FLOWER_SUN_SCORE;
+                        }
+                    }
                 }
             }
         }
@@ -542,10 +573,10 @@ void Game::run()
         window.draw(backGroundSunImage);
         drawScore(window);
 
-        iconHandler->drawIcon(window);
-        iceHandler->drawIcon(window);
-        wallnutHandler->drawIcon(window);
-        sunFlowerHandler->drawIcon(window);
+        iconHandler->drawIcon(window , score);
+        iceHandler->drawIcon(window , score );
+        wallnutHandler->drawIcon(window , score);
+        sunFlowerHandler->drawIcon(window , score);
 
         iconHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
         iceHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);

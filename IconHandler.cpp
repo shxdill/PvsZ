@@ -3,15 +3,20 @@
 
 IconHandler::IconHandler() {}
 
+bool IconHandler::enoughMoney(int score)
+{
+    return score >= cost;
+}
+
 bool IconHandler::isSpawnAllowed()
 {
     elapsed = respawnCooldown.getElapsedTime();
     return elapsed.asMilliseconds() >= SPAWN_COOLDOWN_MILI_SECONDS;
 }
 
-void IconHandler::drawIcon(RenderWindow& _window)
+void IconHandler::drawIcon(RenderWindow& _window , int _score)
 {
-    if(isSpawnAllowed())
+    if(isSpawnAllowed() && enoughMoney(_score))
     {
         Texture _texture;
         _texture.loadFromFile(PEA_SHOOTER_ICON_PATH);

@@ -13,6 +13,18 @@ int Sun::randomNumGenerator(Vector2i range)
     return dist(gen);
 }
 
+Sun::Sun(Vector2f _position)
+{
+    position.x = _position.x + 20; ///////const
+    position.y = _position.y + 5;  ///////const
+    Texture sunTexture;
+    sunTexture.loadFromFile(SUN_IMAGE_PATH);
+    Sprite _sunSprite(sunTexture);
+    _sunSprite.setOrigin(_sunSprite.getLocalBounds().width / 2, _sunSprite.getLocalBounds().height / 2);
+    _sunSprite.setPosition(position);
+    sunSprite = _sunSprite;
+}
+
 Sun::Sun()
 {
     position.y = SUN_SPAWN_HEIGHT;
@@ -38,6 +50,17 @@ void Sun::drawAndUpdateSun(RenderWindow& _window)
     sunTexture.loadFromFile(SUN_IMAGE_PATH);
     Sprite _sunSprite(sunTexture);
     position.y += moveSun();
+    _sunSprite.setPosition(position);
+    _sunSprite.setScale(SUN_LENGTH_AND_WIDTH);
+    sunSprite = _sunSprite;
+    _window.draw(_sunSprite);
+}
+
+void Sun::drawFlowerSun(RenderWindow& _window)
+{
+    Texture sunTexture;
+    sunTexture.loadFromFile(SUN_IMAGE_PATH);
+    Sprite _sunSprite(sunTexture);
     _sunSprite.setPosition(position);
     _sunSprite.setScale(SUN_LENGTH_AND_WIDTH);
     sunSprite = _sunSprite;

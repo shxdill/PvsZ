@@ -5,6 +5,7 @@ using namespace sf;
 
 const std::string WALLNUT_IMAGE_PATH = "Wallnut.png";
 const Vector2f WALLNUT_SIZE = {0.135 , 0.135};
+const int WALLNUT_COST = 50;
 
 class Wallnut {
 public :
@@ -12,7 +13,9 @@ public :
     void drawWallnut(RenderWindow& _window);
     Vector2f getPosition() { return position; }
     Sprite getSprite() { return _wallnutSprite; }
+    int getCost() {return cost; }
 private :
     Vector2f position;
     Sprite _wallnutSprite;
+    int cost = WALLNUT_COST;
 };

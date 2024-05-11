@@ -13,12 +13,13 @@ const int DRAG_MINIMUM_LENGHT = 15 ;
 const int DRAG_MAXIMUM_LENGHT = 1080 ;
 const int DRAG_MINIMUM_HEIGHT = 15 ;
 const int DRAG_MAXIMUM_HEIGHT = 580 ; 
+const int PEASHOOTER_COST_H = 100;
 
 class IconHandler {
 public:
     IconHandler();
     bool isSpawnAllowed();
-    void drawIcon(RenderWindow& _window);
+    void drawIcon(RenderWindow& _window , int _score);
     void drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window);
     void isDragging() { isTagged = true; };
     void isNotDragging() { isTagged = false; }
@@ -26,6 +27,7 @@ public:
     bool getTaggedStatus() { return isTagged; }
     void resetTime();
     bool isInScreen(Vector2f position);
+    bool enoughMoney(int score);
 private:
     Sprite peaShooterIcon;
     Sprite peaShooterGrayIcon;
@@ -33,4 +35,5 @@ private:
     Clock respawnCooldown;
     Vector2f currentPosition;
     bool isTagged = false;
+    int cost = PEASHOOTER_COST_H;
 };

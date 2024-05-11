@@ -3,15 +3,20 @@
 
 SunFlowerHandler::SunFlowerHandler() {}
 
+bool SunFlowerHandler::enoughMoney(int score)
+{
+    return score >= cost ;
+}
+
 bool SunFlowerHandler::isSpawnAllowed()
 {
     elapsed = respawnCooldown.getElapsedTime();
     return elapsed.asMilliseconds() >= SUN_FLOWER_SPAWN_COOLDOWN_MILI_SECONDS;
 }
 
-void SunFlowerHandler::drawIcon(RenderWindow& _window)
+void SunFlowerHandler::drawIcon(RenderWindow& _window , int _score)
 {
-    if(isSpawnAllowed())
+    if(isSpawnAllowed() && enoughMoney(_score))
     {
         Texture _texture;
         _texture.loadFromFile(SUN_FLOWER_ICON_PATH);

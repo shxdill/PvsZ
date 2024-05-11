@@ -28,16 +28,16 @@ const int PLANT_SPAWN_MAXIMUM_LENGHT = 960;
 const int PLANT_SPAWN_MINIMUM_HEIGHT = 85;
 const int PLANT_SPAWN_MAXIMUM_HEIGHT = 566;
 const int SKINNY_SPAWN_COOLDOWN_IN_MILISECODNS = 5000;
-const int SUN_SPAWN_COOLDOWN_IN_MILISECODNS = 30000;
+const int SUN_SPAWN_COOLDOWN_IN_MILISECODNS = 10000;
 const string BACKGROUND_PATH = "BackGround.png";
 const string BACKGROUND_SUN_PATH = "Final_Sun3.png";
 const string FONT_PATH = "ARIALBD.TTF";
-const int EACH_SUN_SCORE = 20;
+const int EACH_SUN_SCORE = 50;
 const Vector2f BACKGROUND_SUN_IMAGE_SIZE = {0.16 , 0.16};
 const Vector2f BACKGROUND_SUN_POSITION = {40, 5};
 const Vector2f SCORE_POSITION = {140.f , 25.f};
 const Vector2f SCORE_SIZE = {1.3 , 1.3};
-
+const int EACH_FLOWER_SUN_SCORE = 25;
 
 class Game {
 public :
@@ -45,6 +45,7 @@ public :
 
     void makePeas(Vector2f startPosition);
     void makeIces(Vector2f startPosition);
+    void makeSunFlowerSuns(Vector2f spawnPosition);
 
     void addPeaShooter(Vector2f spawnPosition);
     void addIceShooter(Vector2f spawnPosition);
@@ -86,6 +87,7 @@ private :
     vector<PeaShooter*> allPeaShooters;
     vector<Pea*> allPeas;
     vector<Sun*> allSuns;
+    vector<Sun*> allFlowerSuns;
     vector<IceShooter*> allIceShooters;
     vector<Ice*> allIces;
     vector<Wallnut*> allWallnuts;

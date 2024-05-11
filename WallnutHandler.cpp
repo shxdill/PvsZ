@@ -1,7 +1,14 @@
 #include "WallnutHandler.hpp"
 
 
-WallnutHandler::WallnutHandler() {}
+
+WallnutHandler::WallnutHandler() {};
+
+
+bool WallnutHandler::enoughMoney(int _score)
+{
+    return _score >= cost;
+}
 
 bool WallnutHandler::isSpawnAllowed()
 {
@@ -9,9 +16,9 @@ bool WallnutHandler::isSpawnAllowed()
     return elapsed.asMilliseconds() >= WALLNUT_SPAWN_COOLDOWN_MILI_SECONDS;
 }
 
-void WallnutHandler::drawIcon(RenderWindow& _window)
+void WallnutHandler::drawIcon(RenderWindow& _window , int _score)
 {
-    if(isSpawnAllowed())
+    if(isSpawnAllowed() && enoughMoney(_score))
     {
         Texture _texture;
         _texture.loadFromFile(WALLNUT_ICON_PATH);

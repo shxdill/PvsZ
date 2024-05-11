@@ -13,12 +13,14 @@ const int ICE_DRAG_MINIMUM_LENGHT = 15 ;
 const int ICE_DRAG_MAXIMUM_LENGHT = 1080 ;
 const int ICE_DRAG_MINIMUM_HEIGHT = 15 ;
 const int ICE_DRAG_MAXIMUM_HEIGHT = 580 ; 
+const int ICESHOOTER_COST_H = 150;
 
 class IceHandler {
 public:
     IceHandler();
+    bool enoughMoney(int score);
     bool isSpawnAllowed();
-    void drawIcon(RenderWindow& _window);
+    void drawIcon(RenderWindow& _window , int _score);
     void drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window);
     void isDragging() { isTagged = true; };
     void isNotDragging() { isTagged = false; }
@@ -33,4 +35,5 @@ private:
     Clock respawnCooldown;
     Vector2f currentPosition;
     bool isTagged = false;
+    int cost = ICESHOOTER_COST_H;
 };

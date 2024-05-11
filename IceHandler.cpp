@@ -3,15 +3,20 @@
 
 IceHandler::IceHandler() {}
 
+bool IceHandler::enoughMoney(int score)
+{
+    return score >= cost;
+}
+
 bool IceHandler::isSpawnAllowed()
 {
     elapsed = respawnCooldown.getElapsedTime();
     return elapsed.asMilliseconds() >= ICE_SPAWN_COOLDOWN_MILI_SECONDS;
 }
 
-void IceHandler::drawIcon(RenderWindow& _window)
+void IceHandler::drawIcon(RenderWindow& _window , int _score)
 {
-    if(isSpawnAllowed())
+    if(isSpawnAllowed() && enoughMoney(_score))
     {
         Texture _texture;
         _texture.loadFromFile(ICE_SHOOTER_ICON_PATH);

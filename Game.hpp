@@ -17,6 +17,7 @@
 #include "WallnutHandler.hpp"
 #include "SunFlower.hpp"
 #include "SunFlowerHandler.hpp"
+#include "ObjectInfo.hpp"
 using namespace sf;
 using namespace std;
 
@@ -39,9 +40,10 @@ const Vector2f SCORE_POSITION = {140.f , 25.f};
 const Vector2f SCORE_SIZE = {1.3 , 1.3};
 const int EACH_FLOWER_SUN_SCORE = 25;
 
+
 class Game {
 public :
-    void addSkinnyZombie();
+    void addSkinnyZombie(ObjectInfo _objectInfo);
 
     void makePeas(Vector2f startPosition);
     void makeIces(Vector2f startPosition);
@@ -49,7 +51,7 @@ public :
 
     void addPeaShooter(Vector2f spawnPosition);
     void addIceShooter(Vector2f spawnPosition);
-    void addWallnut(Vector2f spawnPosition);
+    void addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo);
     void addSunFlower(Vector2f spawnPosition);
 
     bool checkIntersection(Pea* _pea , Skinny* _skinny);
@@ -59,17 +61,18 @@ public :
     bool checkWallnutAndSkinnyIntersection(Wallnut* _wallnut , Skinny* _skinny);
     bool checkSunFlowerAndSkinnyIntersection(SunFlower* _sunFlower , Skinny* _skinny);
     
-    void handleIntersection();
-    void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime ,Time& animationTime);
+    void handleIntersection(ObjectInfo _objectInfo);
     void handleIceIntersection();
     void handlePeaShooterAndSkinnyIntersection();
     void handleIceShooterAndSkinnyIntersection();
-    void handleWallnutAndSkinnyIntersection();
+    void handleWallnutAndSkinnyIntersection(ObjectInfo _objectInfo);
     void handleSunFlowerAndSkinnyIntersection();
+
+    void makeSkinnyUnEngaged();
 
     void handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler);
     void handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler);
-    void handleWallnutDragAndDrop(RenderWindow& _window , WallnutHandler* _wallnutHandler);   
+    void handleWallnutDragAndDrop(RenderWindow& _window , WallnutHandler* _wallnutHandler , ObjectInfo _objectInfo);   
     void handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* _sunFlowerHandler);   
 
     void handleCancelDrag(IconHandler* _iconHandler);
@@ -78,6 +81,7 @@ public :
     void handleSunFlowerCancelDrag(SunFlowerHandler* _sunFlowerHandler);
 
     bool isLose();
+    void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime ,Time& animationTime , ObjectInfo _objectInfo);
     void run();
     bool isInGameScreen(Vector2f mousePosition);
     void addSun();

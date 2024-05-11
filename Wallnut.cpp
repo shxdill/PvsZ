@@ -1,8 +1,9 @@
 #include "Wallnut.hpp"
 
-Wallnut::Wallnut(Vector2f _position)
+Wallnut::Wallnut(Vector2f _position , float _hp)
 {
     position = _position;
+    hp = _hp;
 }
 
 void Wallnut::drawWallnut(RenderWindow& _window)
@@ -15,5 +16,15 @@ void Wallnut::drawWallnut(RenderWindow& _window)
     wallnutSprite.setPosition(position);
     _wallnutSprite = wallnutSprite;
     _window.draw(wallnutSprite);
+}
+
+void Wallnut::decHp(float hpCost)
+{
+    hp -= hpCost;
+}
+
+bool Wallnut::isDead()
+{
+    return hp <= 0;
 }
 

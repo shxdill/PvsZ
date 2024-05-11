@@ -16,10 +16,9 @@ const unsigned int ZOMBIE_STARTING_LENGTH = 1000;
 class Skinny
 {
 public :
-    Skinny(float _speed);
+    Skinny(float _speed , float _hp , float _hitRate);
     float moveZombie();
     void updateAndDraw(RenderWindow& _window);
-    //void move(Skinny& self);
     Vector2f getPosition(){return position;}
     void setPosition(Vector2f _position){ position = _position;}
     int randomNumGenerator(int minValue, int maxValue);
@@ -28,6 +27,11 @@ public :
     void setElapsed(Time _elapsed){elapsed = _elapsed;}
     Time getElapsed(){return elapsed;}
     Clock getClock(){return animationClock;}
+    void decHp(float hpCost);
+    bool isDead();
+    void makeZombieEngaged();
+    void makeZombieUnEngaged();
+    bool isAttackAllowed();
 private:
     Vector2f position;
     Sprite __skinnySprite;
@@ -37,4 +41,9 @@ private:
     Time elapsed;
     Clock animationClock;
     float speed;
+    float hp;
+    bool engaged = false;
+    Time hitRateCoolDown;
+    Clock hitRateCoolDownClock;
+    float hitRate;
 };

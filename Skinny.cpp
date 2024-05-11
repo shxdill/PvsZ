@@ -17,7 +17,7 @@ void Skinny::updateCurrentSprite(Time _elapsed)
     }
 }
 
-Skinny::Skinny(float _speed)
+Skinny::Skinny(float _speed , float _hp , float _hitRate)
 {   
     vector<Texture> textures(15);
     textures[0].loadFromFile("image2.png");
@@ -38,26 +38,17 @@ Skinny::Skinny(float _speed)
     animationTextures = textures;
 
     speed = _speed;
+    hp = _hp;
+    hitRate = _hitRate;
     position.x = ZOMBIE_STARTING_LENGTH;
     int randomNum = randomNumGenerator(1 , 5);
     position.y = 20 + (100 * randomNum);
-    // for (auto t : textures)
-    // {
-    //     Sprite newSprite(t);
-    //     newSprite.setOrigin(newSprite.getLocalBounds().width / 2, newSprite.getLocalBounds().height / 2);
-    //     newSprite.setScale(0.16f , 0.16f);
-    //     newSprite.setPosition(position);
-    //     animationSprites.push_back(newSprite);
-    // }
-
-    // //hp = _hp;
-    // //damage = _damage;
-    // Texture skinnyTexture;
-    // skinnyTexture.loadFromFile("Regular_adjusted_prev_ui.png");
-    // Sprite _skinnySprite(skinnyTexture);
-    // _skinnySprite.setOrigin(_skinnySprite.getLocalBounds().width / 2, _skinnySprite.getLocalBounds().height / 2);
-    // _skinnySprite.setPosition(position);
-    // __skinnySprite = _skinnySprite;
+    Texture skinnyTexture;
+    skinnyTexture.loadFromFile("Regular_adjusted_prev_ui.png");
+    Sprite _skinnySprite(skinnyTexture);
+    _skinnySprite.setOrigin(_skinnySprite.getLocalBounds().width / 2, _skinnySprite.getLocalBounds().height / 2);
+    _skinnySprite.setPosition(position);
+    __skinnySprite = _skinnySprite;
 }   
 
 float Skinny::moveZombie()
@@ -70,11 +61,45 @@ float Skinny::moveZombie()
 
 void Skinny::updateAndDraw(RenderWindow& _window )
 {
-    position.x -= moveZombie();
+    if(!engaged)
+    {
+        position.x -= moveZombie();
+    }
     Sprite _skinnySprite (animationTextures[currentSprite]);
     _skinnySprite.setScale(0.16f , 0.16f);
     _skinnySprite.setOrigin(_skinnySprite.getLocalBounds().width / 2, _skinnySprite.getLocalBounds().height / 2);
     _skinnySprite.setPosition(position);
     __skinnySprite = _skinnySprite;
     _window.draw(_skinnySprite);
+}
+
+void Skinny::decHp(float hpCost)
+{
+    hp -= hpCost;
+}
+
+bool Skinny::isDead()
+{
+    return hp <= 0;
+}
+
+void Skinny::makeZombieEngaged()
+{
+    engaged = true;
+}
+
+void Skinny::makeZombieUnEngaged()
+{
+    engaged = false;
+}
+
+bool Skinny::isAttackAllowed()
+{
+    hitRateCoolDown = hitRateCoolDownClock.getElapsedTime();
+    if(hitRateCoolDown.asMilliseconds() >= hitRate)
+    {
+        hitRateCoolDownClock.restart();
+        return true;
+    }
+    return false;
 }

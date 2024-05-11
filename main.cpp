@@ -7,6 +7,17 @@ int main()
     return 0;
 }
 
-//g++ main.cpp Skinny.cpp Skinny.hpp Pea.hpp Pea.cpp Game.hpp Game.cpp PeaShooter.hpp PeaShooter.cpp IconHandler.cpp IconHandler.hpp IceHandler.cpp IceHandler.hpp Ice.cpp Ice.hpp IceShooter.cpp IceShooter.hpp Wallnut.cpp Wallnut.hpp WallnutHandler.cpp WallnutHandler.hpp SunFlower.cpp SunFlower.hpp SunFlowerHandler.cpp SunFlowerHandler.hpp -lsfml-window -lsfml-graphics -l
-//sfml-system
+//bug 1 : vqti zombie ye defender ro mikoshe ykhorde jolotar teleport mishe 
+//bug 2 : vqti 2 ya chn ta zombie be ye giah attack midan segmentation fault mide ya ykishin harkat mikone yki dge vaimiste (bug haye kososher)
+
+
+
+//things to do :
+//tir barfi sorat kam mikone
+//hmeye ajzaye file ro tamim bde
+//file reader bzar
+//makefile
+//animation baraye hmeye halat ha 
+//gameover va win 
+//gn ez 
 

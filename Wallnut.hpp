@@ -9,13 +9,16 @@ const int WALLNUT_COST = 50;
 
 class Wallnut {
 public :
-    Wallnut(Vector2f _position);
+    Wallnut(Vector2f _position , float _hp);
     void drawWallnut(RenderWindow& _window);
     Vector2f getPosition() { return position; }
     Sprite getSprite() { return _wallnutSprite; }
     int getCost() {return cost; }
+    void decHp(float hpCost);
+    bool isDead();
 private :
     Vector2f position;
     Sprite _wallnutSprite;
     int cost = WALLNUT_COST;
+    float hp;
 };

@@ -1,15 +1,17 @@
 #include "SunFlower.hpp"
 
-SunFlower::SunFlower(Vector2f _position , float _hp)
+SunFlower::SunFlower(Vector2f _position , float _hp , int _cost , int _hitRate)
 {
     position = _position;
     hp = _hp;
+    cost = _cost;
+    hitRate = _hitRate;
 }
 
 bool SunFlower::isSunSpawnAllowed()
 {
     elapsed = sunSpawnCoolDown.getElapsedTime();
-    if(elapsed.asMilliseconds() >= SUNFLOWER_SUN_SPAWN_COOLDOWN)
+    if(elapsed.asMilliseconds() >= hitRate)
     {
         elapsed = sunSpawnCoolDown.restart();
         return true;

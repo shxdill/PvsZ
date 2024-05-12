@@ -1,6 +1,6 @@
 #include "ObjectInfo.hpp"
 
-ObjectInfo::ObjectInfo(float _peaDamage , float _iceDamage , float _skinnyDamage , float _skinnyHp , float _skinnySpeed , float _peaShooterHp , float _iceShooterHp , float _sunFlowerHp , float _wallnutHp , float _skinnyHitRate)
+ObjectInfo::ObjectInfo(float _peaDamage , float _iceDamage , float _skinnyDamage , float _skinnyHp , float _skinnySpeed , float _peaShooterHp , float _iceShooterHp , float _sunFlowerHp , float _wallnutHp , float _skinnyHitRate , float _peaShooterHitRate , float _iceShooterHitRate , float _peaShooterCoolDown , float _iceShooterCoolDown , float _wallnutCoolDown , float _sunFlowerCoolDown , float _peaSpeed , float _iceSpeed)
 {
     peaDamage = _peaDamage;
     iceDamage = _iceDamage;
@@ -12,6 +12,14 @@ ObjectInfo::ObjectInfo(float _peaDamage , float _iceDamage , float _skinnyDamage
     iceShooterHp = _iceShooterHp;
     sunFlowerHp = _sunFlowerHp;
     wallnutHp = _wallnutHp;
+    peaShooterHitRate = _peaShooterHitRate;
+    iceShooterHitRate = _iceShooterHitRate;
+    peaShooterCoolDown = _peaShooterCoolDown;
+    iceShooterCoolDown = _iceShooterCoolDown;
+    sunFlowerCoolDown = _sunFlowerCoolDown;
+    wallnutCoolDown = _wallnutCoolDown;
+    peaSpeed = _peaSpeed;
+    iceSpeed = _iceSpeed;
 }
 
 float ObjectInfo::getPeaDamage()

@@ -34,6 +34,8 @@ public :
     bool isAttackAllowed();
     void zombieFreezeStatus();
     void incFreezeTime();
+    void resetFreeze();
+    float getFreezTime() { return freezeTime; }
 private:
     Vector2f position;
     Sprite __skinnySprite;

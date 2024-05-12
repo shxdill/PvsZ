@@ -1,9 +1,10 @@
 #include "Wallnut.hpp"
 
-Wallnut::Wallnut(Vector2f _position , float _hp)
+Wallnut::Wallnut(Vector2f _position , float _hp , int _cost)
 {
     position = _position;
     hp = _hp;
+    cost = _cost;
 }
 
 void Wallnut::drawWallnut(RenderWindow& _window)

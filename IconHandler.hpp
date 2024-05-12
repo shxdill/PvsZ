@@ -3,7 +3,6 @@
 using namespace sf;
 using namespace std;
 
-const int SPAWN_COOLDOWN_MILI_SECONDS = 5000;
 const Vector2f PEA_SHOOTER_ICON_POSITION = {50 , 100};
 const Vector2f DRAGGING_ITEM_SIZE = {0.135 , 0.135};
 const string PEA_SHOOTER_ICON_PATH = "PeaShooter_Icon.png";
@@ -17,7 +16,7 @@ const int PEASHOOTER_COST_H = 100;
 
 class IconHandler {
 public:
-    IconHandler();
+    IconHandler(float _coolDown);
     bool isSpawnAllowed();
     void drawIcon(RenderWindow& _window , int _score);
     void drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window);
@@ -36,4 +35,5 @@ private:
     Vector2f currentPosition;
     bool isTagged = false;
     int cost = PEASHOOTER_COST_H;
+    float coolDown;
 };

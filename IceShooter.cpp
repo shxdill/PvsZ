@@ -1,9 +1,11 @@
 #include "IceShooter.hpp"
 
-IceShooter::IceShooter(Vector2f _position , float _hp)
+IceShooter::IceShooter(Vector2f _position , float _hp , float _hitRate , int _cost)
 {
     position = _position;
     hp = _hp;
+    hitRate = _hitRate;
+    cost = _cost;
 }
 
 void IceShooter::drawIceShooter(RenderWindow& _window)
@@ -26,7 +28,7 @@ Vector2f IceShooter::getPosition()
 bool IceShooter::shootingAllowed()
 {
     elapsed = shootingCooldown.getElapsedTime();
-    if(elapsed.asMilliseconds() >= ICE_SHOOTING_COOLDOWN)
+    if(elapsed.asMilliseconds() >= hitRate)
     {
         elapsed = shootingCooldown.restart();
         return true;

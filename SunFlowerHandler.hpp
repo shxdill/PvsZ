@@ -3,7 +3,6 @@
 using namespace sf;
 using namespace std;
 
-const int SUN_FLOWER_SPAWN_COOLDOWN_MILI_SECONDS = 5000;
 const Vector2f SUN_FLOWER_ICON_POSITION = {50 , 400};
 const Vector2f SUN_FLOWER_DRAGGING_ITEM_SIZE = {0.135 , 0.135};
 const string SUN_FLOWER_ICON_PATH = "SunFlower_Icon.png";
@@ -17,7 +16,7 @@ const int SUNFLOWER_COST_H = 50;
 
 class SunFlowerHandler {
 public:
-    SunFlowerHandler();
+    SunFlowerHandler(float _coolDown);
     bool isSpawnAllowed();
     void drawIcon(RenderWindow& _window , int _score);
     void drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window);
@@ -36,4 +35,5 @@ private:
     Vector2f currentPosition;
     bool isTagged = false;
     int cost = SUNFLOWER_COST_H;
+    float coolDown;
 };

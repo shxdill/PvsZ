@@ -1,14 +1,15 @@
 #include "Pea.hpp"
 
-Pea::Pea(Vector2f _position)
+Pea::Pea(Vector2f _position , float _speed)
 {
     position = _position;
+    speed = _speed;
 }
 
 float Pea::movePea()
 {
     Time elapsed = movementClock.restart();
-    float moveSpeed = PEA_MOVE_SPEED; 
+    float moveSpeed = speed; 
     float deltaX = moveSpeed * elapsed.asSeconds();
     return deltaX;
 }

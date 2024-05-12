@@ -25,8 +25,9 @@ Sun::Sun(Vector2f _position)
     sunSprite = _sunSprite;
 }
 
-Sun::Sun()
+Sun::Sun(float _speed)
 {
+    speed = _speed;
     position.y = SUN_SPAWN_HEIGHT;
     position.x = randomNumGenerator(SUN_SPAWN_RANGE);
     Texture sunTexture;
@@ -40,7 +41,7 @@ Sun::Sun()
 float Sun::moveSun()
 {
     Time elapsed = movementClock.restart();
-    float deltaX = SUN_MOVEMENT_SPEED * elapsed.asSeconds();
+    float deltaX = speed * elapsed.asSeconds();
     return deltaX;
 }
 

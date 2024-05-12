@@ -3,7 +3,6 @@
 using namespace sf;
 using namespace std;
 
-const int ICE_SPAWN_COOLDOWN_MILI_SECONDS = 5000;
 const Vector2f ICE_SHOOTER_ICON_POSITION = {50 , 200};
 const Vector2f ICE_DRAGGING_ITEM_SIZE = {0.135 , 0.135};
 const string ICE_SHOOTER_ICON_PATH = "IceShooter_Icon.png";
@@ -17,7 +16,7 @@ const int ICESHOOTER_COST_H = 150;
 
 class IceHandler {
 public:
-    IceHandler();
+    IceHandler(float _coolDown);
     bool enoughMoney(int score);
     bool isSpawnAllowed();
     void drawIcon(RenderWindow& _window , int _score);
@@ -36,4 +35,5 @@ private:
     Vector2f currentPosition;
     bool isTagged = false;
     int cost = ICESHOOTER_COST_H;
+    float coolDown;
 };

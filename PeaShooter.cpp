@@ -1,9 +1,11 @@
 #include "PeaShooter.hpp"
 
-PeaShooter::PeaShooter(Vector2f _position , float _hp)
+PeaShooter::PeaShooter(Vector2f _position , float _hp , float _hitRate , int _cost)
 {
     position = _position;
     hp = _hp;
+    hitRate = _hitRate;
+    cost = _cost;
 }
 
 void PeaShooter::drawPeaShooter(RenderWindow& _window)
@@ -26,7 +28,7 @@ Vector2f PeaShooter::getPosition()
 bool PeaShooter::shootingAllowed()
 {
     elapsed = shootingCooldown.getElapsedTime();
-    if(elapsed.asMilliseconds() >= PEA_SHOOTING_COOLDOWN)
+    if(elapsed.asMilliseconds() >= hitRate)
     {
         elapsed = shootingCooldown.restart();
         return true;

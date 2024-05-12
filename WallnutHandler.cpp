@@ -2,7 +2,10 @@
 
 
 
-WallnutHandler::WallnutHandler() {};
+WallnutHandler::WallnutHandler(float _coolDown)
+{
+    coolDown = _coolDown;
+}
 
 
 bool WallnutHandler::enoughMoney(int _score)
@@ -13,7 +16,7 @@ bool WallnutHandler::enoughMoney(int _score)
 bool WallnutHandler::isSpawnAllowed()
 {
     elapsed = respawnCooldown.getElapsedTime();
-    return elapsed.asMilliseconds() >= WALLNUT_SPAWN_COOLDOWN_MILI_SECONDS;
+    return elapsed.asMilliseconds() >= coolDown;
 }
 
 void WallnutHandler::drawIcon(RenderWindow& _window , int _score)

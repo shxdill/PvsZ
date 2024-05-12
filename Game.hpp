@@ -29,7 +29,6 @@ const int PLANT_SPAWN_MAXIMUM_LENGHT = 960;
 const int PLANT_SPAWN_MINIMUM_HEIGHT = 85;
 const int PLANT_SPAWN_MAXIMUM_HEIGHT = 566;
 const int SKINNY_SPAWN_COOLDOWN_IN_MILISECODNS = 5000;
-const int SUN_SPAWN_COOLDOWN_IN_MILISECODNS = 10000;
 const string BACKGROUND_PATH = "BackGround.png";
 const string BACKGROUND_SUN_PATH = "Final_Sun3.png";
 const string FONT_PATH = "ARIALBD.TTF";
@@ -45,8 +44,8 @@ class Game {
 public :
     void addSkinnyZombie(ObjectInfo _objectInfo);
 
-    void makePeas(Vector2f startPosition);
-    void makeIces(Vector2f startPosition);
+    void makePeas(Vector2f startPosition , ObjectInfo _objectInfo);
+    void makeIces(Vector2f startPosition , ObjectInfo _objectInfo);
     void makeSunFlowerSuns(Vector2f spawnPosition);
 
     void addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);
@@ -84,7 +83,7 @@ public :
     void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime ,Time& animationTime , ObjectInfo _objectInfo);
     void run();
     bool isInGameScreen(Vector2f mousePosition);
-    void addSun();
+    void addSun(ObjectInfo _objectInfo);
     void drawScore(RenderWindow& window);
 private :
     vector<Skinny*> allSkinnies;

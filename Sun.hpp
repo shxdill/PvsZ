@@ -7,7 +7,6 @@
 using namespace std;
 using namespace sf;
 
-const int SUN_MOVEMENT_SPEED = 40.f;
 const Vector2f SUN_LENGTH_AND_WIDTH = {0.1 , 0.1};
 const string SUN_IMAGE_PATH = "Final_Sun.png";
 const float SUN_SPAWN_HEIGHT = 10.f;
@@ -17,7 +16,7 @@ const int END_OF_FIELD_HEIGHT = 600;
 class Sun
 {
     public : 
-    Sun();
+    Sun(float _speed);
     Sun(Vector2f position);
     float moveSun();
     void drawAndUpdateSun(RenderWindow& _window);
@@ -31,4 +30,5 @@ class Sun
     Clock movementClock;
     Time elapsed;
     Sprite sunSprite;
+    float speed;
 };

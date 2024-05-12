@@ -4,13 +4,11 @@
 using namespace sf;
 
 const std::string PEA_SHOOTER_IMAGE_PATH = "PeaShooter.png";
-const int PEA_SHOOTING_COOLDOWN = 2500;
 const Vector2f PEA_SHOOTER_SIZE = {0.135 , 0.135};
-const int PEASHOOTER_COST = 100;
 
 class PeaShooter {
 public :
-    PeaShooter(Vector2f _position , float _hp);
+    PeaShooter(Vector2f _position , float _hp , float _hitRate , int _cost);
     void drawPeaShooter(RenderWindow& _window);
     Vector2f getPosition();
     Time getElapsed() { return elapsed; }
@@ -24,6 +22,7 @@ private :
     Vector2f position;
     Time elapsed;
     Clock shootingCooldown;
-    int cost = PEASHOOTER_COST;
+    int cost;
     float hp;
+    float hitRate;
 };

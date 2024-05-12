@@ -1,7 +1,10 @@
 #include "SunFlowerHandler.hpp"
 
 
-SunFlowerHandler::SunFlowerHandler() {}
+SunFlowerHandler::SunFlowerHandler(float _coolDown)
+{
+    float coolDown = _coolDown;
+}
 
 bool SunFlowerHandler::enoughMoney(int score)
 {
@@ -11,7 +14,7 @@ bool SunFlowerHandler::enoughMoney(int score)
 bool SunFlowerHandler::isSpawnAllowed()
 {
     elapsed = respawnCooldown.getElapsedTime();
-    return elapsed.asMilliseconds() >= SUN_FLOWER_SPAWN_COOLDOWN_MILI_SECONDS;
+    return elapsed.asMilliseconds() >= coolDown;
 }
 
 void SunFlowerHandler::drawIcon(RenderWindow& _window , int _score)

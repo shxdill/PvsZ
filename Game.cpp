@@ -13,23 +13,23 @@ void Game::addSkinnyZombie(ObjectInfo _objectInfo)
     allSkinnies.push_back(newSkinny);
 }
 
-void Game::addSun()
+void Game::addSun(ObjectInfo _objectInfo)
 {
-    Sun* newSun = new Sun();
+    Sun* newSun = new Sun(_objectInfo.getSunDroppingSpeed());
     allSuns.push_back(newSun);
 }
 
-void Game::makePeas(Vector2f startPosition)
+void Game::makePeas(Vector2f startPosition , ObjectInfo _objectInfo)
 {
 
-    Pea* _pea = new Pea(startPosition);
+    Pea* _pea = new Pea(startPosition , _objectInfo.getPeaSpeed());
     allPeas.push_back(_pea);
 }
 
-void Game::makeIces(Vector2f startPosition)
+void Game::makeIces(Vector2f startPosition , ObjectInfo _objectInfo)
 {
 
-    Ice* _ice = new Ice(startPosition);
+    Ice* _ice = new Ice(startPosition , _objectInfo.getIceSpeed());
     allIces.push_back(_ice);
 }
 
@@ -41,28 +41,28 @@ void Game::makeSunFlowerSuns(Vector2f spawnPosition)
 
 void Game::addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
-    PeaShooter* _peaShooter = new PeaShooter(spawnPosition , _objectInfo.getPeaShooterHp());
+    PeaShooter* _peaShooter = new PeaShooter(spawnPosition , _objectInfo.getPeaShooterHp() , _objectInfo.getPeaShooterHitRate() , _objectInfo.getPeaShooterPrice());
     score -= _peaShooter-> getCost();
     allPeaShooters.push_back(_peaShooter);
 }
 
 void Game::addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
-    IceShooter* _iceShooter = new IceShooter(spawnPosition , _objectInfo.getIceShooterHp());
+    IceShooter* _iceShooter = new IceShooter(spawnPosition , _objectInfo.getIceShooterHp() , _objectInfo.getIceShooterHitRate() , _objectInfo.getIceShooterPrice());
     score -= _iceShooter-> getCost();
     allIceShooters.push_back(_iceShooter);
 }
 
 void Game::addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
-    Wallnut* _wallnut = new Wallnut(spawnPosition , _objectInfo.getWallnutHp());
+    Wallnut* _wallnut = new Wallnut(spawnPosition , _objectInfo.getWallnutHp() , _objectInfo.getWallnutPrice());
     score -= _wallnut-> getCost();
     allWallnuts.push_back(_wallnut);
 }
 
 void Game::addSunFlower(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
-    SunFlower* _sunflower = new SunFlower(spawnPosition , _objectInfo.getSunFlowerHp());
+    SunFlower* _sunflower = new SunFlower(spawnPosition , _objectInfo.getSunFlowerHp() , _objectInfo.getSunFlowerPrice() , _objectInfo.getSunFlowerHitRate());
     score -= _sunflower-> getCost();
     allSunFlowers.push_back(_sunflower);
 }
@@ -150,6 +150,10 @@ void Game::handleIceIntersection(ObjectInfo _objectInfo)
             {
                 allIces.erase(allIces.begin() + i);
                 allSkinnies[j]->decHp(_objectInfo.getIceDamage());
+                if(allSkinnies[j]->getFreezTime() <= 0)
+                {
+                    allSkinnies[j]->resetFreeze();
+                }
                 allSkinnies[j]->incFreezeTime();
                 if(allSkinnies[j]->isDead())
                 {
@@ -300,9 +304,9 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
         elapsed = movementClock.restart();
     }
 
-    if (sunSpawnTime.asMilliseconds() >= SUN_SPAWN_COOLDOWN_IN_MILISECODNS)
+    if (sunSpawnTime.asMilliseconds() >= _objectInfo.getSunSpawnCoolDown())
     {
-        addSun();
+        addSun(_objectInfo);
         sunSpawnTime = sunClock.restart();
     }
 
@@ -310,7 +314,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
     {
         if(allPeaShooters[i]->shootingAllowed())
         {
-            makePeas(allPeaShooters[i]->getPosition());
+            makePeas(allPeaShooters[i]->getPosition() , _objectInfo);
         }
     }
 
@@ -318,7 +322,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
     {
         if(allIceShooters[i]->shootingAllowed())
         {
-            makeIces(allIceShooters[i]->getPosition());
+            makeIces(allIceShooters[i]->getPosition() , _objectInfo);
         }
     }
 
@@ -601,11 +605,11 @@ void Game::run()
     tempBackGroundSunImage.setPosition(BACKGROUND_SUN_POSITION);
     backGroundSunImage = tempBackGroundSunImage;
     backGroundImage = tempBackGroundImage;
-    IconHandler* iconHandler = new IconHandler;
-    IceHandler* iceHandler = new IceHandler;
-    WallnutHandler* wallnutHandler = new WallnutHandler;
-    SunFlowerHandler* sunFlowerHandler = new SunFlowerHandler;
-    ObjectInfo objectInfo(10 , 10 , 50 , 30 , 20 , 100 , 100 , 100 , 150 , 7000);
+    ObjectInfo objectInfo(10 , 10 , 50 , 30 , 20 , 100 , 100 , 100 , 150 , 7000 , 2500 , 2500 , 5000 , 5000 , 5000 , 5000 , 2500 , 2500);
+    IconHandler* iconHandler = new IconHandler(objectInfo.getPeaShooterCoolDown());
+    IceHandler* iceHandler = new IceHandler(objectInfo.getIceShooterCoolDown());
+    WallnutHandler* wallnutHandler = new WallnutHandler(objectInfo.getWallnutCoolDown());
+    SunFlowerHandler* sunFlowerHandler = new SunFlowerHandler(objectInfo.getSunFlowerCoolDown());
     while(window.isOpen())
     {
         elapsed = movementClock.getElapsedTime();

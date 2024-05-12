@@ -1,7 +1,10 @@
 #include "IceHandler.hpp"
 
 
-IceHandler::IceHandler() {}
+IceHandler::IceHandler(float _coolDown)
+{
+    coolDown = _coolDown;
+}
 
 bool IceHandler::enoughMoney(int score)
 {
@@ -11,7 +14,7 @@ bool IceHandler::enoughMoney(int score)
 bool IceHandler::isSpawnAllowed()
 {
     elapsed = respawnCooldown.getElapsedTime();
-    return elapsed.asMilliseconds() >= ICE_SPAWN_COOLDOWN_MILI_SECONDS;
+    return elapsed.asMilliseconds() >= coolDown;
 }
 
 void IceHandler::drawIcon(RenderWindow& _window , int _score)

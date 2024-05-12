@@ -1,7 +1,10 @@
 #include "IconHandler.hpp"
 
 
-IconHandler::IconHandler() {}
+IconHandler::IconHandler(float _coolDown)
+{
+    coolDown = _coolDown;
+}
 
 bool IconHandler::enoughMoney(int score)
 {
@@ -11,7 +14,7 @@ bool IconHandler::enoughMoney(int score)
 bool IconHandler::isSpawnAllowed()
 {
     elapsed = respawnCooldown.getElapsedTime();
-    return elapsed.asMilliseconds() >= SPAWN_COOLDOWN_MILI_SECONDS;
+    return elapsed.asMilliseconds() >= coolDown;
 }
 
 void IconHandler::drawIcon(RenderWindow& _window , int _score)

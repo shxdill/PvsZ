@@ -3,7 +3,6 @@
 using namespace sf;
 using namespace std;
 
-const int WALLNUT_SPAWN_COOLDOWN_MILI_SECONDS = 5000;
 const Vector2f WALLNUT_ICON_POSITION = {50 , 300};
 const Vector2f WALLNUT_DRAGGING_ITEM_SIZE = {0.135 , 0.135};
 const string WALLNUT_ICON_PATH = "Wallnut_Icon.png";
@@ -17,7 +16,7 @@ const int WALLNUT_COST_H = 50;
 
 class WallnutHandler {
 public:
-    WallnutHandler();
+    WallnutHandler(float _coolDown);
     bool isSpawnAllowed();
     void drawIcon(RenderWindow& _window , int _score);
     void drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window);
@@ -36,4 +35,5 @@ private:
     Vector2f currentPosition;
     bool isTagged = false;
     int cost = WALLNUT_COST_H;
+    float coolDown;
 };

@@ -32,6 +32,8 @@ public :
     void makeZombieEngaged();
     void makeZombieUnEngaged();
     bool isAttackAllowed();
+    void zombieFreezeStatus();
+    void incFreezeTime();
 private:
     Vector2f position;
     Sprite __skinnySprite;
@@ -46,4 +48,8 @@ private:
     Time hitRateCoolDown;
     Clock hitRateCoolDownClock;
     float hitRate;
+    Time freeze;
+    Clock freezeClock;
+    bool isFreeze = false;
+    float freezeTime = 0;
 };

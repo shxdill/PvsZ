@@ -1,8 +1,9 @@
 #include "SunFlower.hpp"
 
-SunFlower::SunFlower(Vector2f _position)
+SunFlower::SunFlower(Vector2f _position , float _hp)
 {
     position = _position;
+    hp = _hp;
 }
 
 bool SunFlower::isSunSpawnAllowed()
@@ -29,4 +30,14 @@ void SunFlower::drawSunFlower(RenderWindow& _window)
     sunFlowerSprite.setPosition(position);
     _sunFlowerSprite = sunFlowerSprite;
     _window.draw(sunFlowerSprite);
+}
+
+void SunFlower::decHp(float hpCost)
+{
+    hp -= hpCost;
+}
+
+bool SunFlower::isDead()
+{
+    return hp <= 0;
 }

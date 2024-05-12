@@ -39,16 +39,16 @@ void Game::makeSunFlowerSuns(Vector2f spawnPosition)
     allFlowerSuns.push_back(_Sun);
 }
 
-void Game::addPeaShooter(Vector2f spawnPosition)
+void Game::addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
-    PeaShooter* _peaShooter = new PeaShooter(spawnPosition);
+    PeaShooter* _peaShooter = new PeaShooter(spawnPosition , _objectInfo.getPeaShooterHp());
     score -= _peaShooter-> getCost();
     allPeaShooters.push_back(_peaShooter);
 }
 
-void Game::addIceShooter(Vector2f spawnPosition)
+void Game::addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
-    IceShooter* _iceShooter = new IceShooter(spawnPosition);
+    IceShooter* _iceShooter = new IceShooter(spawnPosition , _objectInfo.getIceShooterHp());
     score -= _iceShooter-> getCost();
     allIceShooters.push_back(_iceShooter);
 }
@@ -60,9 +60,9 @@ void Game::addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo)
     allWallnuts.push_back(_wallnut);
 }
 
-void Game::addSunFlower(Vector2f spawnPosition)
+void Game::addSunFlower(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
-    SunFlower* _sunflower = new SunFlower(spawnPosition);
+    SunFlower* _sunflower = new SunFlower(spawnPosition , _objectInfo.getSunFlowerHp());
     score -= _sunflower-> getCost();
     allSunFlowers.push_back(_sunflower);
 }
@@ -140,7 +140,7 @@ void Game::handleIntersection(ObjectInfo _objectInfo)
     }
 }
 
-void Game::handleIceIntersection()
+void Game::handleIceIntersection(ObjectInfo _objectInfo)
 {
     for(int i = 0 ; i < allIces.size() ; i++)
     {
@@ -149,13 +149,18 @@ void Game::handleIceIntersection()
             if(checkIceIntersection(allIces[i] , allSkinnies[j]))
             {
                 allIces.erase(allIces.begin() + i);
-                allSkinnies.erase(allSkinnies.begin() + j);
+                allSkinnies[j]->decHp(_objectInfo.getIceDamage());
+                allSkinnies[j]->incFreezeTime();
+                if(allSkinnies[j]->isDead())
+                {
+                    allSkinnies.erase(allSkinnies.begin() + j);
+                }
             }
         }
     }
 }
 
-void Game::handlePeaShooterAndSkinnyIntersection()
+void Game::handlePeaShooterAndSkinnyIntersection(ObjectInfo _objectInfo)
 {
     for(int i = 0 ; i < allPeaShooters.size() ; i++)
     {
@@ -163,13 +168,21 @@ void Game::handlePeaShooterAndSkinnyIntersection()
         {
             if(checkPeaShooterAndSkinnyIntersection(allPeaShooters[i] , allSkinnies[j]))
             {
-                allPeaShooters.erase(allPeaShooters.begin() + i);
+                allSkinnies[j]->makeZombieEngaged();
+                if(allSkinnies[j]->isAttackAllowed())
+                {
+                    allPeaShooters[i]->decHp(_objectInfo.getSkinnyDamage());
+                }
+                if(allPeaShooters[i]->isDead())
+                {
+                    allSkinnies[j]->makeZombieUnEngaged();
+                }
             }
         }
     }
 }
 
-void Game::handleIceShooterAndSkinnyIntersection()
+void Game::handleIceShooterAndSkinnyIntersection(ObjectInfo _objectInfo)
 {
     for(int i = 0 ; i < allIceShooters.size() ; i++)
     {
@@ -177,7 +190,15 @@ void Game::handleIceShooterAndSkinnyIntersection()
         {
             if(checkIceShooterAndSkinnyIntersection(allIceShooters[i] , allSkinnies[j]))
             {
-                allIceShooters.erase(allIceShooters.begin() + i);
+                allSkinnies[j]->makeZombieEngaged();
+                if(allSkinnies[j]->isAttackAllowed())
+                {
+                    allIceShooters[i]->decHp(_objectInfo.getSkinnyDamage());
+                }
+                if(allIceShooters[i]->isDead())
+                {
+                    allSkinnies[j]->makeZombieUnEngaged();
+                }            
             }
         }
     }
@@ -195,21 +216,17 @@ void Game::handleWallnutAndSkinnyIntersection(ObjectInfo _objectInfo)
                 if(allSkinnies[j]->isAttackAllowed())
                 {
                     allWallnuts[i]->decHp(_objectInfo.getSkinnyDamage());
-                    cout << "zombie " << j << "attacked" << endl;
                 }
                 if(allWallnuts[i]->isDead())
                 {
-                    cout << "wallnut " << i << "is dead :(" << endl;
                     allSkinnies[j]->makeZombieUnEngaged();
-                    cout << "zombie " << j << "can walk" << endl;
-                    allWallnuts.erase(allWallnuts.begin() + i);
                 }
             }
         }
     }
 }
 
-void Game::handleSunFlowerAndSkinnyIntersection()
+void Game::handleSunFlowerAndSkinnyIntersection(ObjectInfo _objectInfo)
 {
     for(int i = 0 ; i < allSunFlowers.size() ; i++)
     {
@@ -217,21 +234,65 @@ void Game::handleSunFlowerAndSkinnyIntersection()
         {
             if(checkSunFlowerAndSkinnyIntersection(allSunFlowers[i] , allSkinnies[j]))
             {
-                allSunFlowers.erase(allSunFlowers.begin() + i);
+                allSkinnies[j]->makeZombieEngaged();
+                if(allSkinnies[j]->isAttackAllowed())
+                {
+                    allSunFlowers[i]->decHp(_objectInfo.getSkinnyDamage());
+                }
+                if(allSunFlowers[i]->isDead())
+                {
+                    allSkinnies[j]->makeZombieUnEngaged();
+                }
             }
         }
     }
 }
 
+void Game::eraseDeadPlants()
+{
+    for(int i = 0 ; i < allWallnuts.size() ; i++)
+    {
+        if(allWallnuts[i]->isDead())
+        {
+            allWallnuts.erase(allWallnuts.begin() + i);
+        }
+    }
+
+    for(int i = 0 ; i < allPeaShooters.size() ; i++)
+    {
+        if(allPeaShooters[i]->isDead())
+        {
+            allPeaShooters.erase(allPeaShooters.begin() + i);
+        }
+    }
+
+    for(int i = 0 ; i < allIceShooters.size() ; i++)
+    {
+        if(allIceShooters[i]->isDead())
+        {
+            allIceShooters.erase(allIceShooters.begin() + i);
+        }
+    }
+
+    for(int i = 0 ; i < allSunFlowers.size() ; i++)
+    {
+        if(allSunFlowers[i]->isDead())
+        {
+            allSunFlowers.erase(allSunFlowers.begin() + i);
+        }
+    }
+}
 
 void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& animationTime , ObjectInfo _objectInfo)
 {
     handleIntersection(_objectInfo);
-    handleIceIntersection();
-    handlePeaShooterAndSkinnyIntersection();
-    handleIceShooterAndSkinnyIntersection();
+    handleIceIntersection(_objectInfo);
+    handlePeaShooterAndSkinnyIntersection(_objectInfo);
+    handleIceShooterAndSkinnyIntersection(_objectInfo);
     handleWallnutAndSkinnyIntersection(_objectInfo);
-    handleSunFlowerAndSkinnyIntersection();
+    handleSunFlowerAndSkinnyIntersection(_objectInfo);
+
+    eraseDeadPlants();
 
     if (elapsed.asMilliseconds() >= 5000 )
     {
@@ -324,7 +385,7 @@ bool Game::isInGameScreen(Vector2f position)
     return (position.x >= PLANT_SPAWN_MINIMUM_LENGHT && position.x <= PLANT_SPAWN_MAXIMUM_LENGHT && position.y >= PLANT_SPAWN_MINIMUM_HEIGHT && position.y <= PLANT_SPAWN_MAXIMUM_HEIGHT);
 }
 
-void Game::handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler)
+void Game::handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler , ObjectInfo _objectInfo)
 {
     static bool isDragging = false;
     if (Mouse::isButtonPressed(Mouse::Left)) 
@@ -355,13 +416,13 @@ void Game::handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler)
                 _iconHandler->isNotDragging();
                 isDragging = false;
                 _iconHandler->resetTime();
-                addPeaShooter(Vector2f(Mouse::getPosition(_window)));
+                addPeaShooter(Vector2f(Mouse::getPosition(_window)) , _objectInfo);
             }
         }    
     }
 }
 
-void Game::handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler)
+void Game::handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler , ObjectInfo _objectInfo)
 {
     static bool isDragging = false;
     if (Mouse::isButtonPressed(Mouse::Left)) 
@@ -392,7 +453,7 @@ void Game::handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler)
                 _iceHandler->isNotDragging();
                 isDragging = false;
                 _iceHandler->resetTime();
-                addIceShooter(Vector2f(Mouse::getPosition(_window)));
+                addIceShooter(Vector2f(Mouse::getPosition(_window)) , _objectInfo);
             }
         }    
     }
@@ -435,7 +496,7 @@ void Game::handleWallnutDragAndDrop(RenderWindow& _window , WallnutHandler* _wal
     }
 }
 
-void Game::handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* _sunFlowerHandler)
+void Game::handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* _sunFlowerHandler , ObjectInfo _objectInfo)
 {
     static bool isDragging = false;
     if (Mouse::isButtonPressed(Mouse::Left)) 
@@ -466,7 +527,7 @@ void Game::handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* 
                 _sunFlowerHandler->isNotDragging();
                 isDragging = false;
                 _sunFlowerHandler->resetTime();
-                addSunFlower(Vector2f(Mouse::getPosition(_window)));
+                addSunFlower(Vector2f(Mouse::getPosition(_window)) , _objectInfo);
             }
         }    
     }
@@ -544,7 +605,7 @@ void Game::run()
     IceHandler* iceHandler = new IceHandler;
     WallnutHandler* wallnutHandler = new WallnutHandler;
     SunFlowerHandler* sunFlowerHandler = new SunFlowerHandler;
-    ObjectInfo objectInfo(10 , 50 , 30 , 20 , 150 , 7000);
+    ObjectInfo objectInfo(10 , 10 , 50 , 30 , 20 , 100 , 100 , 100 , 150 , 7000);
     while(window.isOpen())
     {
         elapsed = movementClock.getElapsedTime();
@@ -578,16 +639,16 @@ void Game::run()
             }
         }
 
-        handleDragAndDrop(window , iconHandler);
+        handleDragAndDrop(window , iconHandler , objectInfo);
         handleCancelDrag(iconHandler);
 
-        handleIceDragAndDrop(window , iceHandler);
+        handleIceDragAndDrop(window , iceHandler , objectInfo);
         handleIceCancelDrag(iceHandler);
 
         handleWallnutDragAndDrop(window , wallnutHandler , objectInfo);
         handleWallnutCancelDrag(wallnutHandler);
 
-        handleSunFlowerDragAndDrop(window , sunFlowerHandler);
+        handleSunFlowerDragAndDrop(window , sunFlowerHandler , objectInfo);
         handleSunFlowerCancelDrag(sunFlowerHandler);
 
 

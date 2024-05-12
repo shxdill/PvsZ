@@ -49,12 +49,44 @@ Skinny::Skinny(float _speed , float _hp , float _hitRate)
     _skinnySprite.setOrigin(_skinnySprite.getLocalBounds().width / 2, _skinnySprite.getLocalBounds().height / 2);
     _skinnySprite.setPosition(position);
     __skinnySprite = _skinnySprite;
-}   
+}
+
+void Skinny::zombieFreezeStatus()
+{
+    freeze = freezeClock.getElapsedTime();
+    freezeTime -= freeze.asMilliseconds();
+    if(freezeTime <= 0)
+    {
+        isFreeze = false;
+    }
+    else if(freezeTime > 0)
+    {
+        isFreeze = true;
+    }
+}
+
+void Skinny::incFreezeTime()
+{
+    freezeTime += 5000;
+}
 
 float Skinny::moveZombie()
 {
     Time elapsed = movementClock.restart();
-    float moveSpeed = speed;
+    float moveSpeed;
+    if(freezeTime > 0)
+    {
+        freeze = freezeClock.restart();
+        zombieFreezeStatus();
+    }
+    if(!isFreeze)
+    {
+        moveSpeed = speed;
+    }
+    else if(isFreeze)
+    {
+        moveSpeed = speed / 2;
+    }
     float deltaX = moveSpeed * elapsed.asSeconds();
     return deltaX;
 } 

@@ -1,8 +1,9 @@
 #include "PeaShooter.hpp"
 
-PeaShooter::PeaShooter(Vector2f _position)
+PeaShooter::PeaShooter(Vector2f _position , float _hp)
 {
     position = _position;
+    hp = _hp;
 }
 
 void PeaShooter::drawPeaShooter(RenderWindow& _window)
@@ -34,4 +35,14 @@ bool PeaShooter::shootingAllowed()
     {
         return false;
     }
+}
+
+void PeaShooter::decHp(float hpCost)
+{
+    hp -= hpCost;
+}
+
+bool PeaShooter::isDead()
+{
+    return hp <= 0;
 }

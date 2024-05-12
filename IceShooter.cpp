@@ -1,8 +1,9 @@
 #include "IceShooter.hpp"
 
-IceShooter::IceShooter(Vector2f _position)
+IceShooter::IceShooter(Vector2f _position , float _hp)
 {
     position = _position;
+    hp = _hp;
 }
 
 void IceShooter::drawIceShooter(RenderWindow& _window)
@@ -34,4 +35,14 @@ bool IceShooter::shootingAllowed()
     {
         return false;
     }
+}
+
+void IceShooter::decHp(float hpCost)
+{
+    hp -= hpCost;
+}
+
+bool IceShooter::isDead()
+{
+    return hp <= 0;
 }

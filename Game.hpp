@@ -49,10 +49,10 @@ public :
     void makeIces(Vector2f startPosition);
     void makeSunFlowerSuns(Vector2f spawnPosition);
 
-    void addPeaShooter(Vector2f spawnPosition);
-    void addIceShooter(Vector2f spawnPosition);
+    void addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);
+    void addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);
     void addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo);
-    void addSunFlower(Vector2f spawnPosition);
+    void addSunFlower(Vector2f spawnPosition , ObjectInfo _objectInfo);
 
     bool checkIntersection(Pea* _pea , Skinny* _skinny);
     bool checkIceIntersection(Ice* _ice , Skinny* _skinny);
@@ -62,18 +62,18 @@ public :
     bool checkSunFlowerAndSkinnyIntersection(SunFlower* _sunFlower , Skinny* _skinny);
     
     void handleIntersection(ObjectInfo _objectInfo);
-    void handleIceIntersection();
-    void handlePeaShooterAndSkinnyIntersection();
-    void handleIceShooterAndSkinnyIntersection();
+    void handleIceIntersection(ObjectInfo _objectInfo);
+    void handlePeaShooterAndSkinnyIntersection(ObjectInfo _objectInfo);
+    void handleIceShooterAndSkinnyIntersection(ObjectInfo _objectInfo);
     void handleWallnutAndSkinnyIntersection(ObjectInfo _objectInfo);
-    void handleSunFlowerAndSkinnyIntersection();
+    void handleSunFlowerAndSkinnyIntersection(ObjectInfo _objectInfo);
 
-    void makeSkinnyUnEngaged();
+    void eraseDeadPlants();
 
-    void handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler);
-    void handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler);
+    void handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler , ObjectInfo _objectInfo);
+    void handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler , ObjectInfo _objectInfo);
     void handleWallnutDragAndDrop(RenderWindow& _window , WallnutHandler* _wallnutHandler , ObjectInfo _objectInfo);   
-    void handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* _sunFlowerHandler);   
+    void handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* _sunFlowerHandler , ObjectInfo _objectInfo);   
 
     void handleCancelDrag(IconHandler* _iconHandler);
     void handleIceCancelDrag(IceHandler* _iceHandler);

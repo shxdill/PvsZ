@@ -12,11 +12,10 @@ const int WALLNUT_DRAG_MINIMUM_LENGHT = 15 ;
 const int WALLNUT_DRAG_MAXIMUM_LENGHT = 1080 ;
 const int WALLNUT_DRAG_MINIMUM_HEIGHT = 15 ;
 const int WALLNUT_DRAG_MAXIMUM_HEIGHT = 580 ;
-const int WALLNUT_COST_H = 50;
 
 class WallnutHandler {
 public:
-    WallnutHandler(float _coolDown);
+    WallnutHandler(float _coolDown , int _cost);
     bool isSpawnAllowed();
     void drawIcon(RenderWindow& _window , int _score);
     void drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window);
@@ -34,6 +33,6 @@ private:
     Clock respawnCooldown;
     Vector2f currentPosition;
     bool isTagged = false;
-    int cost = WALLNUT_COST_H;
+    int cost;
     float coolDown;
 };

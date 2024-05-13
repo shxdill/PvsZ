@@ -56,20 +56,33 @@ public :
     void addSunFlower(Vector2f spawnPosition , ObjectInfo _objectInfo);
 
     bool checkIntersection(Pea* _pea , Skinny* _skinny);
+    bool checkPeaAndBadAssIntersection(Pea* _pea , BadAss* _badAss);
     bool checkIceIntersection(Ice* _ice , Skinny* _skinny);
+    bool checkIceAndBadAssIntersection(Ice* _ice , BadAss* _badAss);
     bool checkPeaShooterAndSkinnyIntersection(PeaShooter* _peaShooter , Skinny* _skinny);
+    bool checkPeaShooterAndBadAssIntersection(PeaShooter* _peaShooter , BadAss* _badAss);
     bool checkIceShooterAndSkinnyIntersection(IceShooter* _iceShooter , Skinny* _skinny);
+    bool checkIceShooterAndBadAssIntersection(IceShooter* _iceShooter , BadAss* _badAss);
     bool checkWallnutAndSkinnyIntersection(Wallnut* _wallnut , Skinny* _skinny);
+    bool checkWallnutAndBadAssIntersection(Wallnut* _wallnut , BadAss* _badAss);
     bool checkSunFlowerAndSkinnyIntersection(SunFlower* _sunFlower , Skinny* _skinny);
-    
+    bool checkSunFlowerAndBadAssIntersection(SunFlower* _sunFlower , BadAss* _badAss);
+
     void handleIntersection(ObjectInfo _objectInfo);
+    void handlePeaAndBadAssIntersection(ObjectInfo _objectInfo);
     void handleIceIntersection(ObjectInfo _objectInfo);
+    void handleIceAndBadAssIntersection(ObjectInfo _objectInfo);
     void handlePeaShooterAndSkinnyIntersection(ObjectInfo _objectInfo);
     void handleIceShooterAndSkinnyIntersection(ObjectInfo _objectInfo);
     void handleWallnutAndSkinnyIntersection(ObjectInfo _objectInfo);
     void handleSunFlowerAndSkinnyIntersection(ObjectInfo _objectInfo);
+    void handlePeaShooterAndBadAssIntersection(ObjectInfo _objectInfo);
+    void handleIceShooterAndBadAssIntersection(ObjectInfo _objectInfo);
+    void handleWallnutAndBadAssIntersection(ObjectInfo _objectInfo);
+    void handleSunFlowerAndBadAssIntersection(ObjectInfo _objectInfo);
 
     void eraseDeadPlants();
+    void fixEngagedZombies(Skinny* _skinny);
 
     void handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler , ObjectInfo _objectInfo);
     void handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler , ObjectInfo _objectInfo);
@@ -81,7 +94,6 @@ public :
     void handleWallnutCancelDrag(WallnutHandler* _wallnutHandler);
     void handleSunFlowerCancelDrag(SunFlowerHandler* _sunFlowerHandler);
 
-    //bool gameOver();
     bool gameOverStat(){return gameOver;}
     void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime ,Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo _objectInfo , int& skinnyCounter , Time& totalTime);
     void run();

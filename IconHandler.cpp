@@ -1,9 +1,10 @@
 #include "IconHandler.hpp"
 
 
-IconHandler::IconHandler(float _coolDown)
+IconHandler::IconHandler(float _coolDown , int _cost)
 {
     coolDown = _coolDown;
+    cost = _cost;
 }
 
 bool IconHandler::enoughMoney(int score)

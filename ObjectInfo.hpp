@@ -1,20 +1,26 @@
+#include <fstream>
+#include <vector>
+#include <string>
+#include <iostream>
+#include <sstream>
+using namespace std;
+
+const string SETTING_FILE_PATH = "objectInfo.txt";
+
 class ObjectInfo {
 public:
-    ObjectInfo(float _peaDamage , float _iceDamage , float _skinnyDamage , float _skinnyHp , float _skinnySpeed , float _peaShooterHp , float _iceShooterHp , float _sunFlowerHp , float _wallnutHp , float _skinnyHitRate , float _peaShooterHitRate , float _iceShooterHitRate , float _peaShooterCoolDown , float _iceShooterCoolDown , float _wallnutCoolDown , float _sunFlowerCoolDown , float _peaSpeed , float _iceSpeed);
-    float getPeaDamage();
-    float getIceDamage();
-    float getSkinnyDamage();
-    float getSkinnyHp();
-    float getSkinnySpeed();
-    float getSkinnyHitRate();
-    float getBadAssDamage();
-    float getBadAssHp();
-    float getBadAssSpeed();
-    float getBadAssHitRate();
-    float getWallnutHp();
-    float getPeaShooterHp();
-    float getIceShooterHp();
-    float getSunFlowerHp();
+    ObjectInfo();
+
+    float getPeaDamage() { return peaDamage; }
+    float getIceDamage() { return iceDamage; }
+    float getSkinnyDamage() { return skinnyDamage; }
+    float getSkinnyHp() { return skinnyHp; }
+    float getSkinnySpeed() { return skinnySpeed; }
+    float getSkinnyHitRate() { return skinnyHitRate; }
+    float getWallnutHp() { return wallnutHp; }
+    float getPeaShooterHp() { return peaShooterHp; }
+    float getIceShooterHp() { return iceShooterHp; }
+    float getSunFlowerHp() { return sunFlowerHp; }
     float getPeaShooterHitRate() { return peaShooterHitRate; }
     float getIceShooterHitRate() { return iceShooterHitRate; }
     float getPeaShooterCoolDown() { return peaShooterCoolDown; }
@@ -30,36 +36,72 @@ public:
     int getSunFlowerHitRate() { return sunFlowerHitRate; }
     float getSunDroppingSpeed() { return sunDroppingSpeed; }
     int getSunSpawnCoolDown() { return sunSpawnCoolDown; }
+    float getBadAssDamage() { return badAssDamage; }
+    float getBadAssHp() { return badAssHp; }
+    float getBadAssHitRate() { return badAssHitRate; }
+    float getBadAssSpeed() { return badAssSpeed; }
+
+
+
+    void fileToVector(vector<string>& lines);
+
+
+    void skinnyInfoGetter(vector<string> lines);
+    void badAssInfoGetter(vector<string> lines);
+    void peaShooterInfoGetter(vector<string> lines);
+    void iceShooterInfoGetter(vector<string> lines);
+    void sunFlowerInfoGetter(vector<string> lines);
+    void wallnutInfoGetter(vector<string> lines);
+
+    void attackInfoGetter(vector<string> lines);
+    void sunInfoGetter(vector<string> lines);
+
+    void fileReader();
+
 private:
     float peaDamage;
+    float peaShooterHp;
+    float peaShooterCoolDown;
+    float peaShooterHitRate;
     float peaSpeed;
-    float iceSpeed;
+    int peaShooterPrice;
+
     float iceDamage;
+    float iceShooterHp;
+    float iceShooterCoolDown;
+    float iceShooterHitRate;
+    float iceSpeed;
+    int iceShooterPrice;
+
     float skinnyDamage;
     float skinnyHp;
-    float skinnySpeed;
     float skinnyHitRate;
+    float skinnySpeed;
 
-    float badAssDamage = 50 ;
-    float badAssHp = 60;
-    float badAssSpeed = 15;
+    float badAssDamage;
+    float badAssHp;
     float badAssHitRate;
+    float badAssSpeed;
 
-    float peaShooterHp;
-    float peaShooterHitRate;
-    float iceShooterHp;
-    float iceShooterHitRate;
+    float sunFlowerDamage;
     float sunFlowerHp;
-    float wallnutHp;
-    float peaShooterCoolDown;
-    float iceShooterCoolDown;
     float sunFlowerCoolDown;
+    int sunFlowerHitRate;
+    float sunFlowerSpeed;
+    int sunFlowerPrice;
+
+    float wallnutDamage;
+    float wallnutHp;
     float wallnutCoolDown;
-    int peaShooterPrice = 100;
-    int iceShooterPrice = 175;
-    int wallnutPrice = 50;
-    int sunFlowerPrice = 50;
-    int sunFlowerHitRate = 7000;
-    float sunDroppingSpeed = 40;
-    int sunSpawnCoolDown = 10000;
+    float wallnutHitRate;
+    float wallnutSpeed;
+    int wallnutPrice;
+
+    float sunDroppingSpeed;
+    int sunSpawnCoolDown;
+
+    float totalTime;
+    float roundTime;
+    float zombieInEachRound;
+    float incZombieInEachRound;
 };

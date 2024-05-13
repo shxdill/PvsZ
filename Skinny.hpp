@@ -36,6 +36,7 @@ public :
     void incFreezeTime();
     void resetFreeze();
     float getFreezTime() { return freezeTime; }
+    bool isEngaged() { return engaged; }
 private:
     Vector2f position;
     Sprite __skinnySprite;

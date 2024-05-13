@@ -1,94 +1,271 @@
 #include "ObjectInfo.hpp"
 
-ObjectInfo::ObjectInfo(float _peaDamage , float _iceDamage , float _skinnyDamage , float _skinnyHp , float _skinnySpeed , float _peaShooterHp , float _iceShooterHp , float _sunFlowerHp , float _wallnutHp , float _skinnyHitRate , float _peaShooterHitRate , float _iceShooterHitRate , float _peaShooterCoolDown , float _iceShooterCoolDown , float _wallnutCoolDown , float _sunFlowerCoolDown , float _peaSpeed , float _iceSpeed)
+void::ObjectInfo::fileToVector(vector<string>& lines)
 {
-    peaDamage = _peaDamage;
-    iceDamage = _iceDamage;
-    skinnyDamage = _skinnyDamage;
-    skinnyHp = _skinnyHp;
-    skinnySpeed = _skinnySpeed;
-    skinnyHitRate = _skinnyHitRate;
-    peaShooterHp = _peaShooterHp;
-    iceShooterHp = _iceShooterHp;
-    sunFlowerHp = _sunFlowerHp;
-    wallnutHp = _wallnutHp;
-    peaShooterHitRate = _peaShooterHitRate;
-    iceShooterHitRate = _iceShooterHitRate;
-    peaShooterCoolDown = _peaShooterCoolDown;
-    iceShooterCoolDown = _iceShooterCoolDown;
-    sunFlowerCoolDown = _sunFlowerCoolDown;
-    wallnutCoolDown = _wallnutCoolDown;
-    peaSpeed = _peaSpeed;
-    iceSpeed = _iceSpeed;
+    ifstream setting(SETTING_FILE_PATH);
+    string line;
+
+    while(getline(setting , line))
+    {
+        lines.push_back(line);
+    }
 }
 
-float ObjectInfo::getPeaDamage()
+void ObjectInfo::skinnyInfoGetter(vector<string> lines)
 {
-    return peaDamage;
+    istringstream lineStream(lines[1]);
+    string word;
+    int wordNum = 0;
+    while(getline(lineStream , word , '-'))
+    {
+        if(wordNum ==  1)   
+        {
+            skinnyDamage = stof(word);
+        }
+        else if(wordNum == 2)
+        {
+            skinnyHp = stof(word);
+        }
+        else if(wordNum == 3)
+        {
+            skinnyHitRate = stof(word) * 1000;
+        }
+        else if(wordNum == 4)
+        {
+            skinnySpeed = stof(word);
+        }
+        wordNum++;
+    }
 }
 
-float ObjectInfo::getSkinnyDamage()
+void ObjectInfo::badAssInfoGetter(vector<string> lines)
 {
-    return skinnyDamage;
+    istringstream lineStream(lines[2]);
+    string word;
+    int wordNum = 0;
+    while(getline(lineStream , word , '-'))
+    {
+        if(wordNum ==  1)   
+        {
+            badAssDamage = stof(word);
+        }
+        else if(wordNum == 2)
+        {
+            badAssHp = stof(word);
+        }
+        else if(wordNum == 3)
+        {
+            badAssHitRate = stof(word) * 1000;
+        }
+        else if(wordNum == 4)
+        {
+            badAssSpeed = stof(word);
+        }
+        wordNum++;
+    }
 }
 
-float ObjectInfo::getSkinnyHp()
+void ObjectInfo::peaShooterInfoGetter(vector<string> lines)
 {
-    return skinnyHp;
+    istringstream lineStream(lines[4]);
+    string word;
+    int wordNum = 0;
+    while(getline(lineStream , word , '-'))
+    {
+        if(wordNum ==  1)   
+        {
+            peaDamage = stof(word);
+        }
+        else if(wordNum == 2)
+        {
+            peaShooterHp = stof(word);
+        }
+        else if(wordNum == 3)
+        {
+            peaShooterCoolDown = stof(word) * 1000;
+        }
+        else if(wordNum == 4)
+        {
+            peaShooterHitRate = stof(word) * 1000;
+        }
+        else if(wordNum == 5)
+        {
+            peaSpeed  =  stof(word) * 100;
+        }
+        else if(wordNum == 6)
+        {
+            peaShooterPrice = stoi(word);
+        }
+        wordNum++;
+    }
 }
 
-float ObjectInfo::getSkinnySpeed()
+void ObjectInfo::iceShooterInfoGetter(vector<string> lines)
 {
-    return skinnySpeed;
+    istringstream lineStream(lines[5]);
+    string word;
+    int wordNum = 0;
+    while(getline(lineStream , word , '-'))
+    {
+        if(wordNum ==  1)   
+        {
+            iceDamage = stof(word);
+        }
+        else if(wordNum == 2)
+        {
+            iceShooterHp = stof(word);
+        }
+        else if(wordNum == 3)
+        {
+            iceShooterCoolDown = stof(word) * 1000;
+        }
+        else if(wordNum == 4)
+        {
+            iceShooterHitRate = stof(word) * 1000;
+        }
+        else if(wordNum == 5)
+        {
+            iceSpeed =  stof(word) * 100;
+        }
+        else if(wordNum == 6)
+        {
+            iceShooterPrice = stoi(word);
+        }
+        wordNum++;
+    }
 }
 
-
-float ObjectInfo::getSkinnyHitRate()
+void ObjectInfo::sunFlowerInfoGetter(vector<string> lines)
 {
-    return skinnyHitRate;
+    istringstream lineStream(lines[6]);
+    string word;
+    int wordNum = 0;
+    while(getline(lineStream , word , '-'))
+    {
+        if(wordNum ==  1)   
+        {
+            sunFlowerDamage = stof(word);
+        }
+        else if(wordNum == 2)
+        {
+            sunFlowerHp = stof(word);
+        }
+        else if(wordNum == 3)
+        {
+            sunFlowerCoolDown = stof(word) * 1000;
+        }
+        else if(wordNum == 4)
+        {
+            sunFlowerHitRate = stoi(word) * 1000;
+        }
+        else if(wordNum == 5)
+        {
+            sunFlowerSpeed =  stof(word) * 100;
+        }
+        else if(wordNum == 6)
+        {
+            sunFlowerPrice = stoi(word);
+        }
+        wordNum++;
+    }
 }
 
-float ObjectInfo::getBadAssDamage()
+void ObjectInfo::wallnutInfoGetter(vector<string> lines)
 {
-    return badAssDamage;
+    istringstream lineStream(lines[7]);
+    string word;
+    int wordNum = 0;
+    while(getline(lineStream , word , '-'))
+    {
+        if(wordNum ==  1)   
+        {
+            wallnutDamage = stof(word);
+        }
+        else if(wordNum == 2)
+        {
+            wallnutHp = stof(word);
+        }
+        else if(wordNum == 3)
+        {
+            wallnutCoolDown = stof(word) * 1000;
+        }
+        else if(wordNum == 4)
+        {
+            wallnutHitRate = stof(word) * 1000;
+        }
+        else if(wordNum == 5)
+        {
+            wallnutSpeed = stof(word) * 100;
+        }
+        else if(wordNum == 6)
+        {
+            wallnutPrice = stoi(word);
+        }
+        wordNum++;
+    }
 }
 
-float ObjectInfo::getBadAssHp()
+void ObjectInfo::attackInfoGetter(vector<string> lines)
 {
-    return badAssHp;
+    istringstream lineStream(lines[9]);
+    string word;
+    int wordNum = 1;
+    while(getline(lineStream , word , '-'))
+    {
+        if(wordNum ==  1)   
+        {
+            totalTime = stof(word);
+        }
+        else if(wordNum == 2)
+        {
+            roundTime = stof(word);
+        }
+        else if(wordNum == 3)
+        {
+            zombieInEachRound = stof(word);
+        }
+        else if(wordNum == 4)
+        {
+            incZombieInEachRound = stof(word);
+        }
+        wordNum++;
+    }
 }
 
-float ObjectInfo::getBadAssSpeed()
+void ObjectInfo::sunInfoGetter(vector<string> lines)
 {
-    return badAssSpeed;
+    istringstream lineStream(lines[11]);
+    string word;
+    int wordNum = 1;
+    while(getline(lineStream , word , '-'))
+    {
+        if(wordNum ==  1)   
+        {
+            sunDroppingSpeed = stof(word);
+        }
+        else if(wordNum == 2)
+        {
+            sunSpawnCoolDown = stoi(word) * 1000;
+        }
+        wordNum++;
+    }
 }
 
-
-float ObjectInfo::getBadAssHitRate()
+void ObjectInfo::fileReader()
 {
-    return badAssHitRate;
+    vector<string> lines;
+    fileToVector(lines);
+    skinnyInfoGetter(lines);
+    badAssInfoGetter(lines);
+    peaShooterInfoGetter(lines);
+    iceShooterInfoGetter(lines);
+    sunFlowerInfoGetter(lines);
+    wallnutInfoGetter(lines);
+    attackInfoGetter(lines);
+    sunInfoGetter(lines);
 }
 
-float ObjectInfo::getWallnutHp()
+ObjectInfo::ObjectInfo()
 {
-    return wallnutHp;
-}
-float ObjectInfo::getIceDamage()
-{
-    return iceDamage;
-}
-
-float ObjectInfo::getPeaShooterHp()
-{
-    return peaShooterHp;
-}
-
-float ObjectInfo::getIceShooterHp()
-{
-    return iceShooterHp;
-}
-
-float ObjectInfo::getSunFlowerHp()
-{
-    return sunFlowerHp;
+    fileReader();
 }

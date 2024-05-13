@@ -28,7 +28,6 @@ void Game::addSun(ObjectInfo _objectInfo)
 
 void Game::makePeas(Vector2f startPosition , ObjectInfo _objectInfo)
 {
-
     Pea* _pea = new Pea(startPosition , _objectInfo.getPeaSpeed());
     allPeas.push_back(_pea);
 }
@@ -83,9 +82,27 @@ bool Game::checkIntersection(Pea* _pea , Skinny* _skinny)
     return false;
 }
 
+bool Game::checkPeaAndBadAssIntersection(Pea* _pea , BadAss* _badAss)
+{
+    if(_pea->getSprite().getGlobalBounds().intersects(_badAss->getSprite().getGlobalBounds()))
+    {
+        return true;
+    }
+    return false;
+}
+
 bool Game::checkIceIntersection(Ice* _ice , Skinny* _skinny)
 {
     if(_ice->getSprite().getGlobalBounds().intersects(_skinny->getSprite().getGlobalBounds()))
+    {
+        return true;
+    }
+    return false;
+}
+
+bool Game::checkIceAndBadAssIntersection(Ice* _ice , BadAss* _badAss)
+{
+    if(_ice->getSprite().getGlobalBounds().intersects(_badAss->getSprite().getGlobalBounds()))
     {
         return true;
     }
@@ -101,9 +118,27 @@ bool Game::checkPeaShooterAndSkinnyIntersection(PeaShooter* _peaShooter , Skinny
     return false;
 }
 
+bool Game::checkPeaShooterAndBadAssIntersection(PeaShooter* _peaShooter , BadAss* _badAss)
+{
+    if(_peaShooter->getSprite().getGlobalBounds().intersects(_badAss->getSprite().getGlobalBounds()))
+    {
+        return true;
+    }
+    return false;
+}
+
 bool Game::checkIceShooterAndSkinnyIntersection(IceShooter* _iceShooter , Skinny* _skinny)
 {
     if(_iceShooter->getSprite().getGlobalBounds().intersects(_skinny->getSprite().getGlobalBounds()))
+    {
+        return true;
+    }
+    return false;
+}
+
+bool Game::checkIceShooterAndBadAssIntersection(IceShooter* _iceShooter , BadAss* _badAss)
+{
+    if(_iceShooter->getSprite().getGlobalBounds().intersects(_badAss->getSprite().getGlobalBounds()))
     {
         return true;
     }
@@ -119,9 +154,27 @@ bool Game::checkWallnutAndSkinnyIntersection(Wallnut* _wallnut , Skinny* _skinny
     return false;
 }
 
+bool Game::checkWallnutAndBadAssIntersection(Wallnut* _wallnut , BadAss* _badAss)
+{
+    if(_wallnut->getSprite().getGlobalBounds().intersects(_badAss->getSprite().getGlobalBounds()))
+    {
+        return true;
+    }
+    return false;
+}
+
 bool Game::checkSunFlowerAndSkinnyIntersection(SunFlower* _sunFlower , Skinny* _skinny)
 {
     if(_sunFlower->getSprite().getGlobalBounds().intersects(_skinny->getSprite().getGlobalBounds()))
+    {
+        return true;
+    }
+    return false;
+}
+
+bool Game::checkSunFlowerAndBadAssIntersection(SunFlower* _sunFlower , BadAss* _badAss)
+{
+    if(_sunFlower->getSprite().getGlobalBounds().intersects(_badAss->getSprite().getGlobalBounds()))
     {
         return true;
     }
@@ -141,6 +194,25 @@ void Game::handleIntersection(ObjectInfo _objectInfo)
                 if(allSkinnies[j]->isDead())
                 {
                     allSkinnies.erase(allSkinnies.begin() + j);
+                }
+            }
+        }
+    }
+}
+
+void Game::handlePeaAndBadAssIntersection(ObjectInfo _objectInfo)
+{
+    for(int i = 0 ; i < allPeas.size() ; i++)
+    {
+        for(int j = 0 ; j < allBadAss.size() ; j++)
+        {
+            if(checkPeaAndBadAssIntersection(allPeas[i] , allBadAss[j]))
+            {
+                allPeas.erase(allPeas.begin() + i);
+                allBadAss[j]->decHp(_objectInfo.getPeaDamage());
+                if(allBadAss[j]->isDead())
+                {
+                    allBadAss.erase(allBadAss.begin() + j);
                 }
             }
         }
@@ -171,6 +243,30 @@ void Game::handleIceIntersection(ObjectInfo _objectInfo)
     }
 }
 
+void Game::handleIceAndBadAssIntersection(ObjectInfo _objectInfo)
+{
+    for(int i = 0 ; i < allIces.size() ; i++)
+    {
+        for(int j = 0 ; j < allBadAss.size() ; j++)
+        {
+            if(checkIceAndBadAssIntersection(allIces[i] , allBadAss[j]))
+            {
+                allIces.erase(allIces.begin() + i);
+                allBadAss[j]->decHp(_objectInfo.getIceDamage());
+                if(allBadAss[j]->getFreezTime() <= 0)
+                {
+                    allBadAss[j]->resetFreeze();
+                }
+                allBadAss[j]->incFreezeTime();
+                if(allBadAss[j]->isDead())
+                {
+                    allBadAss.erase(allBadAss.begin() + j);
+                }
+            }
+        }
+    }
+}
+
 void Game::handlePeaShooterAndSkinnyIntersection(ObjectInfo _objectInfo)
 {
     for(int i = 0 ; i < allPeaShooters.size() ; i++)
@@ -187,6 +283,28 @@ void Game::handlePeaShooterAndSkinnyIntersection(ObjectInfo _objectInfo)
                 if(allPeaShooters[i]->isDead())
                 {
                     allSkinnies[j]->makeZombieUnEngaged();
+                }
+            }
+        }
+    }
+}
+
+void Game::handlePeaShooterAndBadAssIntersection(ObjectInfo _objectInfo)
+{
+    for(int i = 0 ; i < allPeaShooters.size() ; i++)
+    {
+        for(int j = 0 ; j < allBadAss.size() ; j++)
+        {
+            if(checkPeaShooterAndBadAssIntersection(allPeaShooters[i] , allBadAss[j]))
+            {
+                allBadAss[j]->makeZombieEngaged();
+                if(allBadAss[j]->isAttackAllowed())
+                {
+                    allPeaShooters[i]->decHp(_objectInfo.getSkinnyDamage());
+                }
+                if(allPeaShooters[i]->isDead())
+                {
+                    allBadAss[j]->makeZombieUnEngaged();
                 }
             }
         }
@@ -215,6 +333,28 @@ void Game::handleIceShooterAndSkinnyIntersection(ObjectInfo _objectInfo)
     }
 }
 
+void Game::handleIceShooterAndBadAssIntersection(ObjectInfo _objectInfo)
+{
+    for(int i = 0 ; i < allIceShooters.size() ; i++)
+    {
+        for(int j = 0 ; j < allBadAss.size() ; j++)
+        {
+            if(checkIceShooterAndBadAssIntersection(allIceShooters[i] , allBadAss[j]))
+            {
+                allBadAss[j]->makeZombieEngaged();
+                if(allBadAss[j]->isAttackAllowed())
+                {
+                    allIceShooters[i]->decHp(_objectInfo.getSkinnyDamage());
+                }
+                if(allIceShooters[i]->isDead())
+                {
+                    allBadAss[j]->makeZombieUnEngaged();
+                }            
+            }
+        }
+    }
+}
+
 void Game::handleWallnutAndSkinnyIntersection(ObjectInfo _objectInfo)
 {
     for(int i = 0 ; i < allWallnuts.size() ; i++)
@@ -237,6 +377,28 @@ void Game::handleWallnutAndSkinnyIntersection(ObjectInfo _objectInfo)
     }
 }
 
+void Game::handleWallnutAndBadAssIntersection(ObjectInfo _objectInfo)
+{
+    for(int i = 0 ; i < allWallnuts.size() ; i++)
+    {
+        for(int j = 0 ; j < allBadAss.size() ; j++)
+        {
+            if(checkWallnutAndBadAssIntersection(allWallnuts[i] , allBadAss[j]))
+            {
+                allBadAss[j]->makeZombieEngaged();
+                if(allBadAss[j]->isAttackAllowed())
+                {
+                    allWallnuts[i]->decHp(_objectInfo.getSkinnyDamage());
+                }
+                if(allWallnuts[i]->isDead())
+                {
+                    allBadAss[j]->makeZombieUnEngaged();
+                }
+            }
+        }
+    }
+}
+
 void Game::handleSunFlowerAndSkinnyIntersection(ObjectInfo _objectInfo)
 {
     for(int i = 0 ; i < allSunFlowers.size() ; i++)
@@ -253,6 +415,28 @@ void Game::handleSunFlowerAndSkinnyIntersection(ObjectInfo _objectInfo)
                 if(allSunFlowers[i]->isDead())
                 {
                     allSkinnies[j]->makeZombieUnEngaged();
+                }
+            }
+        }
+    }
+}
+
+void Game::handleSunFlowerAndBadAssIntersection(ObjectInfo _objectInfo)
+{
+    for(int i = 0 ; i < allSunFlowers.size() ; i++)
+    {
+        for(int j = 0 ; j < allBadAss.size() ; j++)
+        {
+            if(checkSunFlowerAndBadAssIntersection(allSunFlowers[i] , allBadAss[j]))
+            {
+                allBadAss[j]->makeZombieEngaged();
+                if(allBadAss[j]->isAttackAllowed())
+                {
+                    allSunFlowers[i]->decHp(_objectInfo.getSkinnyDamage());
+                }
+                if(allSunFlowers[i]->isDead())
+                {
+                    allBadAss[j]->makeZombieUnEngaged();
                 }
             }
         }
@@ -294,6 +478,25 @@ void Game::eraseDeadPlants()
     }
 }
 
+// void Game::fixEngagedZombies(Skinny* _skinny)
+// {
+//     if(_skinny->isEngaged())
+//     {
+//         int engageCounter = 0;
+//         for(int j = 0 ; j < allSunFlowers.size() ; j)
+//         {
+//             if(checkSunFlowerAndSkinnyIntersection(allSunFlowers[j] , _skinny))
+//             {
+//                 engageCounter++;
+//             }
+//         }
+//         if(engageCounter == 0)
+//         {
+//             _skinny->makeZombieUnEngaged();
+//         }
+//     }
+// }
+
 void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo _objectInfo , int& skinnyCounter , Time& totalTime)
 {
     handleIntersection(_objectInfo);
@@ -302,6 +505,14 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
     handleIceShooterAndSkinnyIntersection(_objectInfo);
     handleWallnutAndSkinnyIntersection(_objectInfo);
     handleSunFlowerAndSkinnyIntersection(_objectInfo);
+
+    handlePeaAndBadAssIntersection(_objectInfo);
+    handleIceAndBadAssIntersection(_objectInfo);
+    handlePeaShooterAndBadAssIntersection(_objectInfo);
+    handleIceShooterAndBadAssIntersection(_objectInfo);
+    handleWallnutAndBadAssIntersection(_objectInfo);
+    handleSunFlowerAndBadAssIntersection(_objectInfo);
+
 
     eraseDeadPlants();
     if( (totalTime.asSeconds() >= 20)  && (skinnyCounter >= 3) )
@@ -351,6 +562,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
 
     for (auto z : allSkinnies)
     {
+        //fixEngagedZombies(z);
         z->updateCurrentSprite(skinnyAnimationTime);
         z->updateAndDraw(window);
         if(z->getPosition().x <= 0) gameOver = true;
@@ -591,18 +803,6 @@ void Game::handleSunFlowerCancelDrag(SunFlowerHandler* _sunFlowerHandler)
     }
 }
 
-// bool Game::gameOver()
-// {
-//     for(int i = 0 ; allSkinnies.size() ; i++)
-//     {
-//         if(allSkinnies[i]->getPosition().x <= 0)
-//         {
-//             return true;
-//         }
-//     }
-//     return false;
-// }
-
 void Game::run()
 {   
     int skinnyCounter = 0;
@@ -628,11 +828,11 @@ void Game::run()
     tempBackGroundSunImage.setPosition(BACKGROUND_SUN_POSITION);
     backGroundSunImage = tempBackGroundSunImage;
     backGroundImage = tempBackGroundImage;
-    ObjectInfo objectInfo(10 , 10 , 50 , 30 , 20 , 100 , 100 , 100 , 150 , 7000 , 2500 , 2500 , 5000 , 5000 , 5000 , 5000 , 250 , 250);
-    IconHandler* iconHandler = new IconHandler(objectInfo.getPeaShooterCoolDown());
-    IceHandler* iceHandler = new IceHandler(objectInfo.getIceShooterCoolDown());
-    WallnutHandler* wallnutHandler = new WallnutHandler(objectInfo.getWallnutCoolDown());
-    SunFlowerHandler* sunFlowerHandler = new SunFlowerHandler(objectInfo.getSunFlowerCoolDown());
+    ObjectInfo objectInfo;
+    IconHandler* iconHandler = new IconHandler(objectInfo.getPeaShooterCoolDown() , objectInfo.getPeaShooterPrice());
+    IceHandler* iceHandler = new IceHandler(objectInfo.getIceShooterCoolDown() , objectInfo.getIceShooterPrice());
+    WallnutHandler* wallnutHandler = new WallnutHandler(objectInfo.getWallnutCoolDown() , objectInfo.getWallnutPrice());
+    SunFlowerHandler* sunFlowerHandler = new SunFlowerHandler(objectInfo.getSunFlowerCoolDown() , objectInfo.getSunFlowerPrice());
     while(window.isOpen())
     {
         totalTime = totalClock.getElapsedTime();
@@ -709,7 +909,6 @@ void Game::run()
             Texture gameOverTexture;
             gameOverTexture.loadFromFile("GameOverScreen.png");
             Sprite gameOverSprite(gameOverTexture);
-            //gameOverSprite.setOrigin(backGroundImage.getGlobalBounds().width / 2 , backGroundImage.getGlobalBounds().height / 2);
             gameOverSprite.setPosition({backGroundImage.getPosition().x + 200 , backGroundImage.getPosition().y});
             gameOverSprite.setScale({1.3 , 1.3});
             window.draw(gameOverSprite);

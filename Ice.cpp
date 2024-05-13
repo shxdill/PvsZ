@@ -2,7 +2,7 @@
 
 Ice::Ice(Vector2f _position , float _speed)
 {
-    position = _position;
+    position = {_position.x , _position.y - 16};
     speed = _speed;
 }
 

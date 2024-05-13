@@ -1,9 +1,10 @@
 #include "SunFlowerHandler.hpp"
 
 
-SunFlowerHandler::SunFlowerHandler(float _coolDown)
+SunFlowerHandler::SunFlowerHandler(float _coolDown , int _cost)
 {
     float coolDown = _coolDown;
+    cost = _cost;
 }
 
 bool SunFlowerHandler::enoughMoney(int score)

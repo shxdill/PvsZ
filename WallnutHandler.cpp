@@ -2,9 +2,10 @@
 
 
 
-WallnutHandler::WallnutHandler(float _coolDown)
+WallnutHandler::WallnutHandler(float _coolDown , int _cost)
 {
     coolDown = _coolDown;
+    cost = _cost;
 }
 
 

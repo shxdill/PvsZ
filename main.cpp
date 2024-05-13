@@ -7,11 +7,12 @@ int main()
     return 0;
 }
 
+//makefile
+//setlocation
+//unengaged fix bug
+//music
+//emtiaz icon ha moteghayer bshe
+//animation wallnut ba tavajoh be hp fix she
 
-//things to do :
-    //file reader bzar
-    //makefile
-    //animation baraye hmeye halat ha 
-    //gameover va win 
-    //gn ez 
 
+////animation engage time

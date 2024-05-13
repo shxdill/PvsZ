@@ -92,7 +92,7 @@ float BadAss::moveZombie()
 void BadAss::updateAndDraw(RenderWindow& _window )
 {   
     Time _elapsed = animationClock.getElapsedTime();
-    if(elapsed.asMilliseconds() >= 300)
+    if(elapsed.asMilliseconds() >= 60)
     {
         animationClock.restart();
         updateCurrentSprite(elapsed);

@@ -1,9 +1,10 @@
 #include "IceHandler.hpp"
 
 
-IceHandler::IceHandler(float _coolDown)
+IceHandler::IceHandler(float _coolDown , int _cost)
 {
     coolDown = _coolDown;
+    cost = _cost;
 }
 
 bool IceHandler::enoughMoney(int score)

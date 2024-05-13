@@ -478,24 +478,6 @@ void Game::eraseDeadPlants()
     }
 }
 
-// void Game::fixEngagedZombies(Skinny* _skinny)
-// {
-//     if(_skinny->isEngaged())
-//     {
-//         int engageCounter = 0;
-//         for(int j = 0 ; j < allSunFlowers.size() ; j)
-//         {
-//             if(checkSunFlowerAndSkinnyIntersection(allSunFlowers[j] , _skinny))
-//             {
-//                 engageCounter++;
-//             }
-//         }
-//         if(engageCounter == 0)
-//         {
-//             _skinny->makeZombieUnEngaged();
-//         }
-//     }
-// }
 
 void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo _objectInfo , int& skinnyCounter , Time& totalTime)
 {
@@ -833,6 +815,11 @@ void Game::run()
     IceHandler* iceHandler = new IceHandler(objectInfo.getIceShooterCoolDown() , objectInfo.getIceShooterPrice());
     WallnutHandler* wallnutHandler = new WallnutHandler(objectInfo.getWallnutCoolDown() , objectInfo.getWallnutPrice());
     SunFlowerHandler* sunFlowerHandler = new SunFlowerHandler(objectInfo.getSunFlowerCoolDown() , objectInfo.getSunFlowerPrice());
+    Music music;
+    music.openFromFile("song.ogg");
+    music.setVolume(50);
+    music.setLoop(true);
+    music.play();
     while(window.isOpen())
     {
         totalTime = totalClock.getElapsedTime();

@@ -82,7 +82,6 @@ public :
     void handleSunFlowerAndBadAssIntersection(ObjectInfo _objectInfo);
 
     void eraseDeadPlants();
-    void fixEngagedZombies(Skinny* _skinny);
 
     void handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler , ObjectInfo _objectInfo);
     void handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler , ObjectInfo _objectInfo);

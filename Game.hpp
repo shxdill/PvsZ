@@ -18,6 +18,7 @@
 #include "SunFlower.hpp"
 #include "SunFlowerHandler.hpp"
 #include "ObjectInfo.hpp"
+#include "BadAss.hpp"
 using namespace sf;
 using namespace std;
 
@@ -43,6 +44,7 @@ const int EACH_FLOWER_SUN_SCORE = 25;
 class Game {
 public :
     void addSkinnyZombie(ObjectInfo _objectInfo);
+    void addBadAssZombie(ObjectInfo _objectInfo);
 
     void makePeas(Vector2f startPosition , ObjectInfo _objectInfo);
     void makeIces(Vector2f startPosition , ObjectInfo _objectInfo);
@@ -79,14 +81,16 @@ public :
     void handleWallnutCancelDrag(WallnutHandler* _wallnutHandler);
     void handleSunFlowerCancelDrag(SunFlowerHandler* _sunFlowerHandler);
 
-    bool isLose();
-    void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime ,Time& animationTime , ObjectInfo _objectInfo);
+    //bool gameOver();
+    bool gameOverStat(){return gameOver;}
+    void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime ,Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo _objectInfo , int& skinnyCounter , Time& totalTime);
     void run();
     bool isInGameScreen(Vector2f mousePosition);
     void addSun(ObjectInfo _objectInfo);
     void drawScore(RenderWindow& window);
 private :
     vector<Skinny*> allSkinnies;
+    vector<BadAss*> allBadAss;
     vector<PeaShooter*> allPeaShooters;
     vector<Pea*> allPeas;
     vector<Sun*> allSuns;
@@ -98,8 +102,11 @@ private :
     Sprite backGroundImage;
     Clock movementClock;
     Clock sunClock;
-    Clock animationClock;
+    Clock skinnyAnimationClock;
+    Clock badAssAnimationClock;
+    Clock totalClock;
     Sprite backGroundSunImage;
     Text scoreText;
+    bool gameOver = false;
     int score = 0;
 };

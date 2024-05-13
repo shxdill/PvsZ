@@ -2,6 +2,16 @@
 
 PeaShooter::PeaShooter(Vector2f _position , float _hp , float _hitRate , int _cost)
 {
+    std::vector<Texture> alltextures(8);
+    for (int i = 0 ; i < alltextures.size() ; i++)
+    {
+        if(!alltextures[i].loadFromFile("PeaShooter" + to_string(i+1) + "_a.png" ))
+        {
+            cout << "Error loading texture " << i << endl;
+        }
+    }
+
+    _allTextures = alltextures;
     position = _position;
     hp = _hp;
     hitRate = _hitRate;
@@ -10,11 +20,15 @@ PeaShooter::PeaShooter(Vector2f _position , float _hp , float _hitRate , int _co
 
 void PeaShooter::drawPeaShooter(RenderWindow& _window)
 {
-    Texture peaShooterTexture;
-    peaShooterTexture.loadFromFile(PEA_SHOOTER_IMAGE_PATH);
-    Sprite peaShooterSprite(peaShooterTexture);
+    Time _elapsed = animationClock.getElapsedTime();
+    if (_elapsed.asMilliseconds() >= 180 )
+    {
+        animationClock.restart();
+        cur_texture = (cur_texture + 1) % _allTextures.size(); 
+    }
+    Sprite peaShooterSprite (_allTextures[cur_texture]);
     peaShooterSprite.setScale(PEA_SHOOTER_SIZE);
-    peaShooterSprite.setOrigin(peaShooterSprite.getLocalBounds().width / 3 , peaShooterSprite.getLocalBounds().height / 3);
+    peaShooterSprite.setOrigin(peaShooterSprite.getLocalBounds().width / 2 , peaShooterSprite.getLocalBounds().height / 2);
     peaShooterSprite.setPosition(position);
     _peaShooterSprite = peaShooterSprite;
     _window.draw(peaShooterSprite);

@@ -10,8 +10,8 @@ using namespace sf;
 using namespace std;
 
 // const string  SKINNY_ZOMBIE_PATH = "Final_Regular.png";
-const unsigned int ZOMBIE_STARTING_WIDTH = 600;
-const unsigned int ZOMBIE_STARTING_LENGTH = 1000;
+const unsigned int SKINNY_STARTING_WIDTH = 600;
+const unsigned int SKINNY_STARTING_LENGTH = 1000;
 
 class Skinny
 {

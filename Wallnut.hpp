@@ -1,6 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <iostream>
+#include <vector>
 using namespace sf;
 
 const std::string WALLNUT_IMAGE_PATH = "Wallnut.png";
@@ -17,7 +18,9 @@ public :
     bool isDead();
 private :
     Vector2f position;
+    std::vector<Texture> allTextures;
     Sprite _wallnutSprite;
     int cost;
+    int cur_Sprite;
     float hp;
 };

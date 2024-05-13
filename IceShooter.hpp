@@ -1,6 +1,8 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <iostream>
+#include <string>
+using namespace std;
 using namespace sf;
 
 const std::string ICE_SHOOTER_IMAGE_PATH = "Ice_Shooter.png";
@@ -18,10 +20,13 @@ public :
     void decHp(float hpCost);
     bool isDead();
 private :
+    std::vector<Texture> _allTextures;
     Sprite _iceShooterSprite;
     Vector2f position;
     Time elapsed;
     Clock shootingCooldown;
+    Clock animationClock;
+    int cur_texture = 0;
     int cost;
     float hp;
     float hitRate;

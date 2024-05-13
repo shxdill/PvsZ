@@ -2,6 +2,13 @@
 
 IceShooter::IceShooter(Vector2f _position , float _hp , float _hitRate , int _cost)
 {
+    std::vector<Texture> alltextures(8);
+    for ( int i = 0 ; i < alltextures.size() ; i++ )
+    {
+        alltextures[i].loadFromFile("icepShooter" + to_string(i+1) + "_prev_ui.png");
+    }
+    _allTextures = alltextures;
+    
     position = _position;
     hp = _hp;
     hitRate = _hitRate;
@@ -10,11 +17,15 @@ IceShooter::IceShooter(Vector2f _position , float _hp , float _hitRate , int _co
 
 void IceShooter::drawIceShooter(RenderWindow& _window)
 {
-    Texture iceShooterTexture;
-    iceShooterTexture.loadFromFile(ICE_SHOOTER_IMAGE_PATH);
-    Sprite iceShooterSprite(iceShooterTexture);
+    Time _elapsed = animationClock.getElapsedTime();
+    if (_elapsed.asMilliseconds() >= 600 )
+    {
+        animationClock.restart();
+        cur_texture = (cur_texture + 1) % _allTextures.size(); 
+    }
+    Sprite iceShooterSprite(_allTextures[cur_texture]);
     iceShooterSprite.setScale(ICE_SHOOTER_SIZE);
-    iceShooterSprite.setOrigin(iceShooterSprite.getLocalBounds().width / 3 , iceShooterSprite.getLocalBounds().height / 3);
+    iceShooterSprite.setOrigin(iceShooterSprite.getLocalBounds().width / 2 , iceShooterSprite.getLocalBounds().height / 2);
     iceShooterSprite.setPosition(position);
     _iceShooterSprite = iceShooterSprite;
     _window.draw(iceShooterSprite);

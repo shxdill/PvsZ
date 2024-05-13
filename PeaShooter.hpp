@@ -1,7 +1,9 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <iostream>
+#include <string>
 using namespace sf;
+using namespace std;
 
 const std::string PEA_SHOOTER_IMAGE_PATH = "PeaShooter.png";
 const Vector2f PEA_SHOOTER_SIZE = {0.135 , 0.135};
@@ -20,8 +22,11 @@ public :
 private :
     Sprite  _peaShooterSprite;
     Vector2f position;
+    std::vector <Texture> _allTextures;
     Time elapsed;
     Clock shootingCooldown;
+    Clock animationClock;
+    int cur_texture = 0 ;
     int cost;
     float hp;
     float hitRate;

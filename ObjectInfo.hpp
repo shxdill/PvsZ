@@ -7,6 +7,10 @@ public:
     float getSkinnyHp();
     float getSkinnySpeed();
     float getSkinnyHitRate();
+    float getBadAssDamage();
+    float getBadAssHp();
+    float getBadAssSpeed();
+    float getBadAssHitRate();
     float getWallnutHp();
     float getPeaShooterHp();
     float getIceShooterHp();
@@ -35,6 +39,12 @@ private:
     float skinnyHp;
     float skinnySpeed;
     float skinnyHitRate;
+
+    float badAssDamage = 50 ;
+    float badAssHp = 60;
+    float badAssSpeed = 15;
+    float badAssHitRate;
+
     float peaShooterHp;
     float peaShooterHitRate;
     float iceShooterHp;

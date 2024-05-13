@@ -40,7 +40,7 @@ Skinny::Skinny(float _speed , float _hp , float _hitRate)
     speed = _speed;
     hp = _hp;
     hitRate = _hitRate;
-    position.x = ZOMBIE_STARTING_LENGTH;
+    position.x = SKINNY_STARTING_LENGTH;
     int randomNum = randomNumGenerator(1 , 5);
     position.y = 20 + (100 * randomNum);
     Texture skinnyTexture;

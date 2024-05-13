@@ -42,16 +42,37 @@ float ObjectInfo::getSkinnySpeed()
     return skinnySpeed;
 }
 
-float ObjectInfo::getWallnutHp()
-{
-    return wallnutHp;
-}
 
 float ObjectInfo::getSkinnyHitRate()
 {
     return skinnyHitRate;
 }
 
+float ObjectInfo::getBadAssDamage()
+{
+    return badAssDamage;
+}
+
+float ObjectInfo::getBadAssHp()
+{
+    return badAssHp;
+}
+
+float ObjectInfo::getBadAssSpeed()
+{
+    return badAssSpeed;
+}
+
+
+float ObjectInfo::getBadAssHitRate()
+{
+    return badAssHitRate;
+}
+
+float ObjectInfo::getWallnutHp()
+{
+    return wallnutHp;
+}
 float ObjectInfo::getIceDamage()
 {
     return iceDamage;

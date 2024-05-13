@@ -13,6 +13,13 @@ void Game::addSkinnyZombie(ObjectInfo _objectInfo)
     allSkinnies.push_back(newSkinny);
 }
 
+void Game::addBadAssZombie(ObjectInfo _objectInfo)
+{
+    BadAss* newBadAss = new BadAss(_objectInfo.getBadAssSpeed() , _objectInfo.getBadAssHp() , _objectInfo.getBadAssHitRate());
+    newBadAss->setElapsed(newBadAss->getClock().getElapsedTime());
+    allBadAss.push_back(newBadAss);
+}
+
 void Game::addSun(ObjectInfo _objectInfo)
 {
     Sun* newSun = new Sun(_objectInfo.getSunDroppingSpeed());
@@ -287,7 +294,7 @@ void Game::eraseDeadPlants()
     }
 }
 
-void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& animationTime , ObjectInfo _objectInfo)
+void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo _objectInfo , int& skinnyCounter , Time& totalTime)
 {
     handleIntersection(_objectInfo);
     handleIceIntersection(_objectInfo);
@@ -297,12 +304,20 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
     handleSunFlowerAndSkinnyIntersection(_objectInfo);
 
     eraseDeadPlants();
-
-    if (elapsed.asMilliseconds() >= 5000 )
+    if( (totalTime.asSeconds() >= 20)  && (skinnyCounter >= 3) )
     {
-        addSkinnyZombie(_objectInfo);
-        elapsed = movementClock.restart();
+        addBadAssZombie(_objectInfo);
+        skinnyCounter = 0;
+        elapsed = movementClock.restart() ;
     }
+
+    else if (elapsed.asMilliseconds() >= 5000 && skinnyCounter < 3 )
+    {   
+        addSkinnyZombie(_objectInfo) ;
+        skinnyCounter += 1 ;
+        elapsed = movementClock.restart() ;
+    }
+
 
     if (sunSpawnTime.asMilliseconds() >= _objectInfo.getSunSpawnCoolDown())
     {
@@ -336,10 +351,17 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
 
     for (auto z : allSkinnies)
     {
-        z->updateCurrentSprite(animationTime);
+        z->updateCurrentSprite(skinnyAnimationTime);
         z->updateAndDraw(window);
+        if(z->getPosition().x <= 0) gameOver = true;
     }
-    if(animationTime.asMilliseconds() >= 60 ) animationTime = animationClock.restart();
+    if(skinnyAnimationTime.asMilliseconds() >= 60 ) skinnyAnimationTime = skinnyAnimationClock.restart();
+
+    for (auto b : allBadAss)
+    {
+        b->updateAndDraw(window);
+    }
+ 
 
     for(auto p : allPeas)
     {
@@ -569,20 +591,21 @@ void Game::handleSunFlowerCancelDrag(SunFlowerHandler* _sunFlowerHandler)
     }
 }
 
-bool Game::isLose()
-{
-    for(int i = 0 ; allSkinnies.size() ; i++)
-    {
-        if(allSkinnies[i]->getPosition().x <= 100)
-        {
-            return true;
-        }
-    }
-    return false;
-}
+// bool Game::gameOver()
+// {
+//     for(int i = 0 ; allSkinnies.size() ; i++)
+//     {
+//         if(allSkinnies[i]->getPosition().x <= 0)
+//         {
+//             return true;
+//         }
+//     }
+//     return false;
+// }
 
 void Game::run()
 {   
+    int skinnyCounter = 0;
     Font font;
     font.loadFromFile(FONT_PATH);
     Text _scoreText;
@@ -595,7 +618,7 @@ void Game::run()
     scoreText = _scoreText;
     RenderWindow window(VideoMode(BACKGROUND_LENGTH,BACKGROUND_WIDTH) , GAME_TITLE);
     window.setFramerateLimit(60);
-    Time elapsed , sunSpawnTime , animationTime;
+    Time elapsed , sunSpawnTime , skinnyAnimationTime, badAssAnimationTime , totalTime;
     Texture backGroundTexure , backGroundSunTexture;
     backGroundTexure.loadFromFile(BACKGROUND_PATH);
     Sprite tempBackGroundImage(backGroundTexure);
@@ -605,16 +628,18 @@ void Game::run()
     tempBackGroundSunImage.setPosition(BACKGROUND_SUN_POSITION);
     backGroundSunImage = tempBackGroundSunImage;
     backGroundImage = tempBackGroundImage;
-    ObjectInfo objectInfo(10 , 10 , 50 , 30 , 20 , 100 , 100 , 100 , 150 , 7000 , 2500 , 2500 , 5000 , 5000 , 5000 , 5000 , 2500 , 2500);
+    ObjectInfo objectInfo(10 , 10 , 50 , 30 , 20 , 100 , 100 , 100 , 150 , 7000 , 2500 , 2500 , 5000 , 5000 , 5000 , 5000 , 250 , 250);
     IconHandler* iconHandler = new IconHandler(objectInfo.getPeaShooterCoolDown());
     IceHandler* iceHandler = new IceHandler(objectInfo.getIceShooterCoolDown());
     WallnutHandler* wallnutHandler = new WallnutHandler(objectInfo.getWallnutCoolDown());
     SunFlowerHandler* sunFlowerHandler = new SunFlowerHandler(objectInfo.getSunFlowerCoolDown());
     while(window.isOpen())
     {
+        totalTime = totalClock.getElapsedTime();
         elapsed = movementClock.getElapsedTime();
         sunSpawnTime = sunClock.getElapsedTime();
-        animationTime = animationClock.getElapsedTime();
+        skinnyAnimationTime = skinnyAnimationClock.getElapsedTime();
+        badAssAnimationTime = badAssAnimationClock.getElapsedTime();
         Event event;
         while (window.pollEvent(event))
         {
@@ -626,10 +651,13 @@ void Game::run()
                 if (event.mouseButton.button == sf::Mouse::Left && allSuns.size() != 0)
                 {
                     Vector2i mousePosition = Mouse::getPosition(window);
-                    if (allSuns[0]->getSunSprite().getGlobalBounds().contains(static_cast<float>(mousePosition.x), static_cast<float>(mousePosition.y)))
+                    for (int i = 0 ; i < allSuns.size() ; i++)
                     {
-                        allSuns.pop_back();
-                        score += EACH_SUN_SCORE;
+                        if (allSuns[i]->getSunSprite().getGlobalBounds().contains(static_cast<float>(mousePosition.x), static_cast<float>(mousePosition.y)))
+                        {
+                            allSuns.erase(allSuns.begin() + i);
+                            score += EACH_SUN_SCORE;
+                        }
                     }
                     for (int i = 0 ; i < allFlowerSuns.size() ; i++)
                     {
@@ -658,19 +686,34 @@ void Game::run()
 
         window.clear();
         window.draw(backGroundImage);
-        window.draw(backGroundSunImage);
-        drawScore(window);
-
-        iconHandler->drawIcon(window , score);
-        iceHandler->drawIcon(window , score );
-        wallnutHandler->drawIcon(window , score);
-        sunFlowerHandler->drawIcon(window , score);
-
-        iconHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
-        iceHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
-        wallnutHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
-        sunFlowerHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
-        updateAndDraw(window , elapsed , sunSpawnTime , animationTime , objectInfo);
-        window.display();  
+        
+        if (!gameOver)
+        {
+            window.draw(backGroundSunImage);
+            drawScore(window);
+    
+            iconHandler->drawIcon(window , score);
+            iceHandler->drawIcon(window , score );
+            wallnutHandler->drawIcon(window , score);
+            sunFlowerHandler->drawIcon(window , score);
+    
+            iconHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
+            iceHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
+            wallnutHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
+            sunFlowerHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
+            updateAndDraw(window , elapsed , sunSpawnTime , skinnyAnimationTime , badAssAnimationTime, objectInfo , skinnyCounter , totalTime);
+        }
+        else
+        {   
+            sleep(sf::milliseconds(500));
+            Texture gameOverTexture;
+            gameOverTexture.loadFromFile("GameOverScreen.png");
+            Sprite gameOverSprite(gameOverTexture);
+            //gameOverSprite.setOrigin(backGroundImage.getGlobalBounds().width / 2 , backGroundImage.getGlobalBounds().height / 2);
+            gameOverSprite.setPosition({backGroundImage.getPosition().x + 200 , backGroundImage.getPosition().y});
+            gameOverSprite.setScale({1.3 , 1.3});
+            window.draw(gameOverSprite);
+        }
+            window.display();
     }
 }

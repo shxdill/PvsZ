@@ -1,6 +1,7 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/System.hpp>
 #include <iostream>
+#include <vector>
 using namespace sf;
 
 const std::string SUN_FLOWER_IMAGE_PATH = "Sun_Flower.png";
@@ -17,11 +18,14 @@ public :
     void decHp(float hpCost);
     bool isDead();
 private :
+    std::vector<Texture> _allTextures;
     Vector2f position;
     Sprite _sunFlowerSprite;
     int cost;
     Time elapsed;
     Clock sunSpawnCoolDown ;
+    Clock animationClock;
+    int cur_texture = 0;
     float hp;
     int hitRate;
 };

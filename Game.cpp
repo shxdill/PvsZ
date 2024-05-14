@@ -177,10 +177,31 @@ void Game::fixDenfenderPosition(Vector2f& _position)
 }
 
 bool Game::positionIsFull(Vector2f _position)
-{
-    for(auto p : fullPositions)
+{   
+    for(auto p : allPeaShooters)
     {
-        if(_position == p)
+        if(_position == p->getPosition())
+        {
+            return true;
+        }
+    }
+    for(auto is : allIceShooters)
+    {
+        if(_position == is->getPosition())
+        {
+            return true;
+        }
+    }
+    for(auto w : allWallnuts)
+    {
+        if(_position == w->getPosition())
+        {
+            return true;
+        }
+    }
+    for(auto s : allSunFlowers)
+    {
+        if(_position == s->getPosition())
         {
             return true;
         }
@@ -198,32 +219,46 @@ bool Game::addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
     PeaShooter* _peaShooter = new PeaShooter(spawnPosition , _objectInfo.getPeaShooterHp() , _objectInfo.getPeaShooterHitRate() , _objectInfo.getPeaShooterPrice());
     score -= _peaShooter-> getCost();
     allPeaShooters.push_back(_peaShooter);
-    fullPositions.push_back(spawnPosition);
     return true;
 }
 
-void Game::addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
+bool Game::addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
     fixDenfenderPosition(spawnPosition);
+    if(positionIsFull(spawnPosition))
+    {
+        return false;
+    }
     IceShooter* _iceShooter = new IceShooter(spawnPosition , _objectInfo.getIceShooterHp() , _objectInfo.getIceShooterHitRate() , _objectInfo.getIceShooterPrice());
     score -= _iceShooter-> getCost();
     allIceShooters.push_back(_iceShooter);
+    return true;
 }
 
-void Game::addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo)
+bool Game::addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
     fixDenfenderPosition(spawnPosition);
+    if(positionIsFull(spawnPosition))
+    {
+        return false;
+    }
     Wallnut* _wallnut = new Wallnut(spawnPosition , _objectInfo.getWallnutHp() , _objectInfo.getWallnutPrice());
     score -= _wallnut-> getCost();
     allWallnuts.push_back(_wallnut);
+    return true;
 }
 
-void Game::addSunFlower(Vector2f spawnPosition , ObjectInfo _objectInfo)
+bool Game::addSunFlower(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
     fixDenfenderPosition(spawnPosition);
+    if(positionIsFull(spawnPosition))
+    {
+        return false;
+    }
     SunFlower* _sunflower = new SunFlower(spawnPosition , _objectInfo.getSunFlowerHp() , _objectInfo.getSunFlowerPrice() , _objectInfo.getSunFlowerHitRate());
     score -= _sunflower-> getCost();
     allSunFlowers.push_back(_sunflower);
+    return true;
 }
 
 bool Game::checkIntersection(Pea* _pea , Skinny* _skinny)
@@ -631,18 +666,6 @@ void Game::eraseDeadPlants()
     }
 }
 
-void Game:: removeDeadPeaShootersPosition(PeaShooter* _peaShooter)
-{
-    for(int i = 0 ; i < fullPositions.size() ; i++)
-    {
-        if(fullPositions[i] == _peaShooter->getPosition())
-        {
-            fullPositions.erase(fullPositions.begin() + i);
-        }
-    }
-}
-
-
 void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo _objectInfo , int& skinnyCounter , Time& totalTime)
 {
     handleIntersection(_objectInfo);
@@ -659,8 +682,8 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
     handleWallnutAndBadAssIntersection(_objectInfo);
     handleSunFlowerAndBadAssIntersection(_objectInfo);
 
-
     eraseDeadPlants();
+
     if( (totalTime.asSeconds() >= 20)  && (skinnyCounter >= 3) )
     {
         addBadAssZombie(_objectInfo);
@@ -684,7 +707,6 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
 
     for(int i = 0 ; i < allPeaShooters.size() ; i++)
     {
-        removeDeadPeaShootersPosition(allPeaShooters[i]);
         if(allPeaShooters[i]->shootingAllowed())
         {
             makePeas(allPeaShooters[i]->getPosition() , _objectInfo);
@@ -838,8 +860,8 @@ void Game::handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler 
             {
                 _iceHandler->isNotDragging();
                 isDragging = false;
-                _iceHandler->resetTime();
-                addIceShooter(Vector2f(Mouse::getPosition(_window)) , _objectInfo);
+                if(addIceShooter(Vector2f(Mouse::getPosition(_window)) , _objectInfo))
+                    _iceHandler->resetTime();
             }
         }    
     }
@@ -875,8 +897,8 @@ void Game::handleWallnutDragAndDrop(RenderWindow& _window , WallnutHandler* _wal
             {
                 _wallnutHandler->isNotDragging();
                 isDragging = false;
-                _wallnutHandler->resetTime();
-                addWallnut(Vector2f(Mouse::getPosition(_window)) , _objectInfo);
+                if(addWallnut(Vector2f(Mouse::getPosition(_window)) , _objectInfo))
+                    _wallnutHandler->resetTime();
             }
         }    
     }
@@ -912,8 +934,8 @@ void Game::handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* 
             {
                 _sunFlowerHandler->isNotDragging();
                 isDragging = false;
-                _sunFlowerHandler->resetTime();
-                addSunFlower(Vector2f(Mouse::getPosition(_window)) , _objectInfo);
+                if(addSunFlower(Vector2f(Mouse::getPosition(_window)) , _objectInfo))
+                    _sunFlowerHandler->resetTime();
             }
         }    
     }

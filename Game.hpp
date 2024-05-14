@@ -117,9 +117,9 @@ public :
     void fixDenfenderPosition(Vector2f& _position);
 
     bool addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);
-    void addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);
-    void addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo);
-    void addSunFlower(Vector2f spawnPosition , ObjectInfo _objectInfo);
+    bool addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);
+    bool addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo);
+    bool addSunFlower(Vector2f spawnPosition , ObjectInfo _objectInfo);
 
     bool checkIntersection(Pea* _pea , Skinny* _skinny);
     bool checkPeaAndBadAssIntersection(Pea* _pea , BadAss* _badAss);
@@ -177,7 +177,6 @@ private :
     vector<Ice*> allIces;
     vector<Wallnut*> allWallnuts;
     vector<SunFlower*> allSunFlowers;
-    vector<Vector2f> fullPositions;
     Sprite backGroundImage;
     Clock movementClock;
     Clock sunClock;

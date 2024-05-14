@@ -45,8 +45,140 @@ void Game::makeSunFlowerSuns(Vector2f spawnPosition)
     allFlowerSuns.push_back(_Sun);
 }
 
+bool Game::positionIsLineOne(Vector2f _position)
+{
+    return _position.y >= DEFENDER_LINE_ONE_MINIMUM_HEIGHT && _position.y <= DEFENDER_LINE_ONE_MAXIMUM_HEIGHT;
+}
+
+bool Game::positionIsLineTwo(Vector2f _position)
+{
+    return _position.y > DEFENDER_LINE_TWO_MINIMUM_HEIGHT && _position.y <= DEFENDER_LINE_TWO_MAXIMUM_HEIGHT;
+}
+
+bool Game::positionIsLineThree(Vector2f _position)
+{
+    return _position.y > DEFENDER_LINE_THREE_MINIMUM_HEIGHT && _position.y <= DEFENDER_LINE_THREE_MAXIMUM_HEIGHT;
+}
+
+bool Game::positionIsLineFour(Vector2f _position)
+{
+    return _position.y > DEFENDER_LINE_FOUR_MINIMUM_HEIGHT && _position.y <= DEFENDER_LINE_FOUR_MAXIMUM_HEIGHT;
+}
+
+bool Game::positionIsLineFive(Vector2f _position)
+{
+    return _position.y > DEFENDER_LINE_FIVE_MINIMUM_HEIGHT && _position.y <= DEFENDER_LINE_FIVE_MAXIMUM_HEIGHT;
+}
+
+bool Game::positionIsColOne(Vector2f _position)
+{
+    return _position.x >= DEFENDER_COL_ONE_MINIMUM_HEGHT && _position.x <= DEFENDER_COL_ONE_MAXIMUM_HEGHT;
+}
+
+bool Game::positionIsColTwo(Vector2f _position)
+{
+    return _position.x > DEFENDER_COL_TWO_MINIMUM_HEGHT && _position.x <= DEFENDER_COL_TWO_MAXIMUM_HEGHT;
+}
+
+bool Game::positionIsColThree(Vector2f _position)
+{
+    return _position.x > DEFENDER_COL_THREE_MINIMUM_HEGHT && _position.x <= DEFENDER_COL_THREE_MAXIMUM_HEGHT;
+}
+
+bool Game::positionIsColFour(Vector2f _position)
+{
+    return _position.x > DEFENDER_COL_FOUR_MINIMUM_HEGHT && _position.x <= DEFENDER_COL_FOUR_MAXIMUM_HEGHT;
+}
+
+bool Game::positionIsColFive(Vector2f _position)
+{
+    return _position.x > DEFENDER_COL_FIVE_MINIMUM_HEGHT && _position.x <= DEFENDER_COL_FIVE_MAXIMUM_HEGHT;
+}
+
+bool Game::positionIsColSix(Vector2f _position)
+{
+    return _position.x > DEFENDER_COL_SIX_MINIMUM_HEGHT && _position.x <= DEFENDER_COL_SIX_MAXIMUM_HEGHT;
+}
+
+bool Game::positionIsColSeven(Vector2f _position)
+{
+    return _position.x > DEFENDER_COL_SEVEN_MINIMUM_HEGHT && _position.x <= DEFENDER_COL_SEVEN_MAXIMUM_HEGHT;
+}
+
+bool Game::positionIsColEight(Vector2f _position)
+{
+    return _position.x > DEFENDER_COL_EIGHT_MINIMUM_HEGHT && _position.x <= DEFENDER_COL_EIGHT_MAXIMUM_HEGHT;
+}
+
+bool Game::positionIsColNine(Vector2f _position)
+{
+    return _position.x > DEFENDER_COL_NINE_MINIMUM_HEGHT && _position.x <= DEFENDER_COL_NINE_MAXIMUM_HEGHT;
+}
+
+
+void Game::fixDenfenderPosition(Vector2f& _position)
+{
+    if(positionIsLineOne(_position))
+    {
+        _position.y = DEFENDER_LINE_ONE_CENTER_HEIGHT;
+    }
+    if(positionIsLineTwo(_position))
+    {
+        _position.y = DEFENDER_LINE_TWO_CENTER_HEIGHT;
+    }
+    if(positionIsLineThree(_position))
+    {
+        _position.y = DEFENDER_LINE_THREE_CENTER_HEIGHT;
+    }
+    if(positionIsLineFour(_position))
+    {
+        _position.y = DEFENDER_LINE_FOUR_CENTER_HEIGHT;
+    }
+    if(positionIsLineFive(_position))
+    {
+        _position.y = DEFENDER_LINE_FIVE_CENTER_HEIGHT;
+    }
+    if(positionIsColOne(_position))
+    {
+        _position.x = DEFENDER_COL_ONE_CENTER_HEIGHT;
+    }
+    if(positionIsColTwo(_position))
+    {
+        _position.x = DEFENDER_COL_TWO_CENTER_HEIGHT;
+    }
+    if(positionIsColThree(_position))
+    {
+        _position.x = DEFENDER_COL_THREE_CENTER_HEIGHT;
+    }
+    if(positionIsColFour(_position))
+    {
+        _position.x = DEFENDER_COL_FOUR_CENTER_HEIGHT;
+    }
+    if(positionIsColFive(_position))
+    {
+        _position.x = DEFENDER_COL_FIVE_CENTER_HEIGHT;
+    }
+    if(positionIsColSix(_position))
+    {
+        _position.x = DEFENDER_COL_SIX_CENTER_HEIGHT;
+    }
+    if(positionIsColSeven(_position))
+    {
+        _position.x = DEFENDER_COL_SEVEN_CENTER_HEIGHT;
+    }
+    if(positionIsColEight(_position))
+    {
+        _position.x = DEFENDER_COL_EIGHT_CENTER_HEIGHT;
+    }
+    if(positionIsColNine(_position))
+    {
+        _position.x = DEFENDER_COL_NINE_CENTER_HEIGHT;
+    }
+}
+
 void Game::addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
+    fixDenfenderPosition(spawnPosition);
     PeaShooter* _peaShooter = new PeaShooter(spawnPosition , _objectInfo.getPeaShooterHp() , _objectInfo.getPeaShooterHitRate() , _objectInfo.getPeaShooterPrice());
     score -= _peaShooter-> getCost();
     allPeaShooters.push_back(_peaShooter);
@@ -54,6 +186,7 @@ void Game::addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
 
 void Game::addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
+    fixDenfenderPosition(spawnPosition);
     IceShooter* _iceShooter = new IceShooter(spawnPosition , _objectInfo.getIceShooterHp() , _objectInfo.getIceShooterHitRate() , _objectInfo.getIceShooterPrice());
     score -= _iceShooter-> getCost();
     allIceShooters.push_back(_iceShooter);
@@ -61,6 +194,7 @@ void Game::addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
 
 void Game::addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
+    fixDenfenderPosition(spawnPosition);
     Wallnut* _wallnut = new Wallnut(spawnPosition , _objectInfo.getWallnutHp() , _objectInfo.getWallnutPrice());
     score -= _wallnut-> getCost();
     allWallnuts.push_back(_wallnut);
@@ -68,6 +202,7 @@ void Game::addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo)
 
 void Game::addSunFlower(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
+    fixDenfenderPosition(spawnPosition);
     SunFlower* _sunflower = new SunFlower(spawnPosition , _objectInfo.getSunFlowerHp() , _objectInfo.getSunFlowerPrice() , _objectInfo.getSunFlowerHitRate());
     score -= _sunflower-> getCost();
     allSunFlowers.push_back(_sunflower);
@@ -544,7 +679,6 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
 
     for (auto z : allSkinnies)
     {
-        //fixEngagedZombies(z);
         z->updateCurrentSprite(skinnyAnimationTime);
         z->updateAndDraw(window);
         if(z->getPosition().x <= 0) gameOver = true;

@@ -26,7 +26,7 @@ const string GAME_TITLE = "plants vs zombies";
 const unsigned int BACKGROUND_LENGTH = 1100;
 const unsigned int BACKGROUND_WIDTH = 600;
 const int PLANT_SPAWN_MINIMUM_LENGHT = 260;
-const int PLANT_SPAWN_MAXIMUM_LENGHT = 960;
+const int PLANT_SPAWN_MAXIMUM_LENGHT = 962;
 const int PLANT_SPAWN_MINIMUM_HEIGHT = 85;
 const int PLANT_SPAWN_MAXIMUM_HEIGHT = 566;
 const int SKINNY_SPAWN_COOLDOWN_IN_MILISECODNS = 5000;
@@ -40,6 +40,53 @@ const Vector2f SCORE_POSITION = {140.f , 25.f};
 const Vector2f SCORE_SIZE = {1.3 , 1.3};
 const int EACH_FLOWER_SUN_SCORE = 25;
 
+const float DEFENDER_LINE_ONE_MINIMUM_HEIGHT = 85;
+const float DEFENDER_LINE_TWO_MINIMUM_HEIGHT = 181.2;
+const float DEFENDER_LINE_THREE_MINIMUM_HEIGHT = 277.4;
+const float DEFENDER_LINE_FOUR_MINIMUM_HEIGHT = 373.6;
+const float DEFENDER_LINE_FIVE_MINIMUM_HEIGHT = 469.8;
+
+const float DEFENDER_LINE_ONE_MAXIMUM_HEIGHT = 181.2; 
+const float DEFENDER_LINE_TWO_MAXIMUM_HEIGHT = 277.4;
+const float DEFENDER_LINE_THREE_MAXIMUM_HEIGHT = 373.6;
+const float DEFENDER_LINE_FOUR_MAXIMUM_HEIGHT = 469.8;
+const float DEFENDER_LINE_FIVE_MAXIMUM_HEIGHT = 566;
+
+const float DEFENDER_LINE_ONE_CENTER_HEIGHT = 133.1;
+const float DEFENDER_LINE_TWO_CENTER_HEIGHT = 229.3;
+const float DEFENDER_LINE_THREE_CENTER_HEIGHT = 325.5;
+const float DEFENDER_LINE_FOUR_CENTER_HEIGHT = 421.7;
+const float DEFENDER_LINE_FIVE_CENTER_HEIGHT = 517.9;
+
+const float DEFENDER_COL_ONE_MINIMUM_HEGHT = 260;
+const float DEFENDER_COL_TWO_MINIMUM_HEGHT = 338;
+const float DEFENDER_COL_THREE_MINIMUM_HEGHT = 416;
+const float DEFENDER_COL_FOUR_MINIMUM_HEGHT = 494;
+const float DEFENDER_COL_FIVE_MINIMUM_HEGHT = 572;
+const float DEFENDER_COL_SIX_MINIMUM_HEGHT = 650;
+const float DEFENDER_COL_SEVEN_MINIMUM_HEGHT = 728;
+const float DEFENDER_COL_EIGHT_MINIMUM_HEGHT = 806;
+const float DEFENDER_COL_NINE_MINIMUM_HEGHT = 884;
+
+const float DEFENDER_COL_ONE_MAXIMUM_HEGHT = 338;
+const float DEFENDER_COL_TWO_MAXIMUM_HEGHT = 416;
+const float DEFENDER_COL_THREE_MAXIMUM_HEGHT = 494;
+const float DEFENDER_COL_FOUR_MAXIMUM_HEGHT = 572;
+const float DEFENDER_COL_FIVE_MAXIMUM_HEGHT = 650;
+const float DEFENDER_COL_SIX_MAXIMUM_HEGHT = 728;
+const float DEFENDER_COL_SEVEN_MAXIMUM_HEGHT = 806;
+const float DEFENDER_COL_EIGHT_MAXIMUM_HEGHT = 884;
+const float DEFENDER_COL_NINE_MAXIMUM_HEGHT = 962;
+
+const float DEFENDER_COL_ONE_CENTER_HEIGHT = 299;
+const float DEFENDER_COL_TWO_CENTER_HEIGHT = 377;
+const float DEFENDER_COL_THREE_CENTER_HEIGHT = 455;
+const float DEFENDER_COL_FOUR_CENTER_HEIGHT = 533;
+const float DEFENDER_COL_FIVE_CENTER_HEIGHT = 611;
+const float DEFENDER_COL_SIX_CENTER_HEIGHT = 689;
+const float DEFENDER_COL_SEVEN_CENTER_HEIGHT = 767;
+const float DEFENDER_COL_EIGHT_CENTER_HEIGHT = 845;
+const float DEFENDER_COL_NINE_CENTER_HEIGHT = 943;
 
 class Game {
 public :
@@ -49,6 +96,24 @@ public :
     void makePeas(Vector2f startPosition , ObjectInfo _objectInfo);
     void makeIces(Vector2f startPosition , ObjectInfo _objectInfo);
     void makeSunFlowerSuns(Vector2f spawnPosition);
+
+    bool positionIsLineOne(Vector2f _position);
+    bool positionIsLineTwo(Vector2f _position);
+    bool positionIsLineThree(Vector2f _position);
+    bool positionIsLineFour(Vector2f _position);
+    bool positionIsLineFive(Vector2f _position);
+
+    bool positionIsColOne(Vector2f _position);
+    bool positionIsColTwo(Vector2f _position);
+    bool positionIsColThree(Vector2f _position);
+    bool positionIsColFour(Vector2f _position);
+    bool positionIsColFive(Vector2f _position);
+    bool positionIsColSix(Vector2f _position);
+    bool positionIsColSeven(Vector2f _position);
+    bool positionIsColEight(Vector2f _position);
+    bool positionIsColNine(Vector2f _position);
+
+    void fixDenfenderPosition(Vector2f& _position);
 
     void addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);
     void addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);

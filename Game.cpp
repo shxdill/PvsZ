@@ -176,12 +176,30 @@ void Game::fixDenfenderPosition(Vector2f& _position)
     }
 }
 
-void Game::addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
+bool Game::positionIsFull(Vector2f _position)
+{
+    for(auto p : fullPositions)
+    {
+        if(_position == p)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
+bool Game::addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
 {
     fixDenfenderPosition(spawnPosition);
+    if(positionIsFull(spawnPosition))
+    {
+        return false;
+    }
     PeaShooter* _peaShooter = new PeaShooter(spawnPosition , _objectInfo.getPeaShooterHp() , _objectInfo.getPeaShooterHitRate() , _objectInfo.getPeaShooterPrice());
     score -= _peaShooter-> getCost();
     allPeaShooters.push_back(_peaShooter);
+    fullPositions.push_back(spawnPosition);
+    return true;
 }
 
 void Game::addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo)
@@ -613,6 +631,17 @@ void Game::eraseDeadPlants()
     }
 }
 
+void Game:: removeDeadPeaShootersPosition(PeaShooter* _peaShooter)
+{
+    for(int i = 0 ; i < fullPositions.size() ; i++)
+    {
+        if(fullPositions[i] == _peaShooter->getPosition())
+        {
+            fullPositions.erase(fullPositions.begin() + i);
+        }
+    }
+}
+
 
 void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo _objectInfo , int& skinnyCounter , Time& totalTime)
 {
@@ -655,6 +684,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
 
     for(int i = 0 ; i < allPeaShooters.size() ; i++)
     {
+        removeDeadPeaShootersPosition(allPeaShooters[i]);
         if(allPeaShooters[i]->shootingAllowed())
         {
             makePeas(allPeaShooters[i]->getPosition() , _objectInfo);
@@ -769,8 +799,10 @@ void Game::handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler ,
             {
                 _iconHandler->isNotDragging();
                 isDragging = false;
-                _iconHandler->resetTime();
-                addPeaShooter(Vector2f(Mouse::getPosition(_window)) , _objectInfo);
+                if(addPeaShooter(Vector2f(Mouse::getPosition(_window)) , _objectInfo))
+                {
+                    _iconHandler->resetTime();
+                }
             }
         }    
     }

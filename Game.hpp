@@ -113,9 +113,10 @@ public :
     bool positionIsColEight(Vector2f _position);
     bool positionIsColNine(Vector2f _position);
 
+    bool positionIsFull(Vector2f _position);
     void fixDenfenderPosition(Vector2f& _position);
 
-    void addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);
+    bool addPeaShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);
     void addIceShooter(Vector2f spawnPosition , ObjectInfo _objectInfo);
     void addWallnut(Vector2f spawnPosition , ObjectInfo _objectInfo);
     void addSunFlower(Vector2f spawnPosition , ObjectInfo _objectInfo);
@@ -147,6 +148,7 @@ public :
     void handleSunFlowerAndBadAssIntersection(ObjectInfo _objectInfo);
 
     void eraseDeadPlants();
+    void removeDeadPeaShootersPosition(PeaShooter* _peaShooter);
 
     void handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler , ObjectInfo _objectInfo);
     void handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler , ObjectInfo _objectInfo);
@@ -175,6 +177,7 @@ private :
     vector<Ice*> allIces;
     vector<Wallnut*> allWallnuts;
     vector<SunFlower*> allSunFlowers;
+    vector<Vector2f> fullPositions;
     Sprite backGroundImage;
     Clock movementClock;
     Clock sunClock;

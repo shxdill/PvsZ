@@ -13,42 +13,23 @@ void Skinny::updateCurrentSprite(Time _elapsed)
     if (_elapsed.asMilliseconds() >= 60)
     {
         currentSprite = (currentSprite + 1) % animationTextures.size();
-        //_elapsed = animationClock.restart();
     }
 }
 
 Skinny::Skinny(float _speed , float _hp , float _hitRate)
 {   
     vector<Texture> textures(15);
-    textures[0].loadFromFile("image2.png");
-    textures[1].loadFromFile("image4.png");
-    textures[2].loadFromFile("image6.png");
-    textures[3].loadFromFile("image8.png");
-    textures[4].loadFromFile("image10.png");
-    textures[5].loadFromFile("image12.png");
-    textures[6].loadFromFile("image14.png");
-    textures[7].loadFromFile("image16.png");
-    textures[8].loadFromFile("image18.png");
-    textures[9].loadFromFile("image20.png");
-    textures[10].loadFromFile("image22.png");
-    textures[11].loadFromFile("image24.png");
-    textures[12].loadFromFile("image26.png");
-    textures[13].loadFromFile("image28.png");
-    textures[14].loadFromFile("image30.png");
+    for( int i = 0 ; i < textures.size(); i++)
+    {
+        textures[i].loadFromFile( SKINNY_PATH + std::to_string(i + 1) + SKINNY_SUFFIX);
+    }
     animationTextures = textures;
-
     speed = _speed;
     hp = _hp;
     hitRate = _hitRate;
     position.x = SKINNY_STARTING_LENGTH;
     int randomNum = randomNumGenerator(1 , 5);
     position.y = 20 + (100 * randomNum);
-    Texture skinnyTexture;
-    skinnyTexture.loadFromFile("Regular_adjusted_prev_ui.png");
-    Sprite _skinnySprite(skinnyTexture);
-    _skinnySprite.setOrigin(_skinnySprite.getLocalBounds().width / 2, _skinnySprite.getLocalBounds().height / 2);
-    _skinnySprite.setPosition(position);
-    __skinnySprite = _skinnySprite;
 }
 
 void Skinny::resetFreeze()

@@ -5,8 +5,9 @@
 using namespace std;
 using namespace sf;
 
-const std::string ICE_SHOOTER_IMAGE_PATH = "Ice_Shooter.png";
 const Vector2f ICE_SHOOTER_SIZE = {0.135 , 0.135};
+const string ICESHOOTER_FRMAES_PATH = "Images/Plants/IceShooter/icepShooter";
+const string ICESHOOTER_SUFFIX = "_prev_ui.png";
 
 class IceShooter {
 public :

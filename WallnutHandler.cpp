@@ -8,7 +8,6 @@ WallnutHandler::WallnutHandler(float _coolDown , int _cost)
     cost = _cost;
 }
 
-
 bool WallnutHandler::enoughMoney(int _score)
 {
     return _score >= cost;

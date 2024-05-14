@@ -5,9 +5,9 @@ using namespace std;
 
 const Vector2f PEA_SHOOTER_ICON_POSITION = {50 , 100};
 const Vector2f DRAGGING_ITEM_SIZE = {0.135 , 0.135};
-const string PEA_SHOOTER_ICON_PATH = "PeaShooter_Icon.png";
-const string PEA_SHOOTER_GRAY_ICON_PATH = "PeaShooter_GrayIcon.png";
-const string PEA_SHOOTER_DRAGGING_ICON_PATH = "PeaShooter.png";
+const string PEA_SHOOTER_ICON_PATH = "Images/Icons/PeaShooter_Icon.png";
+const string PEA_SHOOTER_GRAY_ICON_PATH = "Images/Icons/PeaShooter_GrayIcon.png";
+const string PEA_SHOOTER_DRAGGING_ICON_PATH = "Images/Plants/PeaShooter/PeaShooter.png";
 const int DRAG_MINIMUM_LENGHT = 15 ;
 const int DRAG_MAXIMUM_LENGHT = 1080 ;
 const int DRAG_MINIMUM_HEIGHT = 15 ;

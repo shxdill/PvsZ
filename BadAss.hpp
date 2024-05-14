@@ -9,9 +9,10 @@
 using namespace sf;
 using namespace std;
 
-// const string  BadAss_ZOMBIE_PATH = "Final_Regular.png";
 const unsigned int BADASS_STARTING_WIDTH = 600;
 const unsigned int BADASS_STARTING_LENGTH = 1000;
+const string BADASS_FRAMES_PATH = "Images/Zombies/BadAss/Layer ";
+const string BADASS_SUFFIX = ".png";
 
 class BadAss
 {

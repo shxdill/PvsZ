@@ -5,9 +5,9 @@ using namespace std;
 
 const Vector2f SUN_FLOWER_ICON_POSITION = {50 , 400};
 const Vector2f SUN_FLOWER_DRAGGING_ITEM_SIZE = {0.135 , 0.135};
-const string SUN_FLOWER_ICON_PATH = "SunFlower_Icon.png";
-const string SUN_FLOWER_GRAY_ICON_PATH = "SunFlower_GrayIcon.png";
-const string SUN_FLOWER_DRAGGING_ICON_PATH = "Sun_Flower.png";
+const string SUN_FLOWER_ICON_PATH = "Images/Icons/SunFlower_Icon.png";
+const string SUN_FLOWER_GRAY_ICON_PATH = "Images/Icons/SunFlower_GrayIcon.png";
+const string SUN_FLOWER_DRAGGING_ICON_PATH = "Images/Plants/SunFlower/Sun_Flower.png";
 const int SUN_FLOWER_DRAG_MINIMUM_LENGHT = 15 ;
 const int SUN_FLOWER_DRAG_MAXIMUM_LENGHT = 1080 ;
 const int SUN_FLOWER_DRAG_MINIMUM_HEIGHT = 15 ;

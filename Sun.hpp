@@ -8,7 +8,7 @@ using namespace std;
 using namespace sf;
 
 const Vector2f SUN_LENGTH_AND_WIDTH = {0.1 , 0.1};
-const string SUN_IMAGE_PATH = "Final_Sun.png";
+const string SUN_IMAGE_PATH = "Images/Final_Sun.png";
 const float SUN_SPAWN_HEIGHT = 10.f;
 const Vector2i SUN_SPAWN_RANGE = { 340 , 940 };
 const int END_OF_FIELD_HEIGHT = 600;

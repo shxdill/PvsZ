@@ -1,7 +1,7 @@
 #include <SFML/Graphics.hpp>
 using namespace sf;
 
-const std::string PEA_IMAGE_PATH = "Final_Pea.png";
+const std::string PEA_IMAGE_PATH = "Images/Plants/PeaShooter/Final_Pea.png";
 const Vector2f PEA_LENGTH_AND_WIDTH = {2.f , 2.f};
 
 class Pea {

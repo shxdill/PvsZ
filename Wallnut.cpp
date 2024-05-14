@@ -3,9 +3,9 @@
 Wallnut::Wallnut(Vector2f _position , float _hp , int _cost)
 {
     std::vector<Texture> _textures(3);
-    _textures[0].loadFromFile("nut_not_damaged_A.png");
-    _textures[1].loadFromFile("few_damaged_A.png");
-    _textures[2].loadFromFile("Critical_Damaged_A.png");
+    _textures[0].loadFromFile(WALLNUT_NOT_DAMAGED_PATH);
+    _textures[1].loadFromFile(WALLNUT_FEW_DAMAGED_PATH);
+    _textures[2].loadFromFile(WALLNUT_CRITICAL_DAMAGED_PATH);
     allTextures = _textures;
 
     position = _position;

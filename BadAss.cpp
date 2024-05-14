@@ -11,7 +11,6 @@ int BadAss::randomNumGenerator(int minValue , int maxValue)
 void BadAss::updateCurrentSprite(Time _elapsed)
 {
     currentSprite = (currentSprite + 1) % animationTextures.size();
-    //_elapsed = animationClock.restart();
 }
 
 BadAss::BadAss(float _speed , float _hp , float _hitRate)
@@ -19,9 +18,9 @@ BadAss::BadAss(float _speed , float _hp , float _hitRate)
     vector<Texture> textures(45);
     for ( int i = 0 ; i < textures.size() ; i++)
     {
-        if (!textures[i].loadFromFile("Layer " + to_string(i+1) + ".png"))
+        if (!textures[i].loadFromFile(BADASS_FRAMES_PATH + std::to_string(i+1) + BADASS_SUFFIX))
         {
-            std::cout << "error loading file";
+            std::cout << "error loading file"; // WILL BE FIXED (CONST ) IN GLOBAL.HPP//
         }
     }
 
@@ -40,12 +39,6 @@ BadAss::BadAss(float _speed , float _hp , float _hitRate)
     position.x = BADASS_STARTING_LENGTH;
     int randomNum = randomNumGenerator(1 , 5);
     position.y = 20 + (100 * randomNum);
-    // Texture BadAssTexture;
-    // BadAssTexture.loadFromFile("Layer 2.png");
-    // Sprite _BadAssSprite(BadAssTexture);
-    // _BadAssSprite.setOrigin(_BadAssSprite.getLocalBounds().width / 2, _BadAssSprite.getLocalBounds().height / 2);
-    // _BadAssSprite.setPosition(position);
-    // __BadAssSprite = _BadAssSprite;
 }
 
 void BadAss::resetFreeze()

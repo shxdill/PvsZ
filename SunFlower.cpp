@@ -3,12 +3,13 @@
 SunFlower::SunFlower(Vector2f _position , float _hp , int _cost , int _hitRate)
 {
     std::vector<Texture> alltextures(6);
-    alltextures[0].loadFromFile("sunflower1_A.png");
-    alltextures[1].loadFromFile("sunflower2_A.png");
-    alltextures[2].loadFromFile("sunflower3_A.png");
-    alltextures[3].loadFromFile("sunflower4_A.png");
-    alltextures[4].loadFromFile("sunflower5_A.png");
-    alltextures[5].loadFromFile("sunflower6_A.png");
+    for (int i = 0 ; i < alltextures.size() ; i++)
+    {
+        if(! alltextures[i].loadFromFile(SUN_FLOWER_FRAMES_PATH + std::to_string(i + 1) + SUNFLOWER_SUFFIX))
+        {
+            std::cout << UNABLE_TO_OPEN_FILE_ERR << i << std::endl;
+        }
+    }
     _allTextures = alltextures;
     position = _position;
     hp = _hp;

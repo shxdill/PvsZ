@@ -1082,7 +1082,7 @@ void Game::run()
         {   
             sleep(sf::milliseconds(500));
             Texture gameOverTexture;
-            gameOverTexture.loadFromFile("GameOverScreen.png");
+            gameOverTexture.loadFromFile(GAME_OVER_SCREEN_PATH);
             Sprite gameOverSprite(gameOverTexture);
             gameOverSprite.setPosition({backGroundImage.getPosition().x + 200 , backGroundImage.getPosition().y});
             gameOverSprite.setScale({1.3 , 1.3});

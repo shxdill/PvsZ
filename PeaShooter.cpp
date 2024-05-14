@@ -5,9 +5,9 @@ PeaShooter::PeaShooter(Vector2f _position , float _hp , float _hitRate , int _co
     std::vector<Texture> alltextures(8);
     for (int i = 0 ; i < alltextures.size() ; i++)
     {
-        if(!alltextures[i].loadFromFile("PeaShooter" + to_string(i+1) + "_a.png" ))
+        if(!alltextures[i].loadFromFile( PEA_SHOOTER_FRAMES_PATH + to_string(i+1) + PEASHOOTER_SUFFIX ))
         {
-            cout << "Error loading texture " << i << endl;
+            cout << "Error loading texture " << i << endl; ////////////////////////// ERROR WILL BE CONST STRING IN GLOBAL.HPP
         }
     }
 

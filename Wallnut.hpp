@@ -3,8 +3,12 @@
 #include <iostream>
 #include <vector>
 using namespace sf;
+using namespace std;
 
-const std::string WALLNUT_IMAGE_PATH = "Wallnut.png";
+const string WALLNUT_IMAGE_PATH = "Images/Plants/Wallnut/Wallnut.png";
+const string WALLNUT_NOT_DAMAGED_PATH = "Images/Plants/Wallnut/nut_not_damaged_A.png";
+const string WALLNUT_FEW_DAMAGED_PATH = "Images/Plants/Wallnut/few_damaged_A.png";
+const string WALLNUT_CRITICAL_DAMAGED_PATH = "Images/Plants/Wallnut/Critical_Damaged_A.png";
 const Vector2f WALLNUT_SIZE = {0.135 , 0.135};
 
 class Wallnut {

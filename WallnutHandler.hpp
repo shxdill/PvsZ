@@ -5,9 +5,9 @@ using namespace std;
 
 const Vector2f WALLNUT_ICON_POSITION = {50 , 300};
 const Vector2f WALLNUT_DRAGGING_ITEM_SIZE = {0.135 , 0.135};
-const string WALLNUT_ICON_PATH = "Wallnut_Icon.png";
-const string WALLNUT_GRAY_ICON_PATH = "Wallnut_GrayIcon.png";
-const string WALLNUT_DRAGGING_ICON_PATH = "Wallnut.png";
+const string WALLNUT_ICON_PATH = "Images/Icons/Wallnut_Icon.png";
+const string WALLNUT_GRAY_ICON_PATH = "Images/Icons/Wallnut_GrayIcon.png";
+const string WALLNUT_DRAGGING_ICON_PATH = "Images/Plants/Wallnut/Wallnut.png";
 const int WALLNUT_DRAG_MINIMUM_LENGHT = 15 ;
 const int WALLNUT_DRAG_MAXIMUM_LENGHT = 1080 ;
 const int WALLNUT_DRAG_MINIMUM_HEIGHT = 15 ;

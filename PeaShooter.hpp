@@ -5,7 +5,9 @@
 using namespace sf;
 using namespace std;
 
-const std::string PEA_SHOOTER_IMAGE_PATH = "PeaShooter.png";
+const string PEA_SHOOTER_IMAGE_PATH = "Images/Plants/PeaShooter/PeaShooter.png";
+const string PEA_SHOOTER_FRAMES_PATH = "Images/Plants/PeaShooter/PeaShooter";
+const string PEASHOOTER_SUFFIX = "_a.png";
 const Vector2f PEA_SHOOTER_SIZE = {0.135 , 0.135};
 
 class PeaShooter {

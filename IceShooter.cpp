@@ -5,7 +5,7 @@ IceShooter::IceShooter(Vector2f _position , float _hp , float _hitRate , int _co
     std::vector<Texture> alltextures(8);
     for ( int i = 0 ; i < alltextures.size() ; i++ )
     {
-        alltextures[i].loadFromFile("icepShooter" + to_string(i+1) + "_prev_ui.png");
+        alltextures[i].loadFromFile(ICESHOOTER_FRMAES_PATH + to_string(i+1) + ICESHOOTER_SUFFIX);
     }
     _allTextures = alltextures;
     

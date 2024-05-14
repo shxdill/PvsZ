@@ -1,7 +1,7 @@
 #include <SFML/Graphics.hpp>
 using namespace sf;
 
-const std::string ICE_IMAGE_PATH = "Final_Ice.png";
+const std::string ICE_IMAGE_PATH = "Images/Plants/IceShooter/Final_Ice.png";
 const Vector2f ICE_LENGTH_AND_WIDTH = {0.05 , 0.05};
 
 class Ice {

@@ -806,7 +806,7 @@ void Game::handleDragAndDrop(RenderWindow& _window , IconHandler* _iconHandler ,
     {
         Vector2i mousePosition = Mouse::getPosition(_window);
         Vector2f worldPosition = _window.mapPixelToCoords(mousePosition);
-        if (_iconHandler->getIcon().getGlobalBounds().contains(worldPosition) && _iconHandler->isSpawnAllowed()) 
+        if (_iconHandler->getIcon().getGlobalBounds().contains(worldPosition) && _iconHandler->isSpawnAllowed() && _iconHandler->enoughMoney(score)) 
         {
             if (!isDragging)
             {
@@ -845,7 +845,7 @@ void Game::handleIceDragAndDrop(RenderWindow& _window , IceHandler* _iceHandler 
     {
         Vector2i mousePosition = Mouse::getPosition(_window);
         Vector2f worldPosition = _window.mapPixelToCoords(mousePosition);
-        if (_iceHandler->getIcon().getGlobalBounds().contains(worldPosition) && _iceHandler->isSpawnAllowed()) 
+        if (_iceHandler->getIcon().getGlobalBounds().contains(worldPosition) && _iceHandler->isSpawnAllowed() && _iceHandler->enoughMoney(score)) 
         {
             if (!isDragging)
             {
@@ -882,7 +882,7 @@ void Game::handleWallnutDragAndDrop(RenderWindow& _window , WallnutHandler* _wal
     {
         Vector2i mousePosition = Mouse::getPosition(_window);
         Vector2f worldPosition = _window.mapPixelToCoords(mousePosition);
-        if (_wallnutHandler->getIcon().getGlobalBounds().contains(worldPosition) && _wallnutHandler->isSpawnAllowed()) 
+        if (_wallnutHandler->getIcon().getGlobalBounds().contains(worldPosition) && _wallnutHandler->isSpawnAllowed() && _wallnutHandler->enoughMoney(score)) 
         {
             if (!isDragging)
             {
@@ -919,7 +919,7 @@ void Game::handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* 
     {
         Vector2i mousePosition = Mouse::getPosition(_window);
         Vector2f worldPosition = _window.mapPixelToCoords(mousePosition);
-        if (_sunFlowerHandler->getIcon().getGlobalBounds().contains(worldPosition) && _sunFlowerHandler->isSpawnAllowed()) 
+        if (_sunFlowerHandler->getIcon().getGlobalBounds().contains(worldPosition) && _sunFlowerHandler->isSpawnAllowed() && _sunFlowerHandler->enoughMoney(score)) 
         {
             if (!isDragging)
             {
@@ -948,38 +948,6 @@ void Game::handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* 
                 }
             }
         }    
-    }
-}
-
-void Game::handleCancelDrag(IconHandler* _iconHandler)
-{
-    if (Mouse::isButtonPressed(Mouse::Right)) 
-    {
-        _iconHandler->isNotDragging();
-    }
-}
-
-void Game::handleIceCancelDrag(IceHandler* _iceHandler)
-{
-    if (Mouse::isButtonPressed(Mouse::Right)) 
-    {
-        _iceHandler->isNotDragging();
-    }
-}
-
-void Game::handleWallnutCancelDrag(WallnutHandler* _wallnutHandler)
-{
-    if (Mouse::isButtonPressed(Mouse::Right)) 
-    {
-        _wallnutHandler->isNotDragging();
-    }
-}
-
-void Game::handleSunFlowerCancelDrag(SunFlowerHandler* _sunFlowerHandler)
-{
-    if (Mouse::isButtonPressed(Mouse::Right)) 
-    {
-        _sunFlowerHandler->isNotDragging();
     }
 }
 
@@ -1057,17 +1025,9 @@ void Game::run()
         }
 
         handleDragAndDrop(window , iconHandler , objectInfo);
-        handleCancelDrag(iconHandler);
-
         handleIceDragAndDrop(window , iceHandler , objectInfo);
-        handleIceCancelDrag(iceHandler);
-
         handleWallnutDragAndDrop(window , wallnutHandler , objectInfo);
-        handleWallnutCancelDrag(wallnutHandler);
-
         handleSunFlowerDragAndDrop(window , sunFlowerHandler , objectInfo);
-        handleSunFlowerCancelDrag(sunFlowerHandler);
-
 
         window.clear();
         window.draw(backGroundImage);

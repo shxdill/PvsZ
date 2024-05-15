@@ -40,11 +40,13 @@ public:
     float getBadAssHp() { return badAssHp; }
     float getBadAssHitRate() { return badAssHitRate; }
     float getBadAssSpeed() { return badAssSpeed; }
-
-
+    float getTotalTime() { return totalTime; }
+    float getRoundTime() { return roundTime;}
+    float getZombieInEachRound() { return zombieInEachRound; }
+    float getIncZombieInEachRound() { return incZombieInEachRound; }
+    void updateZombieInEachRound() {zombieInEachRound += incZombieInEachRound ;}
 
     void fileToVector(vector<string>& lines);
-
 
     void skinnyInfoGetter(vector<string> lines);
     void badAssInfoGetter(vector<string> lines);

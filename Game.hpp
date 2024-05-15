@@ -30,6 +30,10 @@ const int PLANT_SPAWN_MAXIMUM_LENGHT = 962;
 const int PLANT_SPAWN_MINIMUM_HEIGHT = 85;
 const int PLANT_SPAWN_MAXIMUM_HEIGHT = 566;
 const int SKINNY_SPAWN_COOLDOWN_IN_MILISECODNS = 5000;
+const int BADASS_SPAWN_STARTING_TIME = 30;
+const int SKINNY_PER_BADASS = 3;
+const int NO_SKINNY = 0;
+const int NO_ZOMBIES = 0;
 const string BACKGROUND_PATH = "Images/Screens/BackGround.png";
 const string BACKGROUND_SUN_PATH = "Images/Screens/Final_Sun3.png";
 const string GAME_OVER_SCREEN_PATH = "Images/Screens/GameOverScreen.png";
@@ -37,6 +41,7 @@ const Vector2f GAME_OVER_SCREEN_SIZE = {1.3 , 1.3};
 const string FONT_PATH = "ARIALBD.TTF";
 const string MUSIC_PATH = "musicAndSounds/song.ogg";
 const int MUSIC_VOLUME = 50;
+const string VICTORY_SCREEN_PATH = "Images/Screens/Final_Victory.png";
 const int EACH_SUN_SCORE = 50;
 const Vector2f BACKGROUND_SUN_IMAGE_SIZE = {0.16 , 0.16};
 const Vector2f BACKGROUND_SUN_POSITION = {40, 5};
@@ -170,7 +175,7 @@ public :
     void handleSunFlowerCancelDrag(SunFlowerHandler* _sunFlowerHandler);
 
     bool gameOverStat(){return gameOver;}
-    void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime ,Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo _objectInfo , int& skinnyCounter , Time& totalTime);
+    void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime ,Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo& _objectInfo , int& skinnyCounter , Time& totalTime , int& zombieCounter , int& round);
     void run();
     bool isInGameScreen(Vector2f mousePosition);
     void addSun(ObjectInfo _objectInfo);

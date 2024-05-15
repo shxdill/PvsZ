@@ -672,7 +672,7 @@ void Game::eraseOutBoxPea()
     }
 }
 
-void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo _objectInfo , int& skinnyCounter , Time& totalTime)
+void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo& _objectInfo , int& skinnyCounter , Time& totalTime , int& zombieCounter , int& round)
 {
     handleIntersection(_objectInfo);
     handleIceIntersection(_objectInfo);
@@ -691,20 +691,30 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
     eraseDeadPlants();
     eraseOutBoxPea();
 
-    if( (totalTime.asSeconds() >= 20)  && (skinnyCounter >= 3) )
+    if (totalTime.asSeconds() < _objectInfo.getTotalTime())
     {
-        addBadAssZombie(_objectInfo);
-        skinnyCounter = 0;
-        elapsed = movementClock.restart() ;
+        if( (totalTime.asSeconds() >= BADASS_SPAWN_STARTING_TIME) && (skinnyCounter >= SKINNY_PER_BADASS) && (zombieCounter <= _objectInfo.getZombieInEachRound() ))
+        {
+            addBadAssZombie(_objectInfo);
+            skinnyCounter = NO_SKINNY;
+            zombieCounter +=1 ;
+            elapsed = movementClock.restart();
+        }
+        else if ( (elapsed.asSeconds() >= (_objectInfo.getRoundTime() / _objectInfo.getZombieInEachRound())) && (zombieCounter <= _objectInfo.getZombieInEachRound()))
+        {   
+            addSkinnyZombie(_objectInfo);
+            skinnyCounter += 1 ;
+            zombieCounter += 1 ;
+            elapsed = movementClock.restart() ;
+        }
     }
 
-    else if (elapsed.asMilliseconds() >= 5000 && skinnyCounter < 3 )
-    {   
-        addSkinnyZombie(_objectInfo) ;
-        skinnyCounter += 1 ;
-        elapsed = movementClock.restart() ;
+    if (totalTime.asSeconds() > _objectInfo.getRoundTime() * round)
+    {
+        round += 1;
+        _objectInfo.updateZombieInEachRound();
+        zombieCounter = NO_ZOMBIES;
     }
-
 
     if (sunSpawnTime.asMilliseconds() >= _objectInfo.getSunSpawnCoolDown())
     {
@@ -732,7 +742,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
 
     for(int i = 0 ; i < allSunFlowers.size() ; i++)
     {
-        if (allSunFlowers[i] ->isSunSpawnAllowed())
+        if (allSunFlowers[i] -> isSunSpawnAllowed())
         {
             makeSunFlowerSuns( allSunFlowers[i] -> getPosition());
         }
@@ -975,7 +985,7 @@ void Game::handleSunFlowerCancelDrag(SunFlowerHandler* _sunFlowerHandler)
 
 void Game::run()
 {   
-    int skinnyCounter = 0;
+    int skinnyCounter = 0 , zombieCounter = 0  , round = 1;
     Font font;
     font.loadFromFile(FONT_PATH);
     Text _scoreText;
@@ -1064,25 +1074,35 @@ void Game::run()
         
         if (!gameOver)
         {
-            window.draw(backGroundSunImage);
-            drawScore(window);
-    
-            iconHandler->drawIcon(window , score);
-            iconHandler->drawPrice(window , font);
-            iceHandler->drawIcon(window , score );
-            iceHandler->drawPrice(window , font);
-            wallnutHandler->drawIcon(window , score);
-            wallnutHandler->drawPrice(window , font);
-            sunFlowerHandler->drawIcon(window , score);
-            sunFlowerHandler->drawPrice(window , font);
-    
-            iconHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
-            iceHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
-            wallnutHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
-            sunFlowerHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
-            updateAndDraw(window , elapsed , sunSpawnTime , skinnyAnimationTime , badAssAnimationTime, objectInfo , skinnyCounter , totalTime);
+            if (allSkinnies.size() == 0 && allBadAss.size() ==0 && totalTime.asSeconds() > objectInfo.getTotalTime())
+            {
+                sleep(sf::milliseconds(1000));
+                window.clear();
+                Texture VictoryTexture;
+                VictoryTexture.loadFromFile(VICTORY_SCREEN_PATH);
+                Sprite VictorySprite(VictoryTexture);
+                VictorySprite.setPosition({ -30 , 0});
+                VictorySprite.setScale({1.05 , 1.05});
+                window.draw(VictorySprite);
+            }
+            else
+            {
+                window.draw(backGroundSunImage);
+                drawScore(window);
+        
+                iconHandler->drawIcon(window , score);
+                iceHandler->drawIcon(window , score );
+                wallnutHandler->drawIcon(window , score);
+                sunFlowerHandler->drawIcon(window , score);
+        
+                iconHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
+                iceHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
+                wallnutHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
+                sunFlowerHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
+                updateAndDraw(window , elapsed , sunSpawnTime , skinnyAnimationTime , badAssAnimationTime, objectInfo , skinnyCounter , totalTime , zombieCounter , round);
+            }    
         }
-        else
+        else if (gameOver)
         {   
             sleep(sf::milliseconds(GAME_OVER_SLEEP_TIME));
             Texture gameOverTexture;
@@ -1092,6 +1112,7 @@ void Game::run()
             gameOverSprite.setScale(GAME_OVER_SCREEN_SIZE);
             window.draw(gameOverSprite);
         }
-            window.display();
+        window.display();
+        
     }
 }

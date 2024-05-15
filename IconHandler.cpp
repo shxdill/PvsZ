@@ -18,6 +18,17 @@ bool IconHandler::isSpawnAllowed()
     return elapsed.asMilliseconds() >= coolDown;
 }
 
+void IconHandler::drawPrice(RenderWindow& _window , Font _font)
+{
+    Text text;
+    text.setFont(_font);
+    text.setString(to_string(cost));
+    text.setCharacterSize(19);
+    text.setFillColor(Color::Black);
+    text.setPosition(PEA_SHOOTER_PRICE_POSITION);
+    _window.draw(text);
+}
+
 void IconHandler::drawIcon(RenderWindow& _window , int _score)
 {
     if(isSpawnAllowed() && enoughMoney(_score))

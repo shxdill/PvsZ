@@ -1,9 +1,11 @@
 #include <SFML/Graphics.hpp>
+#include <string>
 #include <iostream>
 using namespace sf;
 using namespace std;
 
 const Vector2f PEA_SHOOTER_ICON_POSITION = {50 , 100};
+const Vector2f PEA_SHOOTER_PRICE_POSITION = {110 , 128};
 const Vector2f DRAGGING_ITEM_SIZE = {0.135 , 0.135};
 const string PEA_SHOOTER_ICON_PATH = "Images/Icons/PeaShooter_Icon.png";
 const string PEA_SHOOTER_GRAY_ICON_PATH = "Images/Icons/PeaShooter_GrayIcon.png";
@@ -17,6 +19,7 @@ class IconHandler {
 public:
     IconHandler(float _coolDown , int _cost);
     bool isSpawnAllowed();
+    void drawPrice(RenderWindow& _window , Font _font);
     void drawIcon(RenderWindow& _window , int _score);
     void drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window);
     void isDragging() { isTagged = true; };

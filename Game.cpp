@@ -1068,6 +1068,7 @@ void Game::run()
             drawScore(window);
     
             iconHandler->drawIcon(window , score);
+            iconHandler->drawPrice(window , font);
             iceHandler->drawIcon(window , score );
             wallnutHandler->drawIcon(window , score);
             sunFlowerHandler->drawIcon(window , score);

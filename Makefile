@@ -2,10 +2,10 @@ CXX = g++
 CXXFLAGFS = -std=c++20 -Wall
 LFLAGS = -lsfml-window -lsfml-graphics -lsfml-system -lsfml-audio
 
-all: PvsZ
+all: pvz
 
-PvsZ: main.o Game.o Skinny.o BadAss.o ObjectInfo.o Pea.o PeaShooter.o IconHandler.o Sun.o IceShooter.o Ice.o IceHandler.o Wallnut.o WallnutHandler.o SunFlower.o SunFlowerHandler.o
-	$(CXX) main.o Skinny.o Game.o BadAss.o ObjectInfo.o Pea.o PeaShooter.o IconHandler.o Sun.o IceShooter.o Ice.o IceHandler.o Wallnut.o WallnutHandler.o SunFlower.o SunFlowerHandler.o -o PvsZ $(LFLAGS)
+pvz: main.o Game.o Skinny.o BadAss.o ObjectInfo.o Pea.o PeaShooter.o IconHandler.o Sun.o IceShooter.o Ice.o IceHandler.o Wallnut.o WallnutHandler.o SunFlower.o SunFlowerHandler.o
+	$(CXX) main.o Skinny.o Game.o BadAss.o ObjectInfo.o Pea.o PeaShooter.o IconHandler.o Sun.o IceShooter.o Ice.o IceHandler.o Wallnut.o WallnutHandler.o SunFlower.o SunFlowerHandler.o -o pvz $(LFLAGS)
 
 main.o: main.cpp Game.hpp
 	$(CXX) $(CXXFLAGS) -c main.cpp -o main.o

@@ -48,7 +48,6 @@ const Vector2f BACKGROUND_SUN_POSITION = {40, 5};
 const Vector2f SCORE_POSITION = {140.f , 25.f};
 const Vector2f SCORE_SIZE = {1.3 , 1.3};
 const int EACH_FLOWER_SUN_SCORE = 25;
-//const int SKINNY_ANIMATION_FRAME_RATE = 60;
 const int SCORE_TEXT_SIZE = 24;
 const int FRAME_RATE_LIMIT = 60;
 const int GAME_OVER_SLEEP_TIME = 500;
@@ -101,6 +100,8 @@ const float DEFENDER_COL_SIX_CENTER_HEIGHT = 689;
 const float DEFENDER_COL_SEVEN_CENTER_HEIGHT = 767;
 const float DEFENDER_COL_EIGHT_CENTER_HEIGHT = 845;
 const float DEFENDER_COL_NINE_CENTER_HEIGHT = 943;
+
+const float GAME_OVER_LIMIT_LINE = 260;
 
 class Game {
 public :

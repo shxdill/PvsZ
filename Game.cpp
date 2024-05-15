@@ -759,7 +759,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
         if(allSkinnies[i]->isDead()) allSkinnies.erase(allSkinnies.begin() + i);
         allSkinnies[i]->updateCurrentSprite(skinnyAnimationTime);
         allSkinnies[i]->updateAndDraw(window);
-        if(allSkinnies[i]->getPosition().x <= 0) gameOver = true;
+        if(allSkinnies[i]->getPosition().x <= GAME_OVER_LIMIT_LINE) gameOver = true;
     }
     if(skinnyAnimationTime.asMilliseconds() >= SKINNY_ANIMATION_FRAME_RATE ) skinnyAnimationTime = skinnyAnimationClock.restart();
 
@@ -767,7 +767,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
     {
         if(allBadAss[i]->isDead()) allBadAss.erase(allBadAss.begin() + i);
         allBadAss[i]->updateAndDraw(window);
-        if(allBadAss[i]->getPosition().x <= 0) gameOver = true;
+        if(allBadAss[i]->getPosition().x <= GAME_OVER_LIMIT_LINE) gameOver = true;
     }
  
 

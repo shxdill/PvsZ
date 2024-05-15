@@ -104,6 +104,8 @@ const float DEFENDER_COL_SEVEN_CENTER_HEIGHT = 767;
 const float DEFENDER_COL_EIGHT_CENTER_HEIGHT = 845;
 const float DEFENDER_COL_NINE_CENTER_HEIGHT = 943;
 
+const float GAME_OVER_LIMIT_LINE = 260;
+
 class Game {
 public :
     void addSkinnyZombie(ObjectInfo _objectInfo);

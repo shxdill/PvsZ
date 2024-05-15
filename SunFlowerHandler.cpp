@@ -3,7 +3,7 @@
 
 SunFlowerHandler::SunFlowerHandler(float _coolDown , int _cost)
 {
-    float coolDown = _coolDown;
+    coolDown = _coolDown;
     cost = _cost;
 }
 

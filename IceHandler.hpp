@@ -4,6 +4,7 @@ using namespace sf;
 using namespace std;
 
 const Vector2f ICE_SHOOTER_ICON_POSITION = {50 , 200};
+const Vector2f ICE_SHOOTER_PRICE_POSITION = {110 , 228};
 const Vector2f ICE_DRAGGING_ITEM_SIZE = {0.135 , 0.135};
 const string ICE_SHOOTER_ICON_PATH = "Images/Icons/IceShooter_Icon.png";
 const string ICE_SHOOTER_GRAY_ICON_PATH = "Images/Icons/IceShooter_GrayIcon.png";
@@ -18,6 +19,7 @@ public:
     IceHandler(float _coolDown , int _cost);
     bool enoughMoney(int score);
     bool isSpawnAllowed();
+    void drawPrice(RenderWindow& _window , Font _font);
     void drawIcon(RenderWindow& _window , int _score);
     void drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window);
     void isDragging() { isTagged = true; };

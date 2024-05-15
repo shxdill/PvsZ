@@ -7,14 +7,13 @@ int main()
     return 0;
 }
 
-// emtiaz icon ha moteghayer bshe(man)
-// unengaged fix bug (ye gohi bokhor)
+// unengaged fix bug (saeed)
 // animation wallnut ba tavajoh be hp fix she(saeed)
-// kamtar kardan texture badAss
+// kamtar kardan texture badAss(saeed)
 // cleaning and magic value fix
 
 
 //// animation engage time
-////zombie hm line khodesh ro bzne ro az sambal dar biar
+//// zombie hm line khodesh ro bzne ro az sambal dar biar
 
 

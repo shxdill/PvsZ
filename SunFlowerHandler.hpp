@@ -4,6 +4,7 @@ using namespace sf;
 using namespace std;
 
 const Vector2f SUN_FLOWER_ICON_POSITION = {50 , 400};
+const Vector2f SUN_FLOWER_PRICE_POSITION = {110 , 428};
 const Vector2f SUN_FLOWER_DRAGGING_ITEM_SIZE = {0.135 , 0.135};
 const string SUN_FLOWER_ICON_PATH = "Images/Icons/SunFlower_Icon.png";
 const string SUN_FLOWER_GRAY_ICON_PATH = "Images/Icons/SunFlower_GrayIcon.png";
@@ -17,6 +18,7 @@ class SunFlowerHandler {
 public:
     SunFlowerHandler(float _coolDown , int _cost);
     bool isSpawnAllowed();
+    void drawPrice(RenderWindow& _window , Font _font);
     void drawIcon(RenderWindow& _window , int _score);
     void drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window);
     void isDragging() { isTagged = true; };

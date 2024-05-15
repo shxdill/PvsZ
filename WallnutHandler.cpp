@@ -19,6 +19,18 @@ bool WallnutHandler::isSpawnAllowed()
     return elapsed.asMilliseconds() >= coolDown;
 }
 
+void WallnutHandler::drawPrice(RenderWindow& _window , Font _font)
+{
+    Text text;
+    text.setFont(_font);
+    text.setString(to_string(cost));
+    text.setCharacterSize(19);
+    text.setFillColor(Color::Black);
+    text.setPosition(WALLNUT_PRICE_POSITION);
+    _window.draw(text);
+}
+
+
 void WallnutHandler::drawIcon(RenderWindow& _window , int _score)
 {
     if(isSpawnAllowed() && enoughMoney(_score))

@@ -4,6 +4,7 @@ using namespace sf;
 using namespace std;
 
 const Vector2f WALLNUT_ICON_POSITION = {50 , 300};
+const Vector2f WALLNUT_PRICE_POSITION = {110 , 328};
 const Vector2f WALLNUT_DRAGGING_ITEM_SIZE = {0.135 , 0.135};
 const string WALLNUT_ICON_PATH = "Images/Icons/Wallnut_Icon.png";
 const string WALLNUT_GRAY_ICON_PATH = "Images/Icons/Wallnut_GrayIcon.png";
@@ -17,6 +18,7 @@ class WallnutHandler {
 public:
     WallnutHandler(float _coolDown , int _cost);
     bool isSpawnAllowed();
+    void drawPrice(RenderWindow& _window , Font _font);
     void drawIcon(RenderWindow& _window , int _score);
     void drawDraggingIcon(Vector2f mousePosition , RenderWindow& _window);
     void isDragging() { isTagged = true; };

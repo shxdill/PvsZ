@@ -15,8 +15,8 @@ int Sun::randomNumGenerator(Vector2i range)
 
 Sun::Sun(Vector2f _position)
 {
-    position.x = _position.x + 20; ///////const
-    position.y = _position.y + 5;  ///////const
+    position.x = _position.x + SUN_DROPPING_X_POSITION_FIX; 
+    position.y = _position.y + SUN_DROPPING_Y_POSITION_FIX;  
     Texture sunTexture;
     sunTexture.loadFromFile(SUN_IMAGE_PATH);
     Sprite _sunSprite(sunTexture);

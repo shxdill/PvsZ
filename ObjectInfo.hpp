@@ -6,6 +6,8 @@
 using namespace std;
 
 const string SETTING_FILE_PATH = "objectInfo.txt";
+const int TURN_INTO_MILI_SECONDS = 1000;
+const int MAKE_SPEED_IDEAL = 100;
 
 class ObjectInfo {
 public:

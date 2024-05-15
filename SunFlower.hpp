@@ -10,6 +10,8 @@ const string SUN_FLOWER_FRAMES_PATH = "Images/Plants/SunFlower/sunflower";
 const string SUNFLOWER_SUFFIX = "_A.png";
 const string UNABLE_TO_OPEN_FILE_ERR = "Error loading image";
 const Vector2f SUN_FLOWER_SIZE = {0.1 , 0.1};
+const int NUM_OF_SUN_FLOWER_TEXTURES = 6;
+const int SUN_FLOWER_ANIMATION_FRAME_RATE = 180;
 
 class SunFlower {
 public :

@@ -13,6 +13,14 @@ const unsigned int SKINNY_STARTING_WIDTH = 600;
 const unsigned int SKINNY_STARTING_LENGTH = 1000;
 const string SKINNY_PATH = "Images/Zombies/Skinny/image" ;
 const string SKINNY_SUFFIX = ".png";
+const int SKINNY_ANIMATION_FRAME_RATE = 60;
+const int NUM_OF_SKINNY_TEXTURES = 15;
+const int RANDOM_NUM_BEGIN = 1;
+const int RANDOM_NUM_END = 5;
+const int CENTER_OF_SQUARE = 20;
+const int TOP_OF_SQUARE = 100;
+const float FREEZING_TIME_INCREASING_AMOUNT = 5000;
+const Vector2f SKINNY_SIZE({0.16f , 0.16f});
 
 class Skinny
 {

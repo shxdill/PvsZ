@@ -13,6 +13,8 @@ const int SUN_FLOWER_DRAG_MINIMUM_LENGHT = 15 ;
 const int SUN_FLOWER_DRAG_MAXIMUM_LENGHT = 1080 ;
 const int SUN_FLOWER_DRAG_MINIMUM_HEIGHT = 15 ;
 const int SUN_FLOWER_DRAG_MAXIMUM_HEIGHT = 580 ;
+const int SUN_FLOWER_ICON_PRICE_SIZE = 19; 
+
 
 class SunFlowerHandler {
 public:

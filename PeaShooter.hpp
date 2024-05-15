@@ -9,6 +9,9 @@ const string PEA_SHOOTER_IMAGE_PATH = "Images/Plants/PeaShooter/PeaShooter.png";
 const string PEA_SHOOTER_FRAMES_PATH = "Images/Plants/PeaShooter/PeaShooter";
 const string PEASHOOTER_SUFFIX = "_a.png";
 const Vector2f PEA_SHOOTER_SIZE = {0.1 , 0.1};
+const int NUM_OF_PEA_SHOOTER_TEXTURES = 8;
+const int PEA_SHOOTER_ANIMATION_FRAME_RATE = 180;
+const string PEA_SHOOTER_UNABLE_TO_OPEN_FILE_ERR = "Error loading image";
 
 class PeaShooter {
 public :

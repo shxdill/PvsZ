@@ -2,12 +2,12 @@
 
 PeaShooter::PeaShooter(Vector2f _position , float _hp , float _hitRate , int _cost)
 {
-    std::vector<Texture> alltextures(8);
+    std::vector<Texture> alltextures(NUM_OF_PEA_SHOOTER_TEXTURES);
     for (int i = 0 ; i < alltextures.size() ; i++)
     {
         if(!alltextures[i].loadFromFile( PEA_SHOOTER_FRAMES_PATH + to_string(i+1) + PEASHOOTER_SUFFIX ))
         {
-            cout << "Error loading texture " << i << endl; ////////////////////////// ERROR WILL BE CONST STRING IN GLOBAL.HPP
+            cout << PEA_SHOOTER_UNABLE_TO_OPEN_FILE_ERR << i << endl;
         }
     }
 
@@ -21,7 +21,7 @@ PeaShooter::PeaShooter(Vector2f _position , float _hp , float _hitRate , int _co
 void PeaShooter::drawPeaShooter(RenderWindow& _window)
 {
     Time _elapsed = animationClock.getElapsedTime();
-    if (_elapsed.asMilliseconds() >= 180 )
+    if (_elapsed.asMilliseconds() >= PEA_SHOOTER_ANIMATION_FRAME_RATE )
     {
         animationClock.restart();
         cur_texture = (cur_texture + 1) % _allTextures.size(); 

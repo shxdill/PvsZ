@@ -20,7 +20,7 @@ BadAss::BadAss(float _speed , float _hp , float _hitRate)
     {
         if (!textures[i].loadFromFile(BADASS_FRAMES_PATH + std::to_string(i+1) + BADASS_SUFFIX))
         {
-            std::cout << "error loading file"; // WILL BE FIXED (CONST ) IN GLOBAL.HPP//
+            std::cout << BADASS_UNABLE_TO_OPEN_FILE_ERR;
         }
     }
 
@@ -37,8 +37,8 @@ BadAss::BadAss(float _speed , float _hp , float _hitRate)
     hp = _hp;
     hitRate = _hitRate;
     position.x = BADASS_STARTING_LENGTH;
-    int randomNum = randomNumGenerator(RANDOM_NUM_BEGIN , RANDOM_NUM_END);
-    position.y = CENTER_OF_SQUARE + (TOP_OF_SQUARE * randomNum);
+    int randomNum = randomNumGenerator(BADASS_RANDOM_NUM_BEGIN , BADASS_RANDOM_NUM_END);
+    position.y = BADASS_CENTER_OF_SQUARE + (BADASS_TOP_OF_SQUARE * randomNum);
 }
 
 void BadAss::resetFreeze()
@@ -61,7 +61,7 @@ void BadAss::zombieFreezeStatus()
 
 void BadAss::incFreezeTime()
 {
-    freezeTime += FREEZING_TIME_INCREASING_AMOUNT;
+    freezeTime += BADASS_FREEZING_TIME_INCREASING_AMOUNT;
 }
 
 float BadAss::moveZombie()

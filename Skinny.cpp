@@ -10,7 +10,7 @@ int Skinny::randomNumGenerator(int minValue , int maxValue)
 
 void Skinny::updateCurrentSprite(Time _elapsed)
 {
-    if (_elapsed.asMilliseconds() >= 60)
+    if (_elapsed.asMilliseconds() >= SKINNY_ANIMATION_FRAME_RATE)
     {
         currentSprite = (currentSprite + 1) % animationTextures.size();
     }
@@ -18,7 +18,7 @@ void Skinny::updateCurrentSprite(Time _elapsed)
 
 Skinny::Skinny(float _speed , float _hp , float _hitRate)
 {   
-    vector<Texture> textures(15);
+    vector<Texture> textures(NUM_OF_SKINNY_TEXTURES);
     for( int i = 0 ; i < textures.size(); i++)
     {
         textures[i].loadFromFile( SKINNY_PATH + std::to_string(i + 1) + SKINNY_SUFFIX);
@@ -28,8 +28,8 @@ Skinny::Skinny(float _speed , float _hp , float _hitRate)
     hp = _hp;
     hitRate = _hitRate;
     position.x = SKINNY_STARTING_LENGTH;
-    int randomNum = randomNumGenerator(1 , 5);
-    position.y = 20 + (100 * randomNum);
+    int randomNum = randomNumGenerator(RANDOM_NUM_BEGIN , RANDOM_NUM_END);
+    position.y = CENTER_OF_SQUARE + (TOP_OF_SQUARE * randomNum);
 }
 
 void Skinny::resetFreeze()
@@ -52,7 +52,7 @@ void Skinny::zombieFreezeStatus()
 
 void Skinny::incFreezeTime()
 {
-    freezeTime += 5000;
+    freezeTime += FREEZING_TIME_INCREASING_AMOUNT;
 }
 
 float Skinny::moveZombie()
@@ -77,7 +77,7 @@ void Skinny::updateAndDraw(RenderWindow& _window )
 {
     position.x -= moveZombie();
     Sprite _skinnySprite (animationTextures[currentSprite]);
-    _skinnySprite.setScale(0.16f , 0.16f);
+    _skinnySprite.setScale(SKINNY_SIZE);
     _skinnySprite.setOrigin(_skinnySprite.getLocalBounds().width / 2, _skinnySprite.getLocalBounds().height / 2);
     _skinnySprite.setPosition(position);
     __skinnySprite = _skinnySprite;

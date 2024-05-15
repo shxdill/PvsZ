@@ -12,15 +12,16 @@ using namespace std;
 const unsigned int BADASS_STARTING_WIDTH = 600;
 const unsigned int BADASS_STARTING_LENGTH = 1000;
 const int NUM_OF_BADASS_TEXTURES = 45;
-const int RANDOM_NUM_BEGIN = 1;
-const int RANDOM_NUM_END = 5;
-const int CENTER_OF_SQUARE = 20;
-const int TOP_OF_SQUARE = 100;
-const float FREEZING_TIME_INCREASING_AMOUNT = 5000;
+const int BADASS_RANDOM_NUM_BEGIN = 1;
+const int BADASS_RANDOM_NUM_END = 5;
+const int BADASS_CENTER_OF_SQUARE = 20;
+const int BADASS_TOP_OF_SQUARE = 100;
+const float BADASS_FREEZING_TIME_INCREASING_AMOUNT = 5000;
 const int BADASS_ANIMATION_FRAME_RATE = 60;
 const Vector2f BADASS_SIZE({0.21f , 0.21f});
 const string BADASS_FRAMES_PATH = "Images/Zombies/BadAss/Layer ";
 const string BADASS_SUFFIX = ".png";
+const string BADASS_UNABLE_TO_OPEN_FILE_ERR = "Error loading image";
 
 class BadAss
 {

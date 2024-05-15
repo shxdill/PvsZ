@@ -1051,9 +1051,13 @@ void Game::run()
                 drawScore(window);
         
                 iconHandler->drawIcon(window , score);
+                iconHandler->drawPrice(window , font);
                 iceHandler->drawIcon(window , score );
+                iceHandler->drawPrice(window , font);
                 wallnutHandler->drawIcon(window , score);
+                wallnutHandler->drawPrice(window , font);
                 sunFlowerHandler->drawIcon(window , score);
+                sunFlowerHandler->drawPrice(window , font);
         
                 iconHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);
                 iceHandler->drawDraggingIcon(Vector2f(Mouse::getPosition(window)), window);

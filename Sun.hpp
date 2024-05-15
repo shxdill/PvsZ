@@ -12,6 +12,8 @@ const string SUN_IMAGE_PATH = "Images/Final_Sun.png";
 const float SUN_SPAWN_HEIGHT = 10.f;
 const Vector2i SUN_SPAWN_RANGE = { 340 , 940 };
 const int END_OF_FIELD_HEIGHT = 600;
+const float SUN_DROPPING_X_POSITION_FIX = 20;
+const float SUN_DROPPING_Y_POSITION_FIX = 5;
 
 class Sun
 {

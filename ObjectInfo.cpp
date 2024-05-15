@@ -28,7 +28,7 @@ void ObjectInfo::skinnyInfoGetter(vector<string> lines)
         }
         else if(wordNum == 3)
         {
-            skinnyHitRate = stof(word) * 1000;
+            skinnyHitRate = stof(word) * TURN_INTO_MILI_SECONDS;
         }
         else if(wordNum == 4)
         {
@@ -55,7 +55,7 @@ void ObjectInfo::badAssInfoGetter(vector<string> lines)
         }
         else if(wordNum == 3)
         {
-            badAssHitRate = stof(word) * 1000;
+            badAssHitRate = stof(word) * TURN_INTO_MILI_SECONDS;
         }
         else if(wordNum == 4)
         {
@@ -82,15 +82,15 @@ void ObjectInfo::peaShooterInfoGetter(vector<string> lines)
         }
         else if(wordNum == 3)
         {
-            peaShooterCoolDown = stof(word) * 1000;
+            peaShooterCoolDown = stof(word) * TURN_INTO_MILI_SECONDS;
         }
         else if(wordNum == 4)
         {
-            peaShooterHitRate = stof(word) * 1000;
+            peaShooterHitRate = stof(word) * TURN_INTO_MILI_SECONDS;
         }
         else if(wordNum == 5)
         {
-            peaSpeed  =  stof(word) * 100;
+            peaSpeed  =  stof(word) * MAKE_SPEED_IDEAL;
         }
         else if(wordNum == 6)
         {
@@ -117,15 +117,15 @@ void ObjectInfo::iceShooterInfoGetter(vector<string> lines)
         }
         else if(wordNum == 3)
         {
-            iceShooterCoolDown = stof(word) * 1000;
+            iceShooterCoolDown = stof(word) * TURN_INTO_MILI_SECONDS;
         }
         else if(wordNum == 4)
         {
-            iceShooterHitRate = stof(word) * 1000;
+            iceShooterHitRate = stof(word) * TURN_INTO_MILI_SECONDS;
         }
         else if(wordNum == 5)
         {
-            iceSpeed =  stof(word) * 100;
+            iceSpeed =  stof(word) * MAKE_SPEED_IDEAL;
         }
         else if(wordNum == 6)
         {
@@ -152,15 +152,15 @@ void ObjectInfo::sunFlowerInfoGetter(vector<string> lines)
         }
         else if(wordNum == 3)
         {
-            sunFlowerCoolDown = stof(word) * 1000;
+            sunFlowerCoolDown = stof(word) * TURN_INTO_MILI_SECONDS;
         }
         else if(wordNum == 4)
         {
-            sunFlowerHitRate = stoi(word) * 1000;
+            sunFlowerHitRate = stoi(word) * TURN_INTO_MILI_SECONDS;
         }
         else if(wordNum == 5)
         {
-            sunFlowerSpeed =  stof(word) * 100;
+            sunFlowerSpeed =  stof(word) * MAKE_SPEED_IDEAL;
         }
         else if(wordNum == 6)
         {
@@ -187,15 +187,15 @@ void ObjectInfo::wallnutInfoGetter(vector<string> lines)
         }
         else if(wordNum == 3)
         {
-            wallnutCoolDown = stof(word) * 1000;
+            wallnutCoolDown = stof(word) * TURN_INTO_MILI_SECONDS;
         }
         else if(wordNum == 4)
         {
-            wallnutHitRate = stof(word) * 1000;
+            wallnutHitRate = stof(word) * TURN_INTO_MILI_SECONDS;
         }
         else if(wordNum == 5)
         {
-            wallnutSpeed = stof(word) * 100;
+            wallnutSpeed = stof(word) * MAKE_SPEED_IDEAL;
         }
         else if(wordNum == 6)
         {
@@ -245,7 +245,7 @@ void ObjectInfo::sunInfoGetter(vector<string> lines)
         }
         else if(wordNum == 2)
         {
-            sunSpawnCoolDown = stoi(word) * 1000;
+            sunSpawnCoolDown = stoi(word) * TURN_INTO_MILI_SECONDS;
         }
         wordNum++;
     }

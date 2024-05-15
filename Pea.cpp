@@ -2,7 +2,7 @@
 
 Pea::Pea(Vector2f _position , float _speed)
 {
-    position = {_position.x , _position.y - 13};
+    position = {_position.x , _position.y - PEA_STARTING_POSITION_FIX};
     speed = _speed;
 }
 

@@ -15,7 +15,7 @@ void BadAss::updateCurrentSprite(Time _elapsed)
 
 BadAss::BadAss(float _speed , float _hp , float _hitRate)
 {   
-    vector<Texture> textures(45);
+    vector<Texture> textures(NUM_OF_BADASS_TEXTURES);
     for ( int i = 0 ; i < textures.size() ; i++)
     {
         if (!textures[i].loadFromFile(BADASS_FRAMES_PATH + std::to_string(i+1) + BADASS_SUFFIX))
@@ -37,8 +37,8 @@ BadAss::BadAss(float _speed , float _hp , float _hitRate)
     hp = _hp;
     hitRate = _hitRate;
     position.x = BADASS_STARTING_LENGTH;
-    int randomNum = randomNumGenerator(1 , 5);
-    position.y = 20 + (100 * randomNum);
+    int randomNum = randomNumGenerator(RANDOM_NUM_BEGIN , RANDOM_NUM_END);
+    position.y = CENTER_OF_SQUARE + (TOP_OF_SQUARE * randomNum);
 }
 
 void BadAss::resetFreeze()
@@ -61,7 +61,7 @@ void BadAss::zombieFreezeStatus()
 
 void BadAss::incFreezeTime()
 {
-    freezeTime += 5000;
+    freezeTime += FREEZING_TIME_INCREASING_AMOUNT;
 }
 
 float BadAss::moveZombie()
@@ -85,14 +85,14 @@ float BadAss::moveZombie()
 void BadAss::updateAndDraw(RenderWindow& _window )
 {   
     Time _elapsed = animationClock.getElapsedTime();
-    if(elapsed.asMilliseconds() >= 60)
+    if(elapsed.asMilliseconds() >= BADASS_ANIMATION_FRAME_RATE)
     {
         animationClock.restart();
         updateCurrentSprite(elapsed);
     } 
     position.x -= moveZombie();
     Sprite _BadAssSprite (animationTextures[currentSprite]);
-    _BadAssSprite.setScale(0.21f , 0.21f);
+    _BadAssSprite.setScale(BADASS_SIZE);
     _BadAssSprite.setOrigin(_BadAssSprite.getLocalBounds().width / 2, _BadAssSprite.getLocalBounds().height / 2);
     _BadAssSprite.setPosition(position);
     __BadAssSprite = _BadAssSprite;

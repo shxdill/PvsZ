@@ -13,7 +13,8 @@ const string PEA_SHOOTER_DRAGGING_ICON_PATH = "Images/Plants/PeaShooter/PeaShoot
 const int DRAG_MINIMUM_LENGHT = 15 ;
 const int DRAG_MAXIMUM_LENGHT = 1080 ;
 const int DRAG_MINIMUM_HEIGHT = 15 ;
-const int DRAG_MAXIMUM_HEIGHT = 580 ; 
+const int DRAG_MAXIMUM_HEIGHT = 580 ;
+const int PEA_SHOOTER_ICON_PRICE_SIZE = 19; 
 
 class IconHandler {
 public:

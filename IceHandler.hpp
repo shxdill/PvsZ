@@ -13,6 +13,7 @@ const int ICE_DRAG_MINIMUM_LENGHT = 15 ;
 const int ICE_DRAG_MAXIMUM_LENGHT = 1080 ;
 const int ICE_DRAG_MINIMUM_HEIGHT = 15 ;
 const int ICE_DRAG_MAXIMUM_HEIGHT = 580 ; 
+const int ICE_SHOOTER_ICON_PRICE_SIZE = 19;
 
 class IceHandler {
 public:

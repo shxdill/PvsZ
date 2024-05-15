@@ -23,7 +23,7 @@ void IceHandler::drawPrice(RenderWindow& _window , Font _font)
     Text text;
     text.setFont(_font);
     text.setString(to_string(cost));
-    text.setCharacterSize(19);
+    text.setCharacterSize(ICE_SHOOTER_ICON_PRICE_SIZE);
     text.setFillColor(Color::Black);
     text.setPosition(ICE_SHOOTER_PRICE_POSITION);
     _window.draw(text);

@@ -8,6 +8,8 @@ using namespace sf;
 const Vector2f ICE_SHOOTER_SIZE = {0.1 , 0.1};
 const string ICESHOOTER_FRMAES_PATH = "Images/Plants/IceShooter/icepShooter";
 const string ICESHOOTER_SUFFIX = "_prev_ui.png";
+const int NUM_OF_ICE_SHOOTER_TEXTURES = 8;
+const int ICE_SHOOTER_ANIMATION_FRAME_RATE = 600;
 
 class IceShooter {
 public :

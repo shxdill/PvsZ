@@ -751,7 +751,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
         allSkinnies[i]->updateAndDraw(window);
         if(allSkinnies[i]->getPosition().x <= 0) gameOver = true;
     }
-    if(skinnyAnimationTime.asMilliseconds() >= 60 ) skinnyAnimationTime = skinnyAnimationClock.restart();
+    if(skinnyAnimationTime.asMilliseconds() >= SKINNY_ANIMATION_FRAME_RATE ) skinnyAnimationTime = skinnyAnimationClock.restart();
 
     for (int i = 0 ; i < allBadAss.size() ; i++)
     {
@@ -980,14 +980,14 @@ void Game::run()
     font.loadFromFile(FONT_PATH);
     Text _scoreText;
     _scoreText.setFont(font);
-    _scoreText.setCharacterSize(24);
+    _scoreText.setCharacterSize(SCORE_TEXT_SIZE);
     _scoreText.setFillColor(sf::Color::White);
     _scoreText.setPosition(SCORE_POSITION);
     _scoreText.setOrigin(_scoreText.getLocalBounds().width / 2, _scoreText.getLocalBounds().height / 2);
     _scoreText.setScale(SCORE_SIZE);
     scoreText = _scoreText;
     RenderWindow window(VideoMode(BACKGROUND_LENGTH,BACKGROUND_WIDTH) , GAME_TITLE);
-    window.setFramerateLimit(60);
+    window.setFramerateLimit(FRAME_RATE_LIMIT);
     Time elapsed , sunSpawnTime , skinnyAnimationTime, badAssAnimationTime , totalTime;
     Texture backGroundTexure , backGroundSunTexture;
     backGroundTexure.loadFromFile(BACKGROUND_PATH);
@@ -1004,8 +1004,8 @@ void Game::run()
     WallnutHandler* wallnutHandler = new WallnutHandler(objectInfo.getWallnutCoolDown() , objectInfo.getWallnutPrice());
     SunFlowerHandler* sunFlowerHandler = new SunFlowerHandler(objectInfo.getSunFlowerCoolDown() , objectInfo.getSunFlowerPrice());
     Music music;
-    music.openFromFile("song.ogg");
-    music.setVolume(50);
+    music.openFromFile(MUSIC_PATH);
+    music.setVolume(MUSIC_VOLUME);
     music.setLoop(true);
     music.play();
     while(window.isOpen())
@@ -1084,12 +1084,12 @@ void Game::run()
         }
         else
         {   
-            sleep(sf::milliseconds(500));
+            sleep(sf::milliseconds(GAME_OVER_SLEEP_TIME));
             Texture gameOverTexture;
             gameOverTexture.loadFromFile(GAME_OVER_SCREEN_PATH);
             Sprite gameOverSprite(gameOverTexture);
-            gameOverSprite.setPosition({backGroundImage.getPosition().x + 200 , backGroundImage.getPosition().y});
-            gameOverSprite.setScale({1.3 , 1.3});
+            gameOverSprite.setPosition({backGroundImage.getPosition().x + PUTTING_GAME_OVER_SCREEN_ON_CENTER , backGroundImage.getPosition().y});
+            gameOverSprite.setScale(GAME_OVER_SCREEN_SIZE);
             window.draw(gameOverSprite);
         }
             window.display();

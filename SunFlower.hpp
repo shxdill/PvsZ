@@ -9,7 +9,7 @@ const string SUN_FLOWER_IMAGE_PATH = "Images/Plants/SunFlower/Sun_Flower.png";
 const string SUN_FLOWER_FRAMES_PATH = "Images/Plants/SunFlower/sunflower";
 const string SUNFLOWER_SUFFIX = "_A.png";
 const string UNABLE_TO_OPEN_FILE_ERR = "Error loading image";
-const Vector2f SUN_FLOWER_SIZE = {0.135 , 0.135};
+const Vector2f SUN_FLOWER_SIZE = {0.1 , 0.1};
 
 class SunFlower {
 public :

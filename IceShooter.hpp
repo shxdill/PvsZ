@@ -5,7 +5,7 @@
 using namespace std;
 using namespace sf;
 
-const Vector2f ICE_SHOOTER_SIZE = {0.135 , 0.135};
+const Vector2f ICE_SHOOTER_SIZE = {0.1 , 0.1};
 const string ICESHOOTER_FRMAES_PATH = "Images/Plants/IceShooter/icepShooter";
 const string ICESHOOTER_SUFFIX = "_prev_ui.png";
 

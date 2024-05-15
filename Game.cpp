@@ -933,7 +933,9 @@ void Game::handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* 
                 _sunFlowerHandler->isNotDragging();
                 isDragging = false;
                 if(addSunFlower(Vector2f(Mouse::getPosition(_window)) , _objectInfo))
+                {
                     _sunFlowerHandler->resetTime();
+                }
             }
         }    
     }

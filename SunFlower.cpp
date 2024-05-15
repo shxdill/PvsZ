@@ -41,7 +41,7 @@ void SunFlower::drawSunFlower(RenderWindow& _window)
     }
     Sprite sunFlowerSprite(_allTextures[cur_texture]);
     sunFlowerSprite.setScale(SUN_FLOWER_SIZE);
-    sunFlowerSprite.setOrigin(sunFlowerSprite.getLocalBounds().width / 3 , sunFlowerSprite.getLocalBounds().height / 3);
+    sunFlowerSprite.setOrigin(sunFlowerSprite.getLocalBounds().width / 2 , sunFlowerSprite.getLocalBounds().height / 2);
     sunFlowerSprite.setPosition(position);
     _sunFlowerSprite = sunFlowerSprite;
     _window.draw(sunFlowerSprite);

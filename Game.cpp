@@ -1036,13 +1036,13 @@ void Game::run()
         {
             if (allSkinnies.size() == 0 && allBadAss.size() ==0 && totalTime.asSeconds() > objectInfo.getTotalTime())
             {
-                sleep(sf::milliseconds(1000));
+                sleep(sf::milliseconds(BEFORE_VICTORY_SLEEP_TIME));
                 window.clear();
                 Texture VictoryTexture;
                 VictoryTexture.loadFromFile(VICTORY_SCREEN_PATH);
                 Sprite VictorySprite(VictoryTexture);
-                VictorySprite.setPosition({ -30 , 0});
-                VictorySprite.setScale({1.05 , 1.05});
+                VictorySprite.setPosition(VICTORY_SPRITE_POSITION);
+                VictorySprite.setScale(VICTORY_SPRITE_SIZE);
                 window.draw(VictorySprite);
             }
             else

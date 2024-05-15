@@ -1,5 +1,5 @@
 % type - damage - health - hitrate - speed
-skinny-10-50-5-7
+skinny-10-50-5-10
 badAss-20-80-6-5
 % type - damage - health - cooldown - hit rate - speed - price
 peashooter-5-40-5-1.45-5-100

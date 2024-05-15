@@ -26,4 +26,9 @@ void Pea::drawAndUpdatePea(RenderWindow& _window)
     _window.draw(peaSprite);
 }
 
+bool Pea::isPeaOutSideOfBox()
+{
+    return position.x >= PEA_LENGHT_LIMIT;
+}
+
 

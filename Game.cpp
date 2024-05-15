@@ -379,10 +379,7 @@ void Game::handleIntersection(ObjectInfo _objectInfo)
             {
                 allPeas.erase(allPeas.begin() + i);
                 allSkinnies[j]->decHp(_objectInfo.getPeaDamage());
-                if(allSkinnies[j]->isDead())
-                {
-                    allSkinnies.erase(allSkinnies.begin() + j);
-                }
+                return;
             }
         }
     }
@@ -398,10 +395,7 @@ void Game::handlePeaAndBadAssIntersection(ObjectInfo _objectInfo)
             {
                 allPeas.erase(allPeas.begin() + i);
                 allBadAss[j]->decHp(_objectInfo.getPeaDamage());
-                if(allBadAss[j]->isDead())
-                {
-                    allBadAss.erase(allBadAss.begin() + j);
-                }
+                return;
             }
         }
     }
@@ -422,10 +416,7 @@ void Game::handleIceIntersection(ObjectInfo _objectInfo)
                     allSkinnies[j]->resetFreeze();
                 }
                 allSkinnies[j]->incFreezeTime();
-                if(allSkinnies[j]->isDead())
-                {
-                    allSkinnies.erase(allSkinnies.begin() + j);
-                }
+                return;
             }
         }
     }
@@ -446,10 +437,7 @@ void Game::handleIceAndBadAssIntersection(ObjectInfo _objectInfo)
                     allBadAss[j]->resetFreeze();
                 }
                 allBadAss[j]->incFreezeTime();
-                if(allBadAss[j]->isDead())
-                {
-                    allBadAss.erase(allBadAss.begin() + j);
-                }
+                return;
             }
         }
     }
@@ -666,6 +654,24 @@ void Game::eraseDeadPlants()
     }
 }
 
+void Game::eraseOutBoxPea()
+{
+    for(int i = 0 ; i < allPeas.size() ; i++)
+    {
+        if(allPeas[i]->isPeaOutSideOfBox())
+        {
+            allPeas.erase(allPeas.begin() + i);
+        }
+    }
+    for(int i = 0 ; i < allIces.size() ; i++)
+    {
+        if(allIces[i]->isIceOutSideOfBox())
+        {
+            allIces.erase(allIces.begin() + i);
+        } 
+    }
+}
+
 void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTime , Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo _objectInfo , int& skinnyCounter , Time& totalTime)
 {
     handleIntersection(_objectInfo);
@@ -683,6 +689,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
     handleSunFlowerAndBadAssIntersection(_objectInfo);
 
     eraseDeadPlants();
+    eraseOutBoxPea();
 
     if( (totalTime.asSeconds() >= 20)  && (skinnyCounter >= 3) )
     {
@@ -711,6 +718,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
         {
             makePeas(allPeaShooters[i]->getPosition() , _objectInfo);
         }
+        allPeaShooters[i]->drawPeaShooter(window);
     }
 
     for(int i = 0 ; i < allIceShooters.size() ; i++)
@@ -719,6 +727,7 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
         {
             makeIces(allIceShooters[i]->getPosition() , _objectInfo);
         }
+        allIceShooters[i]->drawIceShooter(window);
     }
 
     for(int i = 0 ; i < allSunFlowers.size() ; i++)
@@ -727,19 +736,28 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
         {
             makeSunFlowerSuns( allSunFlowers[i] -> getPosition());
         }
+        allSunFlowers[i]->drawSunFlower(window);
     }
 
-    for (auto z : allSkinnies)
+    for(auto w : allWallnuts)
     {
-        z->updateCurrentSprite(skinnyAnimationTime);
-        z->updateAndDraw(window);
-        if(z->getPosition().x <= 0) gameOver = true;
+        w->drawWallnut(window);
+    }
+
+    for (int i = 0 ; i < allSkinnies.size() ; i++)
+    {
+        if(allSkinnies[i]->isDead()) allSkinnies.erase(allSkinnies.begin() + i);
+        allSkinnies[i]->updateCurrentSprite(skinnyAnimationTime);
+        allSkinnies[i]->updateAndDraw(window);
+        if(allSkinnies[i]->getPosition().x <= 0) gameOver = true;
     }
     if(skinnyAnimationTime.asMilliseconds() >= 60 ) skinnyAnimationTime = skinnyAnimationClock.restart();
 
-    for (auto b : allBadAss)
+    for (int i = 0 ; i < allBadAss.size() ; i++)
     {
-        b->updateAndDraw(window);
+        if(allBadAss[i]->isDead()) allBadAss.erase(allBadAss.begin() + i);
+        allBadAss[i]->updateAndDraw(window);
+        if(allBadAss[i]->getPosition().x <= 0) gameOver = true;
     }
  
 
@@ -753,10 +771,6 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
         i->drawAndUpdateIce(window);
     }
 
-    for(auto ps : allPeaShooters)
-    {
-        ps->drawPeaShooter(window);
-    }
     for(int i = 0; i < allSuns.size() ; i++)
     {
         if(!(allSuns[i]->passedGameField()))
@@ -768,22 +782,6 @@ void Game::updateAndDraw(RenderWindow& window ,Time& elapsed , Time& sunSpawnTim
     {
         sun -> drawFlowerSun(window);
     }
-
-    for(auto is : allIceShooters)
-    {
-        is->drawIceShooter(window);
-    }
-
-    for(auto w : allWallnuts)
-    {
-        w->drawWallnut(window);
-    }
-
-    for(auto s : allSunFlowers)
-    {
-        s->drawSunFlower(window);
-    }
-
 }
 
 bool Game::isInGameScreen(Vector2f position)

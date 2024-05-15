@@ -25,3 +25,8 @@ void Ice::drawAndUpdateIce(RenderWindow& _window)
     _iceSprite = iceSprite;
     _window.draw(iceSprite);
 }
+
+bool Ice::isIceOutSideOfBox()
+{
+    return position.x >= ICE_LIMIT_LENGHT;
+}

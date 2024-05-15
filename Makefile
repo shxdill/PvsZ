@@ -10,7 +10,7 @@ PvsZ: main.o Game.o Skinny.o BadAss.o ObjectInfo.o Pea.o PeaShooter.o IconHandle
 main.o: main.cpp Game.hpp
 	$(CXX) $(CXXFLAGS) -c main.cpp -o main.o
 
-Game.o: Game.cpp Game.hpp Skinny.hpp BadAss.hpp ObjectInfo.hpp Pea.hpp PeaShooter.hpp IconHandler.hpp Sun.hpp IceShooter.hpp Ice.hpp Wallnut.hpp WallnutHandler.hpp SunFlower.hpp SunFlowerHandler.hpp
+Game.o: Game.cpp Game.hpp Skinny.hpp BadAss.hpp ObjectInfo.hpp Pea.hpp PeaShooter.hpp IconHandler.hpp Sun.hpp IceShooter.hpp Ice.hpp IceHandler.hpp Wallnut.hpp WallnutHandler.hpp SunFlower.hpp SunFlowerHandler.hpp
 	$(CXX) $(CXXFLAGFS) -c Game.cpp -o Game.o
 
 Skinny.o: Skinny.cpp Skinny.hpp

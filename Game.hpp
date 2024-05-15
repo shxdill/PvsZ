@@ -106,6 +106,8 @@ const float DEFENDER_COL_NINE_CENTER_HEIGHT = 943;
 
 const float GAME_OVER_LIMIT_LINE = 260;
 
+const string VICTORY_SOUND_PATH = "musicAndSounds/victorySound.ogg";
+
 class Game {
 public :
     void addSkinnyZombie(ObjectInfo _objectInfo);
@@ -173,13 +175,9 @@ public :
     void handleWallnutDragAndDrop(RenderWindow& _window , WallnutHandler* _wallnutHandler , ObjectInfo _objectInfo);   
     void handleSunFlowerDragAndDrop(RenderWindow& _window , SunFlowerHandler* _sunFlowerHandler , ObjectInfo _objectInfo);   
 
-    void handleCancelDrag(IconHandler* _iconHandler);
-    void handleIceCancelDrag(IceHandler* _iceHandler);
-    void handleWallnutCancelDrag(WallnutHandler* _wallnutHandler);
-    void handleSunFlowerCancelDrag(SunFlowerHandler* _sunFlowerHandler);
-
     bool gameOverStat(){return gameOver;}
     void updateAndDraw(RenderWindow& window , Time& elapsed , Time& sunSpawnTime ,Time& skinnyAnimationTime , Time& badAssAnimationTime , ObjectInfo& _objectInfo , int& skinnyCounter , Time& totalTime , int& zombieCounter , int& round);
+        
     void run();
     bool isInGameScreen(Vector2f mousePosition);
     void addSun(ObjectInfo _objectInfo);

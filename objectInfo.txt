@@ -1,5 +1,5 @@
 % type - damage - health - hitrate - speed
-skinny-10-50-5-140
+skinny-10-50-5-14
 badAss-20-80-6-10
 % type - damage - health - cooldown - hit rate - speed - price
 peashooter-5-40-5-1.45-5-100
@@ -7,7 +7,7 @@ snowpea-8-30-9-1.45-5-175
 sunflower-0-30-10-12-0-50
 walnut-0-150-10-0-0-50
 ATTACKS : 
-105-15-3-2
+5-10-1-1
 SUN-: 
-10-10
+10-5
 
